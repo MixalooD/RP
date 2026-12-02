@@ -34,7 +34,7 @@
 
   let savedPart = 'all';
   try { savedPart = localStorage.getItem('lec-part') || 'all'; } catch {}
-  if (!['all', 'p1', 'p2', 'p3', 'quiz'].includes(savedPart)) savedPart = 'all';
+  if (!['all', 'p1', 'p2', 'p3', 'p4', 'quiz'].includes(savedPart)) savedPart = 'all';
   setPart(savedPart);
 
   /* --- Интерактивный тест по лекциям --- */

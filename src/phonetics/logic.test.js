@@ -176,12 +176,13 @@ test('Tab, theme, and HTML integrity helpers follow contract', () => {
   assert.equal(validateStudyHtml('<!doctype html><html><head><meta name="phonetics-app" content="1"></head><body>truncated'), false);
 });
 
-test('Lecture quiz bank covers all 3 parts with valid indices and explanations', () => {
-  assert.equal(LECTURE_QUIZ.length, 18);
-  assert.equal(filterLectureQuiz('all').length, 18);
+test('Lecture quiz bank covers all 4 parts with valid indices and explanations', () => {
+  assert.equal(LECTURE_QUIZ.length, 26);
+  assert.equal(filterLectureQuiz('all').length, 26);
   assert.equal(filterLectureQuiz('p1').length, 8);
-  assert.equal(filterLectureQuiz('p2').length, 5);
+  assert.equal(filterLectureQuiz('p2').length, 8);
   assert.equal(filterLectureQuiz('p3').length, 5);
+  assert.equal(filterLectureQuiz('p4').length, 5);
 
   const ids = new Set();
   for (const q of LECTURE_QUIZ) {
