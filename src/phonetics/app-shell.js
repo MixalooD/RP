@@ -14,6 +14,17 @@
   const themeBtns = document.querySelectorAll('.theme-seg [data-theme-opt]');
   const offlineReady = 'Все разделы доступны без интернета.';
 
+  /* --- Keep active tab visible in scrollable mobile tabbar --- */
+  function centerActiveTab() {
+    const active = document.querySelector('.tablist .tab[aria-selected="true"]');
+    if (active && typeof active.scrollIntoView === 'function') {
+      active.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
+    }
+  }
+  document.querySelector('.tablist')?.addEventListener('click', () => requestAnimationFrame(centerActiveTab));
+  window.addEventListener('hashchange', () => requestAnimationFrame(centerActiveTab));
+  requestAnimationFrame(centerActiveTab);
+
   /* --- Close menu on Escape or outside click --- */
   document.addEventListener('click', e => {
     if (details && details.open && !details.contains(e.target)) details.open = false;

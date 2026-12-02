@@ -3,6 +3,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { validateStudyHtml } from '../src/phonetics/logic.js';
+import { LECTURE_QUIZ } from '../src/phonetics/lectures-data.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -12,6 +13,8 @@ const checkOnly = process.argv.includes('--check');
 const SOURCE_HTML = path.join(ROOT, 'public/assets/aistudio/________j_________1__9e240210.html');
 const SHELL_CSS = path.join(ROOT, 'src/phonetics/app-shell.css');
 const SHELL_JS = path.join(ROOT, 'src/phonetics/app-shell.js');
+const LECTURES_HTML = path.join(ROOT, 'src/phonetics/lectures.html');
+const LECTURES_JS = path.join(ROOT, 'src/phonetics/lectures.js');
 const OUT_HTML = path.join(ROOT, 'index.html');
 const MANIFEST_PATH = path.join(ROOT, 'manifest.webmanifest');
 
@@ -19,6 +22,12 @@ function buildHtml() {
   const raw = fs.readFileSync(SOURCE_HTML, 'utf8');
   const shellCss = fs.readFileSync(SHELL_CSS, 'utf8');
   const shellJs = fs.readFileSync(SHELL_JS, 'utf8');
+  const lecturesHtml = fs.readFileSync(LECTURES_HTML, 'utf8').trim();
+  const lecturesJsRaw = fs.readFileSync(LECTURES_JS, 'utf8');
+  if (!lecturesJsRaw.includes('__LECTURE_QUIZ_JSON__')) {
+    throw new Error('Could not find __LECTURE_QUIZ_JSON__ placeholder in lectures.js');
+  }
+  const lecturesJs = lecturesJsRaw.replace('__LECTURE_QUIZ_JSON__', JSON.stringify(LECTURE_QUIZ));
 
   // Extract main <style> block (second <style> in original file)
   const styleMatches = [...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)];
@@ -42,7 +51,15 @@ function buildHtml() {
     throw new Error('Could not locate inline scripts in source HTML');
   }
   const panelsHtml = bodyInner.slice(0, firstScript).trim();
-  const scriptsHtml = bodyInner.slice(firstScript).trim();
+  const rawScriptsHtml = bodyInner.slice(firstScript).trim();
+  const origTabsDecl = "const TABS={j:'app',mfsh:'tab-mfsh',nd:'tab-nd',snd:'tab-snd'};";
+  if (!rawScriptsHtml.includes(origTabsDecl)) {
+    throw new Error('Could not locate TABS declaration in source inline scripts');
+  }
+  const scriptsHtml = rawScriptsHtml.replace(
+    origTabsDecl,
+    "const TABS={j:'app',mfsh:'tab-mfsh',nd:'tab-nd',snd:'tab-snd',lec:'tab-lec'};"
+  );
 
   const html = `<!doctype html>
 <html lang="ru">
@@ -50,9 +67,9 @@ function buildHtml() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Фонема ‹j› и МФШ</title>
-<meta name="description" content="Учебные материалы по русской фонетике: варианты фонемы ‹j›, позиции и транскрипция по МФШ, плакаты курса и характеристика звуков">
+<meta name="description" content="Учебные материалы по русской фонетике: варианты фонемы ‹j›, позиции и транскрипция по МФШ, плакаты курса, характеристика звуков, лекции и тесты">
 <meta property="og:title" content="Фонема ‹j› и МФШ">
-<meta property="og:description" content="Учебные материалы по русской фонетике: варианты фонемы ‹j›, позиции и транскрипция по МФШ, плакаты курса и характеристика звуков">
+<meta property="og:description" content="Учебные материалы по русской фонетике: варианты фонемы ‹j›, позиции и транскрипция по МФШ, плакаты курса, характеристика звуков, лекции и тесты">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="phonetics-app" content="1">
@@ -83,6 +100,7 @@ ${shellCss}
       <button type="button" class="tab" role="tab" id="tb-mfsh" data-tab="mfsh" aria-controls="tab-mfsh" aria-selected="true">Позиции и МФШ</button>
       <button type="button" class="tab" role="tab" id="tb-nd" data-tab="nd" aria-controls="tab-nd" aria-selected="false">Не для чайников</button>
       <button type="button" class="tab" role="tab" id="tb-snd" data-tab="snd" aria-controls="tab-snd" aria-selected="false">Характеристика звуков</button>
+      <button type="button" class="tab" role="tab" id="tb-lec" data-tab="lec" aria-controls="tab-lec" aria-selected="false">Лекции</button>
     </nav>
     <details class="app-tools" id="app-tools">
       <summary>Приложение</summary>
@@ -107,6 +125,7 @@ ${shellCss}
 <div class="offline-bar" id="offline-bar" role="status" hidden>Нет сети — используется сохранённая офлайн-копия.</div>
 <main>
 ${panelsHtml}
+${lecturesHtml}
 </main>
 <aside class="app-notice" id="app-notice" aria-label="Обновление приложения" hidden>
   <p role="status">Новая версия уже скачана.</p>
@@ -116,6 +135,9 @@ ${panelsHtml}
   </div>
 </aside>
 ${scriptsHtml}
+<script>
+${lecturesJs}
+</script>
 <script>
 ${shellJs}
 </script>
@@ -133,6 +155,8 @@ function verifyProject() {
     'sw.js',
     'src/phonetics/logic.js',
     'src/phonetics/logic.test.js',
+    'src/phonetics/lectures-data.js',
+    'src/phonetics/lectures.js',
     'src/phonetics/app-shell.js',
     'scripts/build.mjs',
   ];

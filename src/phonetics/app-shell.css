@@ -322,6 +322,298 @@ html, body {
   padding-top: 24px;
 }
 
+/* Prevent tree-diagram connector lines from bleeding into .t43 grid columns */
+.t43 .col::before {
+  content: none;
+  display: none;
+}
+
+/* ===== Lectures tab (.lec-*) ===== */
+.lec-seg {
+  flex-wrap: wrap;
+  border-radius: 14px;
+}
+.lec-seg button {
+  min-height: 36px;
+  white-space: nowrap;
+}
+.lec-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.lec-toc a {
+  color: var(--pres);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 2px 0;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.lec-toc a:hover {
+  border-bottom-color: var(--pres);
+}
+.lec-part {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.lec-part[hidden],
+.lec-sec[hidden],
+.lec-toc[hidden] {
+  display: none !important;
+}
+.lec-part-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.lec-part:first-of-type .lec-part-head {
+  border-top: 0;
+  padding-top: 0;
+}
+.lec-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-margin-top: 76px;
+}
+.lec-sec .sh {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lec-sec .sh p {
+  color: var(--muted);
+  font-size: 14.5px;
+  max-width: 78ch;
+}
+.lec-sec h4 {
+  font-family: var(--f-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.lec-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.lec-card ul,
+.lec-sec .t43 ul ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.lec-ol {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+.lec-call {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: var(--pres-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.lec-dl {
+  margin: 6px 0 0;
+  display: grid;
+  grid-template-columns: minmax(190px, 270px) minmax(0, 1fr);
+  gap: 8px 16px;
+  font-size: 14px;
+}
+.lec-dl dt {
+  font-weight: 600;
+  color: var(--ink);
+}
+.lec-dl dd {
+  margin: 0;
+  color: var(--muted);
+}
+.lec-t12 td:first-child,
+.lec-t12 th:first-child {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--muted);
+}
+.lec-quote {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.lec-allo-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style-position: inside;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px 14px;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.lec-allo-list li {
+  padding: 6px 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.lec-exbox {
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.lec-poem {
+  margin: 8px 0 0;
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-family: var(--f-display);
+  font-size: 15px;
+  line-height: 1.65;
+  white-space: pre-line;
+  color: var(--ink);
+}
+
+/* Lectures quiz */
+.lec-quiz {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lec-qmeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.lec-qq {
+  font-family: var(--f-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--ink);
+  max-width: 72ch;
+}
+.lec-qopts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lec-qopt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: left;
+  font-size: 14.5px;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.lec-qopt:hover:not([disabled]) {
+  border-color: var(--pres);
+  background: var(--pres-soft);
+}
+.lec-qopt[disabled] {
+  cursor: default;
+}
+.lec-qopt.sel {
+  border-color: var(--pres);
+  background: var(--pres-soft);
+  font-weight: 500;
+}
+.lec-qopt.good {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ink);
+  font-weight: 500;
+}
+.lec-qopt.bad {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+  color: var(--ink);
+}
+.lec-qnum {
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.lec-qopt.sel .lec-qnum {
+  color: var(--pres);
+}
+.lec-qopt.good .lec-qnum {
+  color: var(--ok);
+}
+.lec-qopt.bad .lec-qnum {
+  color: var(--bad);
+}
+.lec-qfb {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.lec-qfb.good {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+}
+.lec-qfb.good strong {
+  color: var(--ok);
+}
+.lec-qfb.bad {
+  background: var(--bad-soft);
+  border-color: var(--bad);
+}
+.lec-qfb.bad strong {
+  color: var(--bad);
+}
+.lec-quiz .mbtn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 @media (max-width: 900px) {
   .tabbar-in {
     gap: 10px;
@@ -329,6 +621,16 @@ html, body {
   }
   .brand-nm {
     display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .lec-dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .lec-dl dd {
+    margin-bottom: 8px;
   }
 }
 
@@ -362,10 +664,16 @@ html, body {
     padding-block: 18px 44px;
     gap: 28px;
   }
+  .lec-quiz {
+    padding: 16px;
+  }
+  .lec-qq {
+    font-size: 16.5px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tab, .app-tools summary, .app-tools summary::after, .app-panel button, .app-panel a {
+  .tab, .app-tools summary, .app-tools summary::after, .app-panel button, .app-panel a, .lec-toc a, .lec-qopt {
     transition: none;
   }
 }

@@ -21,6 +21,11 @@ import {
   U_NS,
   LI_NS,
 } from './logic.js';
+import {
+  LECTURE_QUIZ,
+  filterLectureQuiz,
+  evaluateLectureChoice,
+} from './lectures-data.js';
 
 test('phoneme <j>: intervocalic stressed [и́] yields Ø in course algorithm and Panov, differs from presentation', () => {
   const state = { prev: 'vow', next: 'i', str: 's', pstr: 's', vq: 'w' };
@@ -158,6 +163,7 @@ test('Sound quiz evaluator scores full and partial answers accurately', () => {
 
 test('Tab, theme, and HTML integrity helpers follow contract', () => {
   assert.equal(resolveTab('#j', 'mfsh'), 'j');
+  assert.equal(resolveTab('#lec', 'mfsh'), 'lec');
   assert.equal(resolveTab('#unknown', 'snd'), 'snd');
   assert.equal(resolveTab('', null), 'mfsh');
 
@@ -168,4 +174,46 @@ test('Tab, theme, and HTML integrity helpers follow contract', () => {
   assert.equal(validateStudyHtml('<!doctype html><html><head><meta name="phonetics-app" content="1"></head><body>ok</body></html>'), true);
   assert.equal(validateStudyHtml('<!doctype html><html><head></head><body>ok</body></html>'), false);
   assert.equal(validateStudyHtml('<!doctype html><html><head><meta name="phonetics-app" content="1"></head><body>truncated'), false);
+});
+
+test('Lecture quiz bank covers all 3 parts with valid indices and explanations', () => {
+  assert.equal(LECTURE_QUIZ.length, 18);
+  assert.equal(filterLectureQuiz('all').length, 18);
+  assert.equal(filterLectureQuiz('p1').length, 8);
+  assert.equal(filterLectureQuiz('p2').length, 5);
+  assert.equal(filterLectureQuiz('p3').length, 5);
+
+  const ids = new Set();
+  for (const q of LECTURE_QUIZ) {
+    assert.ok(!ids.has(q.id), `duplicate quiz id ${q.id}`);
+    ids.add(q.id);
+    assert.ok(q.options.length === 4);
+    assert.ok(Number.isInteger(q.correct) && q.correct >= 0 && q.correct < q.options.length);
+    assert.ok(q.exp.length > 15);
+  }
+});
+
+test('Lecture quiz evaluator distinguishes correct, incorrect, and invalid selections', () => {
+  const sample = LECTURE_QUIZ[0];
+  assert.deepEqual(evaluateLectureChoice(sample, sample.correct), {
+    valid: true,
+    right: true,
+    correctIndex: sample.correct,
+  });
+  const wrongIdx = (sample.correct + 1) % sample.options.length;
+  assert.deepEqual(evaluateLectureChoice(sample, wrongIdx), {
+    valid: true,
+    right: false,
+    correctIndex: sample.correct,
+  });
+  assert.deepEqual(evaluateLectureChoice(sample, -1), {
+    valid: false,
+    right: false,
+    correctIndex: sample.correct,
+  });
+  assert.deepEqual(evaluateLectureChoice(sample, 99), {
+    valid: false,
+    right: false,
+    correctIndex: sample.correct,
+  });
 });

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Фонема ‹j› и МФШ</title>
-<meta name="description" content="Учебные материалы по русской фонетике: варианты фонемы ‹j›, позиции и транскрипция по МФШ, плакаты курса и характеристика звуков">
+<meta name="description" content="Учебные материалы по русской фонетике: варианты фонемы ‹j›, позиции и транскрипция по МФШ, плакаты курса, характеристика звуков, лекции и тесты">
 <meta property="og:title" content="Фонема ‹j› и МФШ">
-<meta property="og:description" content="Учебные материалы по русской фонетике: варианты фонемы ‹j›, позиции и транскрипция по МФШ, плакаты курса и характеристика звуков">
+<meta property="og:description" content="Учебные материалы по русской фонетике: варианты фонемы ‹j›, позиции и транскрипция по МФШ, плакаты курса, характеристика звуков, лекции и тесты">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="phonetics-app" content="1">
@@ -444,7 +444,7 @@ html, body {
   justify-content: space-between;
   gap: 20px;
 }
-.brand {
+.tabbar .brand {
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
@@ -452,20 +452,21 @@ html, body {
   flex-shrink: 0;
   padding: 0;
   margin: 0;
+  font-size: 15px;
   letter-spacing: normal;
   text-transform: none;
   color: var(--ink);
 }
 .brand-ini {
   font-family: var(--f-tr);
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 700;
   color: var(--pres);
   line-height: 1;
 }
 .brand-nm {
   font-family: var(--f-display);
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--ink);
   letter-spacing: -0.01em;
@@ -571,8 +572,8 @@ html, body {
   gap: 8px;
   z-index: 50;
 }
-.app-panel button,
-.app-panel a {
+.app-panel > button,
+.app-panel > a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -591,22 +592,22 @@ html, body {
   text-align: center;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
-.app-panel button:hover:not([disabled]),
-.app-panel a:hover {
+.app-panel > button:hover:not([disabled]),
+.app-panel > a:hover {
   border-color: var(--pres);
   background: var(--pres-soft);
 }
-.app-panel button#app-install {
+.app-panel > button#app-install {
   background: var(--pres);
   border-color: var(--pres);
   color: var(--bg);
   font-weight: 600;
 }
-.app-panel button#app-install:hover {
+.app-panel > button#app-install:hover {
   opacity: 0.92;
   background: var(--pres);
 }
-.app-panel button[disabled] {
+.app-panel > button[disabled] {
   opacity: 0.45;
   cursor: not-allowed;
 }
@@ -635,21 +636,27 @@ html, body {
   background: var(--bg);
 }
 .theme-seg button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: 32px;
   padding: 4px 6px;
   border: 0;
   border-radius: 6px;
   background: transparent;
   color: var(--muted);
+  font: inherit;
   font-size: 12.5px;
   font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 .theme-seg button:hover {
   color: var(--ink);
-  background: transparent;
-  border-color: transparent;
+  background: var(--surface);
 }
-.theme-seg button[aria-pressed="true"] {
+.theme-seg button[aria-pressed="true"],
+.theme-seg button[aria-pressed="true"]:hover {
   background: var(--ink);
   color: var(--bg);
   font-weight: 600;
@@ -724,7 +731,10 @@ html, body {
   display: none !important;
 }
 
-/* Subtle polish for touch targets and tabular numbers */
+/* Subtle polish for touch targets, chip alignment, and tabular numbers */
+.pcard .chip {
+  align-self: flex-start;
+}
 .sn-score, .t44, .sn-t {
   font-variant-numeric: tabular-nums;
 }
@@ -738,6 +748,298 @@ html, body {
   padding-top: 24px;
 }
 
+/* Prevent tree-diagram connector lines from bleeding into .t43 grid columns */
+.t43 .col::before {
+  content: none;
+  display: none;
+}
+
+/* ===== Lectures tab (.lec-*) ===== */
+.lec-seg {
+  flex-wrap: wrap;
+  border-radius: 14px;
+}
+.lec-seg button {
+  min-height: 36px;
+  white-space: nowrap;
+}
+.lec-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.lec-toc a {
+  color: var(--pres);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 2px 0;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.lec-toc a:hover {
+  border-bottom-color: var(--pres);
+}
+.lec-part {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.lec-part[hidden],
+.lec-sec[hidden],
+.lec-toc[hidden] {
+  display: none !important;
+}
+.lec-part-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.lec-part:first-of-type .lec-part-head {
+  border-top: 0;
+  padding-top: 0;
+}
+.lec-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-margin-top: 76px;
+}
+.lec-sec .sh {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lec-sec .sh p {
+  color: var(--muted);
+  font-size: 14.5px;
+  max-width: 78ch;
+}
+.lec-sec h4 {
+  font-family: var(--f-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.lec-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.lec-card ul,
+.lec-sec .t43 ul ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.lec-ol {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+.lec-call {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: var(--pres-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.lec-dl {
+  margin: 6px 0 0;
+  display: grid;
+  grid-template-columns: minmax(190px, 270px) minmax(0, 1fr);
+  gap: 8px 16px;
+  font-size: 14px;
+}
+.lec-dl dt {
+  font-weight: 600;
+  color: var(--ink);
+}
+.lec-dl dd {
+  margin: 0;
+  color: var(--muted);
+}
+.lec-t12 td:first-child,
+.lec-t12 th:first-child {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--muted);
+}
+.lec-quote {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.lec-allo-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style-position: inside;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px 14px;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.lec-allo-list li {
+  padding: 6px 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.lec-exbox {
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.lec-poem {
+  margin: 8px 0 0;
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-family: var(--f-display);
+  font-size: 15px;
+  line-height: 1.65;
+  white-space: pre-line;
+  color: var(--ink);
+}
+
+/* Lectures quiz */
+.lec-quiz {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lec-qmeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.lec-qq {
+  font-family: var(--f-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--ink);
+  max-width: 72ch;
+}
+.lec-qopts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lec-qopt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: left;
+  font-size: 14.5px;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.lec-qopt:hover:not([disabled]) {
+  border-color: var(--pres);
+  background: var(--pres-soft);
+}
+.lec-qopt[disabled] {
+  cursor: default;
+}
+.lec-qopt.sel {
+  border-color: var(--pres);
+  background: var(--pres-soft);
+  font-weight: 500;
+}
+.lec-qopt.good {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ink);
+  font-weight: 500;
+}
+.lec-qopt.bad {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+  color: var(--ink);
+}
+.lec-qnum {
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.lec-qopt.sel .lec-qnum {
+  color: var(--pres);
+}
+.lec-qopt.good .lec-qnum {
+  color: var(--ok);
+}
+.lec-qopt.bad .lec-qnum {
+  color: var(--bad);
+}
+.lec-qfb {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.lec-qfb.good {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+}
+.lec-qfb.good strong {
+  color: var(--ok);
+}
+.lec-qfb.bad {
+  background: var(--bad-soft);
+  border-color: var(--bad);
+}
+.lec-qfb.bad strong {
+  color: var(--bad);
+}
+.lec-quiz .mbtn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 @media (max-width: 900px) {
   .tabbar-in {
     gap: 10px;
@@ -748,17 +1050,30 @@ html, body {
   }
 }
 
+@media (max-width: 720px) {
+  .lec-dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .lec-dl dd {
+    margin-bottom: 8px;
+  }
+}
+
 @media (max-width: 640px) {
   .tabbar-in {
     gap: 8px;
     padding: 6px 10px;
   }
-  .brand {
+  .tabbar .brand {
     display: none;
   }
   .tablist {
     flex: 1;
     min-width: 0;
+    padding-right: 14px;
+    -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 86%, transparent 100%);
   }
   .tab {
     padding: 7px 10px;
@@ -775,10 +1090,16 @@ html, body {
     padding-block: 18px 44px;
     gap: 28px;
   }
+  .lec-quiz {
+    padding: 16px;
+  }
+  .lec-qq {
+    font-size: 16.5px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tab, .app-tools summary, .app-tools summary::after, .app-panel button, .app-panel a {
+  .tab, .app-tools summary, .app-tools summary::after, .app-panel button, .app-panel a, .lec-toc a, .lec-qopt {
     transition: none;
   }
 }
@@ -794,6 +1115,7 @@ html, body {
       <button type="button" class="tab" role="tab" id="tb-mfsh" data-tab="mfsh" aria-controls="tab-mfsh" aria-selected="true">Позиции и МФШ</button>
       <button type="button" class="tab" role="tab" id="tb-nd" data-tab="nd" aria-controls="tab-nd" aria-selected="false">Не для чайников</button>
       <button type="button" class="tab" role="tab" id="tb-snd" data-tab="snd" aria-controls="tab-snd" aria-selected="false">Характеристика звуков</button>
+      <button type="button" class="tab" role="tab" id="tb-lec" data-tab="lec" aria-controls="tab-lec" aria-selected="false">Лекции</button>
     </nav>
     <details class="app-tools" id="app-tools">
       <summary>Приложение</summary>
@@ -1269,6 +1591,608 @@ html, body {
   <footer class="sources">
     <strong>Источники</strong>
     <span>Куликова И. С., Салмина Д. В. Введение в языкознание. 2013. § 4.4, с. 120–128, табл. 4.2. Касаткин Л. Л. Современный русский язык. Фонетика. 2006. § 8–9, с. 30–43. Попов М. Б. Фонетика современного русского языка. СПб., 2014. § 4–5, табл. 6 (с. 88–98). Панов М. В. Современный русский язык. Фонетика. 1979 (фонемы &lt;ш’&gt;, &lt;ж’&gt;).</span>
+  </footer>
+</div>
+<div class="wrap tabpanel" id="tab-lec" role="tabpanel" aria-labelledby="tb-lec" hidden>
+  <header class="top">
+    <div class="intro">
+      <span class="eyebrow">Фонология · просодия · акцентология · клитики</span>
+      <h1>Лекционные материалы</h1>
+      <p class="lead">Структурированный конспект лекций: фонологические школы, долгие согласные и чередования, просодия и акцентология, проклитики и энклитики, слабое и побочное ударение, учебные тексты и тесты для самопроверки.</p>
+    </div>
+    <div class="seg lec-seg" id="lec-filter" role="group" aria-label="Разделы лекций">
+      <button type="button" data-part="all" aria-pressed="true">Все части</button>
+      <button type="button" data-part="p1" aria-pressed="false">1. Школы и долгие</button>
+      <button type="button" data-part="p2" aria-pressed="false">2. Просодия и ударение</button>
+      <button type="button" data-part="p3" aria-pressed="false">3. Клитики и гравис</button>
+      <button type="button" data-part="quiz" aria-pressed="false">Тесты (18)</button>
+    </div>
+  </header>
+
+  <nav class="lec-toc" id="lec-toc" aria-label="Оглавление лекций">
+    <a href="#lec-s5">5. Пражская ФШ</a>
+    <a href="#lec-s6">6. Дескриптивизм</a>
+    <a href="#lec-s7">7. Хомский и Якобсон</a>
+    <a href="#lec-s8">8. Долгие согласные</a>
+    <a href="#lec-s9">9. Чередование и алломорфы</a>
+    <a href="#lec-s10">10. Просодия</a>
+    <a href="#lec-s11">11. Синтагма</a>
+    <a href="#lec-s12">12. Акцентология</a>
+    <a href="#lec-s13">13. Клитики</a>
+    <a href="#lec-s14">14. Варианты: меж, хоть</a>
+    <a href="#lec-s15">15. Слабое и побочное ударение</a>
+    <a href="#lec-app">Приложение и диакритика</a>
+    <a href="#lec-quiz-sec">Тесты по лекциям</a>
+  </nav>
+
+  <!-- ==================== ЧАСТЬ 1 ==================== -->
+  <div class="lec-part" data-lec-part="p1">
+    <div class="lec-part-head">
+      <span class="eyebrow">Часть 1</span>
+      <h2>Фонологические школы (продолжение), долгие согласные и чередования</h2>
+    </div>
+
+    <section class="lec-sec" id="lec-s5" aria-labelledby="lec-h5">
+      <div class="sh">
+        <span class="eyebrow">Раздел 5 (дополнение)</span>
+        <h3 id="lec-h5">Пражская ФШ: маркированность и сводный итог</h3>
+      </div>
+      <div class="t43">
+        <div class="col">
+          <h4>Пример маркированности: оппозиция <span class="ph">Т – Д</span></h4>
+          <ul>
+            <li><b>Немаркированный член оппозиции</b> — главный, его <b>статистический вес</b> в данном языке всегда больше, его <b>лингвотехнически</b> легче произносить. В данной оппозиции немаркированный член — <b class="ph">Т</b>.</li>
+            <li><b class="ph">Д</b> — <b>маркированный</b> член оппозиции, он менее удобен для произношения и встречается в языке <b>реже</b>.</li>
+            <li>Последующие лингвисты, работавшие в 50–60–70-х годах, достаточно убедительно показали, что <b>нейтрализация в языках происходит обычно в пользу немаркированного представителя оппозиции.</b></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Сводный итог: отличительные черты концепции Пражской ФШ</h4>
+          <ol class="lec-ol">
+            <li>Базируется на <b>оппозициях</b>, классифицирует не фонемы, а оппозиции.</li>
+            <li>Важная роль <b>дифференциальных признаков</b>, основанных на оппозициях.</li>
+            <li>Введено понятие <b>нейтрализации</b> <i>(сама, порог, кот, стог)</i>.</li>
+            <li>Введено понятие <b>архифонемы</b>, появляющейся в позиции нейтрализации: <b>архифонема</b> — набор дифференциальных признаков (д. п.), общих для двух фонем <i>(КОЗ и КОС — <span class="tr">[коС]</span>)</i>.</li>
+          </ol>
+          <p class="lec-call"><b>Ещё раз:</b> <b>Фонема</b> — «<b>пучок</b> дифференциальных признаков», т. е. <b>совокупность, комплекс</b> дифференциальных признаков.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lec-sec" id="lec-s6" aria-labelledby="lec-h6">
+      <div class="sh">
+        <span class="eyebrow">Раздел 6</span>
+        <h3 id="lec-h6">Американский дескриптивизм</h3>
+      </div>
+      <div class="lec-card">
+        <ul class="nd-list" style="margin-top:0">
+          <li><b>Дескриптивизм</b> — направление американской лингвистики <b>1920–1950-х годов</b>.</li>
+          <li>Основоположником дескриптивизма и его главным теоретиком считается <b>Лео (Леонард) Блумфилд</b>.</li>
+          <li>На формирование концепции <b>дескриптивизма</b> в решающей степени повлияла <b>исследовательская практика</b> учёных США, занимавшихся <b>изучением языков и культур американских индейцев</b>.</li>
+          <li>Эта концепция была близка взглядам <b>Ленинградской (Петербургской, или Щербовской)</b> фонологической школы, <b>потому что</b> американские дескриптивисты разработали процедуру членения речевого потока <b>на фонемы речевосприятия</b>.</li>
+          <li>Чтобы понять, как фонемы изменяют смысл, используется <b>метод минимальных пар</b> — то есть берут пары таких слов, которые отличаются не просто одной фонемой, но лишь <b>одним дифференциальным признаком</b> этой фонемы.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="lec-sec" id="lec-s7" aria-labelledby="lec-h7">
+      <div class="sh">
+        <span class="eyebrow">Раздел 7</span>
+        <h3 id="lec-h7">Генеративная лингвистика и фонология Р. О. Якобсона</h3>
+      </div>
+      <div class="t43">
+        <div class="col">
+          <h4>Возникновение генеративной лингвистики</h4>
+          <ul>
+            <li>В <b>поствоенные годы</b> под влиянием успехов <b>компьютерной техники</b> представители этой школы впервые поставили вопрос о <b>техническом моделировании языковой способности</b>.</li>
+            <li>Пионером этих работ был <b>Наум Хомский</b> <i>(его отец родом из России; американцы произносят это имя как Ноум Чомски)</i>. Его работы основали направление, называемое <b>генеративной лингвистикой</b>.</li>
+            <li><b>Задача генеративной лингвистики</b> — построение <b>формальной модели производства</b> <i>(иначе — генерации, порождения)</i> <b>правильных высказываний</b> на конкретном языке.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Фонология Р. О. Якобсона</h4>
+          <ul>
+            <li>Фонологическая часть генеративной теории возникла благодаря работам <b>Романа Якобсона</b> <i>(видного учёного Пражской школы, который в конце Второй мировой войны эмигрировал в Америку из Праги)</i>.</li>
+            <li>В 1950-е гг. <b>Р. О. Якобсон</b> в соавторстве с американскими лингвистами создал <b>совершенно новую фонологию</b>, построенную <b>не</b> на артикуляционных дифференциальных признаках, как у Трубецкого, а <b>на акустических</b>, используя акустическую аппаратуру.</li>
+            <li><b>Классификация Якобсона</b>, в отличие от классификации Трубецкого, была <b>универсальной</b> — в ней <b>12 дифференциальных признаков</b>, при помощи которых можно было описать фонологические системы <b>всех</b> языков мира. Так начиналась эра <b>генеративной фонологии</b>.</li>
+            <li>Роман Якобсон разработал универсальную <b>бинарную (двоичную)</b> систему дифференциальных признаков фонем, выделяя около 12 основных противопоставлений, основанных на акустических характеристиках. Они позволяют различать смысловые единицы языка.</li>
+            <li>Признаки делятся на <b>сонорные</b> (более звучные) и <b>консонантные</b> (шумные) группы, описывая место и способ образования звуков.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lec-card" style="margin-top:14px">
+        <h4>Тональные признаки (связаны с высотой и тембром звука)</h4>
+        <dl class="sn-dl lec-dl">
+          <dt>Компактное / диффузное <i>(Compact / Diffuse)</i></dt>
+          <dd>концентрация энергии в центральной части спектра (заднеязычные, широкие гласные) против распределения энергии по краям (переднеязычные, узкие гласные).</dd>
+          <dt>Низкое / высокое <i>(Grave / Acute)</i></dt>
+          <dd>преобладание низких частот (губные, заднеязычные) против преобладания высоких частот (переднеязычные, палатальные).</dd>
+          <dt>Огубленное / неогубленное <i>(Flat / Plain)</i></dt>
+          <dd>понижение тона за счёт сужения отверстия рта (лабиализация).</dd>
+          <dt>Резко-высокое / нерезко-высокое <i>(Sharp / Plain)</i></dt>
+          <dd>повышение тона за счёт палатализации (смягчения).</dd>
+        </dl>
+      </div>
+
+      <div class="tscroll" style="margin-top:14px">
+        <table class="t44 lec-t12">
+          <thead>
+            <tr><th style="width:44px">№</th><th>Основные 12 дифференциальных признаков по Якобсону (в парах «+» / «–»)</th><th>Содержание противопоставления</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><b>Вокальность (Vocality) / Невокальность</b></td><td>гласные vs негласные.</td></tr>
+            <tr><td>2</td><td><b>Консонантность (Consonantal) / Неконсонантность</b></td><td>согласные vs несогласные.</td></tr>
+            <tr><td>3</td><td><b>Компактность (Compact) / Диффузность (Diffuse)</b></td><td>большая зона резонанса (широкие гласные, заднеязычные) vs узкая (узкие гласные, переднеязычные).</td></tr>
+            <tr><td>4</td><td><b>Грависность (Grave) / Острые (Acute)</b></td><td>периферийные (задние/губные) vs центральные (передние).</td></tr>
+            <tr><td>5</td><td><b>Назальность (Nasal) / Оральность (Oral)</b></td><td>носовые vs ртовые.</td></tr>
+            <tr><td>6</td><td><b>Прерывность / Непрерывность</b></td><td><i>(на слайде: «Прерывность (Continuant) / Непрерывность (Stop): смычные vs щелевые (фрикативные)»; примечание: в англ. терминологии Stop — прерывные/смычные, Continuant — непрерывные/щелевые).</i></td></tr>
+            <tr><td>7</td><td><b>Стридентность (Strident) / Мягкость (Mellow)</b></td><td>«резкие» (аффрикаты/шумные) vs «смягчённые».</td></tr>
+            <tr><td>8</td><td><b>Звонкость (Voiced) / Глухость (Voiceless)</b></td><td>наличие vs отсутствие голоса.</td></tr>
+            <tr><td>9</td><td><b>Напряжённость (Tense) / Ненапряжённость (Lax)</b></td><td>напряжённые vs слабые звуки.</td></tr>
+            <tr><td>10</td><td><b>Лабиализация (Flat) / Нелабиализованность (Plain)</b></td><td>огубленные vs неогубленные.</td></tr>
+            <tr><td>11</td><td><b>Палатализация (Sharp) / Непалатализованность (Plain)</b></td><td>смягчённые vs твёрдые.</td></tr>
+            <tr><td>12</td><td><b>Длительность (Long) / Краткость (Short)</b></td><td>долгие vs краткие звуки.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="lec-quote"><i>Система, разработанная в рамках структурной лингвистики, стремилась описать звуковой строй любого языка мира через ограниченный набор бинарных оппозиций.</i></p>
+
+      <div class="lec-card" style="margin-top:14px">
+        <h4>Глубинные и поверхностные фонемы</h4>
+        <ul class="nd-list" style="margin-top:6px">
+          <li>Общая схема фонетического <b>речепроизводства</b> в генеративной фонологии состоит в том, что языковые знаки <b>путём последовательных преобразований</b> по языковым правилам <b>трансформируются из</b> внутреннего (глубинного) представления о фонемах <b>речепроизводства</b> в <b>поверхностное</b> представление <b>речевыми</b> звукотипами.</li>
+          <li>На основе терминологии генеративистов:
+            <ul style="margin-top:4px">
+              <li><b>фонемы <i>речепроизводства</i></b> — <b>глубинные фонемы</b>;</li>
+              <li><b>фонемы <i>речевосприятия</i></b> — <b>поверхностные фонемы</b>.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="lec-sec" id="lec-s8" aria-labelledby="lec-h8">
+      <div class="sh">
+        <span class="eyebrow">Раздел 8</span>
+        <h3 id="lec-h8">Проблема долгих согласных и бифонемности (<span class="ph">[ш’:]</span>, <span class="ph">[ж’:]</span>)</h3>
+      </div>
+      <div class="lec-card">
+        <ul class="nd-list" style="margin-top:0">
+          <li><b>Примеры сопоставлений:</b> <i>шит–щит; дро́жи–дро́жжи; дожди, дождик</i>.</li>
+          <li>В случаях типа <i>ввоз, сонный</i> (<span class="tr">[в:ос]</span>, <span class="tr">[со́н:ыj]</span>) долгие согласные оказываются <b>на морфемных стыках</b> и поэтому <b>могут трактоваться только как бифонемные</b>: <span class="tr">/ввос/</span>, <span class="tr">/со́нныj/</span>, <i>рас-садить, рас-ссориться...</i></li>
+          <li><b>По аналогии</b> с долгими на морфемных стыках трактуются (в немногих словах иноязычного происхождения) и долгие в составе корня: <i>тонны</i> — <span class="tr">[то́н:ы]</span> <span class="tr">/то́нны/</span>.</li>
+          <li>Особого внимания заслуживают долгие мягкие шипящие <b class="tr">[ш’:]</b> и <b class="tr">[ж’:]</b>, особенно первый в связи с тем, что он во многих случаях передаётся <b>буквой <i>щ</i></b>.</li>
+          <li>На первый взгляд, <span class="tr">[ш’:]</span> <b>на морфемном стыке</b> (<span class="tr">[груш’:ик]</span> — <i>грузчик</i>) в силу сказанного выше представляет собой <b>бифонемное</b> образование.</li>
+          <li>Однако непонятно, сочетанием каких двух фонем оно является, поскольку фонемы <span class="tr">/ш’/</span> (<i>ш</i> мягкое) в русском языке нет. <b>Бодуэн де Куртенэ</b>, первым признавший <b>бифонемную</b> природу <span class="tr">[ш’:]</span>, не уточнил, на какие единицы оно разлагается, и с тех пор этот вопрос не получил однозначного решения.</li>
+        </ul>
+
+        <div class="t43" style="margin-top:14px">
+          <div class="col" style="background:var(--bg)">
+            <h4>Точка зрения Л. Р. Зиндера</h4>
+            <ul>
+              <li>Внутри фонемы, как краткой, так и долгой, <b>не может проходить морфемная граница</b>, поэтому признаётся разложимость <span class="tr">[ш’:]</span> на фонемы (его <b>бифонемная</b> природа) во всех случаях употребления.</li>
+              <li>Так как на стыке корня и суффикса (<i>возчик</i>) и приставки и корня (<i>счистить</i>) произносится не только <span class="tr">[ш’:]</span>, но и как равноправный — а в случае сочетания приставки и корня (<i>счистить</i>) даже более предпочтительный — вариант <span class="tr">[ш’ч]</span>, можно считать, что <span class="tr">[ш’:]</span> является реализацией <b>сочетания фонем <span class="tr">/шч/</span></b>.</li>
+            </ul>
+          </div>
+          <div class="col" style="background:var(--bg)">
+            <h4>Основные посылки и выводы</h4>
+            <ol class="lec-ol">
+              <li>Системе фонем русского языка <b>не свойственна</b> оппозиция по признаку долготы–краткости.</li>
+              <li>Фонема не может находиться на стыке двух морфем.</li>
+            </ol>
+            <p style="margin-top:8px;font-size:14px"><b>Фонематическая транскрипция примеров:</b> <span class="tr">/грушчик/</span>, <span class="tr">/шчи/</span>, <span class="tr">/во́шчик/</span>, <span class="tr">/шчи́с’т’ит’/</span>.</p>
+            <p style="margin-top:8px;font-size:14px">Что касается звука <b class="tr">[ж’:]</b>, появляющегося в отдельных словах (<i>езжу, визжать, дрожжи</i> и некоторых др.), то в силу сказанного выше нет никаких оснований видеть в <span class="tr">[ж’:]</span> реализацию особой фонемы <span class="tr">/ж’:/</span>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lec-sec" id="lec-s9" aria-labelledby="lec-h9">
+      <div class="sh">
+        <span class="eyebrow">Раздел 9</span>
+        <h3 id="lec-h9">Чередование и алломорфы</h3>
+      </div>
+      <div class="lec-card">
+        <ul class="nd-list" style="margin-top:0">
+          <li><b>Чередование</b> — это мена гласных или согласных <i>в одной и той же части слова (в одной и той же морфеме)</i> <b>при изменении его грамматического значения или при образовании нового слова</b>.</li>
+          <li>Вследствие чередований морфема существует в ряде разновидностей её плана выражения — <b>алломорфов</b>.</li>
+        </ul>
+        <div class="lec-allo">
+          <div class="sn-lab" style="margin-top:12px">Примеры алломорфов (корень <i>вед-/вод-/вожд-</i>)</div>
+          <ol class="lec-allo-list">
+            <li>ВЕСТИ</li>
+            <li>ВОДИТЬ</li>
+            <li>ВОДИТ</li>
+            <li>ВЕДУ</li>
+            <li>ведёт</li>
+            <li>Вождь</li>
+            <li>Вождение</li>
+            <li>Проводка</li>
+          </ol>
+          <p class="lec-call" style="margin-top:10px"><i>Вопрос со слайда:</i> Этимол. <span class="tr">*вед-ти</span>, далее — <i>веСТи</i> вследствие какого процесса? <i>(Диссимиляция зубных смычных <span class="tr">дт &gt; ст</span>.)</i></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== ЧАСТЬ 2 ==================== -->
+  <div class="lec-part" data-lec-part="p2">
+    <div class="lec-part-head">
+      <span class="eyebrow">Часть 2</span>
+      <h2>Сегментные и суперсегментные единицы. Просодия. Синтагма. Акцентология</h2>
+    </div>
+
+    <section class="lec-sec" id="lec-s10" aria-labelledby="lec-h10">
+      <div class="sh">
+        <span class="eyebrow">Раздел 10</span>
+        <h3 id="lec-h10">Сегментные и суперсегментные единицы. Просодия</h3>
+      </div>
+      <div class="lec-card">
+        <ul class="nd-list" style="margin-top:0">
+          <li><b>Сегментные единицы</b> — линейные единицы, полученные в результате сегментации <b>на фоне сопоставления с другими аналогичными единицами</b>.</li>
+          <li><b>Суперсегментные единицы</b> — выделяемые в результате членения звукового потока <b>не предельные</b> единицы, <b>не имеющие самостоятельного смыслоразличительного характера</b>, но <i>организующие речевой поток</i> <b>в силу особенностей материи звука и наших органов речи и чувств</b>.</li>
+          <li>Таким образом, суперсегментные единицы безотносительны к выражению смысла, но <b>обладают своей артикуляционно-акустической спецификой</b>.</li>
+          <li><b>Про́содия</b> <i>(греч. prosodia — ударение, мелодия)</i> — артикуляционно-акустические характеристики суперсегментных единиц; совокупность таких фонетических признаков, как:
+            <ol class="lec-ol" style="margin-top:6px">
+              <li><i>тон</i>,</li>
+              <li><i>громкость</i>,</li>
+              <li><i>темп</i>,</li>
+              <li><i>общая тембровая окраска речи</i>.</li>
+            </ol>
+            <span class="nd-note" style="display:block;margin-top:4px"><i>(Изначально термин «просодия» применялся к стихам и пению и означал некоторую ритмическую и мелодическую схему, наложенную на цепочку звуков.)</i></span>
+          </li>
+          <li><b>Просодические признаки</b> относятся <b>не</b> к сегментам (звукам, фонемам), а к <b>супра- (или супер-)сегментным</b> <i>(т. е. надсегментным)</i> компонентам речи, бо́льшим по продолжительности, чем отдельный сегмент, — <b>к слогу, слову, синтагме и предложению</b>.</li>
+          <li>Для просодических признаков характерна <b>продолжительность, неточечность</b> их реализации.</li>
+          <li><b>Просодическим</b> называется и раздел фонетики, изучающий эти характеристики. Поскольку они сводятся к двум видам явлений — <b>ударению</b> и <b>интонации</b>, этот раздел распадается на два подраздела: <b>акцентологию</b> и <b>интонологию</b>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="lec-sec" id="lec-s11" aria-labelledby="lec-h11">
+      <div class="sh">
+        <span class="eyebrow">Раздел 11</span>
+        <h3 id="lec-h11">Синтагма и синтагматическое членение</h3>
+      </div>
+      <div class="t43">
+        <div class="col">
+          <h4>Понятие синтагмы</h4>
+          <ul>
+            <li><b>Синта́гма</b> <i>(от греч. σύνταγμα, букв. — вместе построенное, соединённое)</i> — интонационно-смысловое единство, которое выражает в данном контексте и в данной ситуации <b>одно понятие</b> и может состоять:
+              <ol class="lec-ol" style="margin-top:4px">
+                <li><b>из одного слова</b>,</li>
+                <li><b>группы слов</b>,</li>
+                <li><b>целого предложения</b>.</li>
+              </ol>
+            </li>
+            <li><b>Определение Л. В. Щербы:</b> синтагма — <b>фонетическое единство, выражающее единое смысловое целое в процессе речи-мысли</b>. В решении вопроса о членении речевого потока Щерба исходил из <b>единства смысловой и звуковой сторон языка</b> при доминирующей роли первой.</li>
+            <li>Поскольку синтагму составляют слова, тесно связанные по смыслу, она обычно представляет собой и <b>синтаксическое единство</b>. В отдельные синтагмы выделяются:
+              <ol class="lec-ol" style="margin-top:4px">
+                <li>обособленные члены предложения;</li>
+                <li>вводные и вставные конструкции и т. п.</li>
+              </ol>
+              Однако совпадение синтаксического и синтагматического членения <b>необязательно</b>.
+            </li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Смысловые функции синтагматического членения</h4>
+          <ul>
+            <li><b>Разное</b> синтагматическое членение одного предложения создаёт <b>различные высказывания</b>, передающие тонкие оттенки смысла и выражающие отношение говорящего к сообщаемому факту, ср.:
+              <div class="lec-exbox">«Брат уезжает в Москву»<br>«Брат / уезжает в Москву»</div>
+            </li>
+            <li>Может служить <b>средством различения смысла</b> внешне <i>омонимичных</i>, но различных по синтаксической структуре предложений:
+              <div class="lec-exbox">«Как удивили его / слова брата» и «Как удивили его слова / брата»;<br>«Уйти нельзя / остаться» и «Уйти / нельзя остаться» и др.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="lec-sec" id="lec-s12" aria-labelledby="lec-h12">
+      <div class="sh">
+        <span class="eyebrow">Раздел 12</span>
+        <h3 id="lec-h12">Акцентология и ударение</h3>
+      </div>
+      <div class="t43">
+        <div class="col">
+          <h4>Понятие акцентологии и её аспекты</h4>
+          <ul>
+            <li><b>Акцентология</b> <i>(лат. accentus «ударение» + греч. logos «слово, учение»)</i>:
+              <ol class="lec-ol" style="margin-top:4px">
+                <li>Система акцентных средств языка <i>(сами конкретные средства)</i>.</li>
+                <li>Учение об акцентных (просодических) средствах языка.</li>
+              </ol>
+            </li>
+            <li><b>Аспекты акцентологии:</b>
+              <ul>
+                <li><b>Описательная</b> — исследует фонетические, фонологические, грамматические свойства просодических средств.</li>
+                <li><b>Сравнительно-историческая</b> — изучает исторические изменения акцентных систем, их внешнюю и внутреннюю реконструкцию.</li>
+                <li><b>Теоретическая</b> — описывает системные отношения просодических средств, роль в структуре значимых единиц, языковые функции.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Ударение и его классификации</h4>
+          <ul>
+            <li>Центральным понятием акцентологии является <b>ударение</b>.</li>
+            <li><b>Ударение в широком смысле</b> — это любое выделение (акцент) в потоке звучащей речи <i>той или иной её части</i>.</li>
+            <li><b>По акустико-артикуляционной характеристике</b> различают ударение:
+              <ul>
+                <li><b>монотоническое (экспираторное)</b>;</li>
+                <li><b>политоническое</b> <i>(музыкальное, мелодическое, тоническое, тоновое)</i>;</li>
+                <li><b>количественное (квантитативное)</b>: гласный ударного слога удлиняется, тогда как <b>безударные сохраняют нейтральную длительность</b> <i>(качество гласных при этом почти не меняется)</i>. Пример — <b>новогреческий</b> язык (безударные не подвергаются редукции и отличаются от ударных только отсутствием приращения длительности; в древности многие языки обладали таким ударением).</li>
+              </ul>
+            </li>
+            <li><b>По объекту выделения</b> ударение бывает: <b>слоговое, словесное, синтагматическое (тактовое), фразовое</b>.
+              <ul>
+                <li><b>Слоговое ударение</b> — выделение определённого звука в составе слога; изменение силы звучания или тона слогообразующего звука. Обычно выделяют <b>пять типов слогового ударения</b>: <i>ровное, восходящее, нисходящее, восходяще-нисходящее, нисходяще-восходящее</i>. При восходящем ударении слог характеризуется восходящей интонацией; при нисходящем — нисходящей интонацией.</li>
+                <li><b>Словесное ударение</b> — выделение одного слога в слове при помощи фонетических средств, служащее для фонетического объединения этого слова.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t43" style="margin-top:14px">
+        <div class="col">
+          <h4>Характеристики русского словесного ударения</h4>
+          <ul>
+            <li>Русское словесное ударение имеет <b>качественные и количественные характеристики</b>.</li>
+            <li>Согласно <b>традиционной точке зрения</b>, русское словесное ударение является <b>динамическим (силовым), экспираторным, выдыхательным</b>, т. е. предполагалось, что увеличенное дыхательное и артикуляционное усилие на ударных гласных отражается в их <b>повышенной акустической интенсивности</b> (ударный гласный — самый сильный и громкий в слове).</li>
+            <li><b>Однако</b> экспериментально-фонетические исследования свидетельствуют, что <b>громкость («сила»)</b> гласного зависит:
+              <ol class="lec-ol" style="margin-top:4px">
+                <li><b>от качества гласного</b> (<span class="tr">[а]</span> — самый громкий; <span class="tr">[у]</span>, <span class="tr">[и]</span>, <span class="tr">[ы]</span> — самые тихие);</li>
+                <li><b>от положения гласного в слове</b>: чем ближе к началу слова находится гласный, тем больше его громкость (например, в слове <i>сады́</i> безударный гласный сильнее, чем ударный).</li>
+              </ol>
+            </li>
+            <li><b>Поэтому</b> существенной характеристикой русского словесного ударения является его <b>длительность</b>: ударный гласный отличается <b>бо́льшей длительностью</b> от безударного.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Место ударения в языках мира и специфика русского языка</h4>
+          <ul>
+            <li>Во многих языках ударение является <b>фиксированным</b>, занимая постоянное место с ориентацией на крайние позиции слова (начало или конец):
+              <ul>
+                <li>чешский и венгерский — на <b>первом</b> слоге;</li>
+                <li>польский — на <b>предпоследнем</b>;</li>
+                <li>большинство тюркских — на <b>последнем</b>.</li>
+              </ul>
+              <i>(Близкую ритмическую организацию имеют языки, где ударение занимает одну из двух позиций, ориентированных на край слова, в зависимости от распределения «лёгких» и «тяжёлых» слогов.)</i>
+            </li>
+            <li>Языки мира различаются как по допускаемым в слове ритмическим схемам, так и по функциям ударения. <b>Русский язык</b> — пример языка с исключительным разнообразием акцентных (предоставляемых ударением) возможностей:
+              <ol class="lec-ol" style="margin-top:4px">
+                <li>Русское ударение является <b>разноместным</b> (может падать на любой слог слова), благодаря чему способно выполнять <b>смыслоразличительную функцию</b>: <i>пи́ли — пили́, за́мок — замо́к, до́рог — доро́г</i> и т. п.</li>
+                <li>Оно является также <b>подвижным</b>: может смещаться при изменении грамматической формы слова (<i>воды́ — во́ду</i>).</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== ЧАСТЬ 3 ==================== -->
+  <div class="lec-part" data-lec-part="p3">
+    <div class="lec-part-head">
+      <span class="eyebrow">Часть 3</span>
+      <h2>Проклитики и энклитики. Слабое и побочное ударение</h2>
+    </div>
+
+    <section class="lec-sec" id="lec-s13" aria-labelledby="lec-h13">
+      <div class="sh">
+        <span class="eyebrow">Раздел 13</span>
+        <h3 id="lec-h13">Проклитики и энклитики (абсолютные и относительные)</h3>
+      </div>
+
+      <div class="lec-card">
+        <h4>Базовые определения</h4>
+        <ul class="nd-list" style="margin-top:6px">
+          <li><b>Энклитики и проклитики</b> <i>(сущ. ж. р.)</i> — безударные слова, которые в речи не имеют ударения и примыкают к другим словам, составляя с ними одно <b>фонетическое слово</b>.</li>
+          <li><b>Проклитика</b> — безударное слово, стоящее <b>впереди ударного</b>, к которому оно примыкает. Обычно это односложные <b>предлоги, союзы и некоторые частицы</b>: <b>на</b> ∪ горе́; <b>ко</b> ∪ мне́; сестра́ | <b>и</b> ∪ бра́т; сказа́л, | <b>чтобы</b> ∪ пришли́; <b>не</b> ∪ зна́ю.</li>
+          <li><b>Энклитика</b> — безударное слово, стоящее <b>после ударного</b>, к которому оно примыкает. Обычно это односложные <b>частицы</b>: <i>скажи́ ∪ <b>ка</b>, о́н ∪ <b>же</b>, придёт ∪ <b>ли</b></i>.</li>
+          <li><b>Перенос ударения на предлог/частицу:</b> некоторые односложные предлоги и частицы <b>могут принимать на себя ударение</b>, и тогда следующее за ними самостоятельное слово оказывается энклитикой: <i>на́ ∪ спину, по́д ∪ руки, и́з ∪ лесу, бе́з ∪ вести, не́ ∪ было</i>.</li>
+        </ul>
+      </div>
+
+      <p class="nd-note" style="margin:12px 0">Разделение клитик на <b>абсолютные и относительные</b> предложено исследователем <b>С. С. Высотским</b> <i>(см.: Звук речи в контексте // Диалектологические исследования по русскому языку. — М., 1977)</i>.</p>
+
+      <div class="t43">
+        <div class="col">
+          <h4>1. Абсолютные проклитики и энклитики</h4>
+          <ul>
+            <li>Примыкая к основному слову, <b>сливаются с ним в одно фонетическое слово</b>, где гласные и согласные звуки произносятся как в одном лексическом слове:
+              <ul>
+                <li><i><b>до</b> ∪ са́да</i> (ср. <i>доса́да</i>), <i><b>на</b> ∪ си́лу</i> (ср. <i>наси́лу</i>), <i><b>при</b> ∪ во́льном</i> (ср. <i>приво́льном</i>);</li>
+                <li><i>ле́й ∪ <b>ка</b></i> (ср. <i>ле́йка</i>), <i>та́к ∪ <b>же</b></i> (ср. <i>та́кже</i>).</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>2. Относительные проклитики и энклитики</h4>
+          <p style="font-size:14px">Не имея своего ударения и примыкая к ударному слову, характеризуются <b>иным произношением отдельных звуков</b>, чем внутри одного лексического слова.</p>
+          <p style="font-size:13.5px;color:var(--muted);margin-top:6px">Ниже — две группы проявлений (А и Б).</p>
+        </div>
+      </div>
+
+      <div class="lec-card" style="margin-top:14px">
+        <h4>А. Сохранение фонетических признаков самостоятельного слова</h4>
+        <p style="font-size:14px;color:var(--muted);margin-top:4px">Обычно — <b>отсутствие качественной редукции</b> гласных в тех позициях, где она закономерна внутри одного лексического слова:</p>
+        <ul class="nd-list">
+          <li><b>Некоторые союзы</b> <i>(ВНИМАНИЕ!: <b>но, то... то</b>)</i>, <b>всегда сохраняющие в произношении звук <span class="tr">[о]</span></b>:
+            <ul>
+              <li><i>мороз, <b>но</b> солнце</i> <span class="tr">[н°о̃ ∪ с°о́нцъ/ы]</span> <i>(ср. на солнце <span class="tr">[нΛ̃-с°о́нцъ/ы]</span>)</i>;</li>
+              <li><i>овёс <b>то</b> рос, <b>то</b> полёг</i> <span class="tr">[т°о ∪ р°о́с | т°о ∪ пΛл’°·о́к]</span> <i>(на слайде в первом слове опечатка <span class="tr">то°</span> и без <span class="tr">’</span>: <span class="tr">[то° ∪ р°о́с | т°о ∪ пΛл°·о́к]</span>; ср. торос <span class="tr">[тΛр°о́с]</span>, тополёк <span class="tr">[тъпΛл’°·о́к]</span>)</i>.</li>
+            </ul>
+          </li>
+          <li><b>Некоторые предлоги:</b> <i><b>для</b> нас</i> <span class="tr">[дл’·а ∪ на̃с]</span>, <i><b>вдоль</b> улиц</i> <span class="tr">[вд°о·л’° ∪ у́л’ьц]</span>, <i><b>вне</b> дома</i> <span class="tr">[вн’·э̃ ∪ д°о́мΛ̃]</span>, <i><b>сверх</b> обуви</i> <span class="tr">[св’··эрх° ∪ о́б°у·в’ь]</span>.</li>
+          <li><b>Производные предлоги</b> (происходит также <i>замена конечного звонкого согласного глухим</i>, <b>как на конце самостоятельных слов</b>):
+            <ul>
+              <li><i>вслед облаку</i> <span class="tr">[фсл’··эт° ∪ о́блъку]</span>,</li>
+              <li><i>сквозь лес</i> <span class="tr">[скв°о·с’ ∪ л’·э́с]</span>,</li>
+              <li><i>сквозь наст</i> <span class="tr">[скв°ос’ ∪ на̃ст]</span>,</li>
+              <li><i>сквозь тундру</i> <span class="tr">[скв°ос’ ∪ т°у́ндру]</span>,</li>
+              <li><i>сквозь шубу</i> <span class="tr">[скв°ош’ ∪ ш°у́б°у]</span>,</li>
+              <li><i>близ дома</i> <span class="tr">[бл’из’ ∪ д°о́мъ̃]</span> <i>(знак <span class="tr">’</span> на <span class="tr">з</span> и <span class="tr">с</span> приведён как на слайде)</i>,</li>
+              <li><i>близ рынка</i> <span class="tr">[бл’ис’ ∪ ры́нкΛ]</span> и др.</li>
+            </ul>
+          </li>
+          <li><b>Некоторые местоимения:</b>
+            <ul>
+              <li><i><b>те</b> леса</i> <span class="tr">[т’··э ∪ л’иса́]</span> <i>(ср. телеса <span class="tr">[т’ьл’иса́]</span>)</i>,</li>
+              <li><i>вор <b>он</b></i> <span class="tr">[в°о́р° ∪ он]</span> <i>(ср. ворон <span class="tr">[в°о́рън]</span>)</i> <i>(здесь «он» — относительная энклитика)</i>.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h4 style="margin-top:16px">Б. Иная степень редукции гласных, чем внутри одного лексического слова</h4>
+        <ul class="nd-list">
+          <li>В союзе <i><b>да</b></i> и частице <i><b>так</b></i> произносится <b class="tr">[ъ]</b> <b>вне зависимости</b> от положения по отношению к ударению:
+            <ul>
+              <li><i>река да море</i> <span class="tr">[дъ ∪ м°о́̃р’ь]</span> <i>(ср. до моря <span class="tr">[дΛ-м°о́̃р’ь]</span>)</i>;</li>
+              <li><i>Попросят, так вымою</i> — <span class="tr">[тък ∪ вы́мъ̃иу]</span> <i>(ср. в наречии: Так вымою, что ещё попросят — <span class="tr">[та́к вы́мъ̃иу]</span>)</i>.</li>
+            </ul>
+          </li>
+          <li>В союзе <i><b>«что»</b></i> также может произноситься <b class="tr">[ъ]</b> <b>в любом предударном слоге</b>, но <b>возможно</b> и произношение <b class="tr">[о]</b>:
+            <ul>
+              <li><i>Сказали, что Нина ушла</i> — <span class="tr">[штъ - н’и́̃нъ̃]</span>, <span class="tr">[ш°т°о ∪ н’и́̃нъ̃]</span> <i>(ср. штанина <span class="tr">[штΛн’и́̃нΛ]</span>)</i>.</li>
+              <li>И в том и в другом случае союз <i>что</i> — <b>относительный проклитик</b>.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="lec-sec" id="lec-s14" aria-labelledby="lec-h14">
+      <div class="sh">
+        <span class="eyebrow">Раздел 14</span>
+        <h3 id="lec-h14">Произносительные варианты слова</h3>
+        <p>Возможны <b>произносительные варианты</b> слова, при которых оно выступает <b>то в виде абсолютной проклитики, то в виде относительной</b>, а относительная проклитика характеризуется разным произношением гласного и конечного согласного.</p>
+      </div>
+      <div class="t43">
+        <div class="col">
+          <h4>Предлог <i>меж</i></h4>
+          <ul>
+            <li>Предлог <i><b>меж</b></i> всегда безударен, это проклитика; ср.: <i>Меж ними всё рождало споры</i> (А. С. Пушкин).</li>
+            <li>При произношении <b class="tr">[м’и̃ж-н’и́̃м’ъ̃]</b> — это <b>абсолютная</b> проклитика.</li>
+            <li>При произношении <b class="tr">[м’э̃ж ∪ н’и́̃м’ь]</b>, <b class="tr">[м’э̃ш ∪ н’и́̃м’ъ̃]</b>, <b class="tr">[м’и<sup>э̃</sup>ш ∪ н’и́̃м’ъ̃]</b> <i>(на слайде <span class="tr">ъ̃</span> в конце по графике шрифта, фонетически <span class="tr">[ь̃]</span>)</i> — <b>относительная</b>.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Союз и частица <i>хоть</i></h4>
+          <ul>
+            <li><b>Союз <i>хоть</i></b> обычно, а <b>частица <i>хоть</i></b> всегда безударны; при этом в них могут произноситься <span class="tr">[о]</span> и <span class="tr">[ъ]</span>.</li>
+            <li>В этом случае <b>союз <i>хоть</i></b> всегда проклитика, а <b>частица <i>хоть</i></b> может быть проклитикой и энклитикой.</li>
+            <li><b>Союз <i>хоть</i>:</b> <i>Хоть ты и в новой коже, да сердце у тебя всё то же</i> (И. А. Крылов) — произносится <span class="tr">[хот’ ∪ ты́]</span> и <span class="tr">[хът’-ты́]</span>, здесь союз — <b>относительная проклитика</b>.</li>
+            <li><b>Частица <i>хоть</i>:</b> <i>Поговори хоть ты со мной, гитара семиструнная</i> — при разном смысле высказывания безударная частица может примыкать к предшествующему слову и к последующему:
+              <ul>
+                <li><span class="tr">[пъгъвΛр’и́-хът’]</span> — <b>абсолютная энклитика</b>;</li>
+                <li><span class="tr">[хът’-ты́]</span> или <span class="tr">[хот’ ∪ ты́]</span> — <b>относительная проклитика</b>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="lec-sec" id="lec-s15" aria-labelledby="lec-h15">
+      <div class="sh">
+        <span class="eyebrow">Раздел 15</span>
+        <h3 id="lec-h15">Слабое и побочное (грависное) ударение</h3>
+      </div>
+      <div class="t43">
+        <div class="col">
+          <h4>Слабое ударение</h4>
+          <p style="font-size:14px;margin-bottom:8px">Некоторые слова в речи могут иметь ударение более слабое, чем обычное ударение самостоятельных слов. Оно называется <b>слабым</b> и обозначается знаком <b class="ph">[`]</b> <i>(гравис)</i> в отличие от основного ударения <b class="ph">[´]</b> <i>(акут)</i>.</p>
+          <p style="font-size:13.5px;font-weight:600;margin-bottom:6px">Слабоударяемыми могут быть:</p>
+          <ul>
+            <li><b>некоторые двусложные и трёхсложные предлоги и союзы:</b> <i><b>пѐред</b> отхо́дом, <b>о̀коло</b> до́ма, <b>ѐсли</b> смо́жешь, <b>потому̀</b> что хо́лодно</i>;</li>
+            <li><b>относительные слова:</b> <i>ле́с, <b>отку̀да</b> мы вы́шли; письмо́, <b>кото̀рое</b> присла́ли</i>;</li>
+            <li><b>простые числительные в сочетании с существительными:</b> <i><b>два̀</b> часа́, <b>дѐсять</b> рубле́й</i>;</li>
+            <li><b>некоторые местоимения:</b> <i><b>тебя̀</b> иска́ли, <b>о̀н</b> прие́хал, <b>его̀</b> сестра́</i>;</li>
+            <li><b>связки <i>быть, стать</i>:</b> <i>у́тро <b>бы̀ло</b> моро́зное, о́н <b>ста̀л</b> учи́телем</i>;</li>
+            <li><b>слова с модальными значениями:</b> <i>зна́й <b>себѐ</b> нахва́ливает, собира́лся <b>бы̀ло</b> уе́хать, придёт <b>быва̀ло</b> и молчи́т</i>.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Побочное (дополнительное, грави́сное) ударение</h4>
+          <p style="font-size:14px;margin-bottom:8px">В некоторых словах в речи наряду с основным ударением может возникать ещё одно ударение, стоящее ближе к началу слова. Оно называется <b>дополнительным</b> или <b>побочным (грави́сным)</b> и обозначается, как и слабое ударение, знаком <b class="ph">[`]</b>.</p>
+          <ul>
+            <li><b>Где встречается:</b>
+              <ul>
+                <li>обычно у слов <b>сложной структуры</b> (сложных и сложносокращённых), а также у слов с <b>определёнными приставками</b>: <i>ваго̀нострои́тельный, дѐревообде́лочный, пѐдуниверсите́т, стро̀йматериа́лы; а̀нтикоррози́йный, бѐзвариа́нтный, до̀перестро́ечный, по̀слеобе́денный, со̀пережива́ние</i>;</li>
+                <li>возможно и у <b>многосложных слов элементарной структуры</b>: <i>а̀мортиза́ция, у̀ниверсите́т, э̀волюциони́стский</i>.</li>
+              </ul>
+            </li>
+            <li><b>Факультативность:</b> в отличие от словесного ударения, которое в русском языке является характерным признаком слова, <b>побочное ударение может присутствовать в конкретном слове в потоке речи не всегда, как и при изолированном произнесении</b>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="lec-sec" id="lec-app" aria-labelledby="lec-happ">
+      <div class="sh">
+        <span class="eyebrow">Приложение</span>
+        <h3 id="lec-happ">Учебные тексты, задания и памятка по диакритическим знакам</h3>
+      </div>
+      <div class="t43">
+        <div class="col">
+          <h4>1. Текст для анализа клитик и фонетических слов <i>(А. С. Пушкин, «Медный всадник»)</i></h4>
+          <blockquote class="lec-poem">На берегу пустынных волн
+Стоял он, дум великих полн,
+И вдаль глядел. Пред ним широко
+Нева неслася. Утлый чёлн
+По ней струился одиноко.
+По низким, топким берегам
+Чернели избы здесь и там —
+Приют убогого чухонца.</blockquote>
+        </div>
+        <div class="col">
+          <h4>2. Практическое задание (алгоритм фонематической транскрипции по МФШ)</h4>
+          <p style="font-size:14.5px;margin-top:6px">На примере двустишия <i>«Ветер по морю гуляет и кораблик подгоняет. Он бежит себе в волнах на раздутых парусах...»</i> составить алгоритм выполнения фонематической транскрипции по Московской фонологической школе и прокомментировать последовательность и характер всех слабых, сильных и гиперфонемических позиций.</p>
+          <button type="button" class="linkish" id="lec-goto-mfsh" style="margin-top:10px">Открыть алгоритм МФШ во вкладке «Позиции и МФШ»</button>
+        </div>
+      </div>
+
+      <div class="lec-card" style="margin-top:14px">
+        <h4>Памятка по использованным диакритическим знакам</h4>
+        <dl class="legend" style="margin-top:10px">
+          <dt>’</dt><dd>мягкость согласного (<span class="tr">[н’]</span>, <span class="tr">[л’]</span>)</dd>
+          <dt>́</dt><dd>основное ударение (<span class="tr">[а́]</span>, <span class="tr">[о́]</span>)</dd>
+          <dt>̀</dt><dd>слабое или побочное (грависное) ударение (<i>пѐред</i>, <i>ваго̀нострои́тельный</i>)</dd>
+          <dt>°</dt><dd>лабиализация согласного перед огубленным гласным (<span class="tr">[д°]</span>, <span class="tr">[с°]</span>, <span class="tr">[ш°]</span>)</dd>
+          <dt>· / ··</dt><dd>продвинутость гласного вперёд и вверх рядом с мягким согласным (<span class="tr">[дл’·а]</span>, <span class="tr">[вд°о·л’°]</span>, <span class="tr">[т’··э]</span>)</dd>
+          <dt>̃</dt><dd>назализация гласного рядом с носовым согласным (<span class="tr">[н°о̃]</span>, <span class="tr">[н’и́̃нъ̃]</span>)</dd>
+          <dt>:</dt><dd>долгота согласного (<span class="tr">[в:ос]</span>, <span class="tr">[ш’:]</span>, <span class="tr">[ж’:]</span>)</dd>
+          <dt>∪ / -</dt><dd>примыкание клитики (соответственно относительной / абсолютной или общее примыкание в фонетическом слове)</dd>
+          <dt>| / /</dt><dd>граница фонетического слова / синтагмы</dd>
+        </dl>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== ТЕСТЫ ПО ЛЕКЦИЯМ ==================== -->
+  <section class="lec-sec" id="lec-quiz-sec" data-lec-part="quiz" aria-labelledby="lec-hq">
+    <div class="sh">
+      <span class="eyebrow">Самопроверка</span>
+      <h2 id="lec-hq">Тесты по лекционным материалам</h2>
+      <p>18 вопросов по всем трём частям конспекта. Выберите тему, отметьте вариант ответа и проверьте себя с пояснением по разделу лекции.</p>
+    </div>
+    <div class="sn-modes" id="lec-qmodes" role="group" aria-label="Тема теста">
+      <button type="button" class="mbtn ghost" data-qm="all" aria-pressed="true">Все темы (18)</button>
+      <button type="button" class="mbtn ghost" data-qm="p1" aria-pressed="false">Часть 1 · Школы и долгие</button>
+      <button type="button" class="mbtn ghost" data-qm="p2" aria-pressed="false">Часть 2 · Просодия и ударение</button>
+      <button type="button" class="mbtn ghost" data-qm="p3" aria-pressed="false">Часть 3 · Клитики и гравис</button>
+      <span class="sn-score" id="lec-qscore">0 из 0</span>
+    </div>
+    <div class="lec-quiz" id="lec-quiz" aria-live="polite"></div>
+  </section>
+
+  <footer class="sources">
+    <strong>Источники</strong>
+    <span>Конспект лекционных материалов по курсу «Современный русский литературный язык: Фонетика» (слайды лекций: Пражская ФШ, американский дескриптивизм, генеративная лингвистика и фонология Р. О. Якобсона, долгие согласные по Л. Р. Зиндеру, чередования, просодия, синтагма по Л. В. Щербе, акцентология, клитики по С. С. Высотскому, слабое и побочное ударение).</span>
   </footer>
 </div>
 </main>
@@ -1971,7 +2895,7 @@ pRender(); mRender(); wRender(); t44();
 
 /* ---------- вкладки ---------- */
 (function(){
-  const TABS={j:'app',mfsh:'tab-mfsh',nd:'tab-nd',snd:'tab-snd'};
+  const TABS={j:'app',mfsh:'tab-mfsh',nd:'tab-nd',snd:'tab-snd',lec:'tab-lec'};
   function open(k,focus){
     if(!TABS[k]) k='mfsh';
     for(const [key,id] of Object.entries(TABS)){
@@ -2180,6 +3104,197 @@ $('sn-copy').addEventListener('click',()=>{
 
 next();
 })();
+</script>
+<script>
+/* ===== Вкладка «Лекции»: фильтр разделов и тесты для самопроверки ===== */
+(function(){
+  const root = document.getElementById('tab-lec');
+  if (!root) return;
+
+  const filterBar = document.getElementById('lec-filter');
+  const toc = document.getElementById('lec-toc');
+  const parts = root.querySelectorAll('[data-lec-part]');
+  const gotoMfsh = document.getElementById('lec-goto-mfsh');
+
+  function setPart(part) {
+    filterBar.querySelectorAll('[data-part]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.part === part));
+    });
+    parts.forEach(el => {
+      el.hidden = part !== 'all' && el.dataset.lecPart !== part;
+    });
+    if (toc) toc.hidden = part !== 'all';
+    try { localStorage.setItem('lec-part', part); } catch {}
+  }
+
+  filterBar.addEventListener('click', e => {
+    const btn = e.target.closest('[data-part]');
+    if (!btn) return;
+    setPart(btn.dataset.part);
+  });
+
+  if (gotoMfsh) {
+    gotoMfsh.addEventListener('click', () => {
+      const tb = document.getElementById('tb-mfsh');
+      if (tb) tb.click();
+    });
+  }
+
+  let savedPart = 'all';
+  try { savedPart = localStorage.getItem('lec-part') || 'all'; } catch {}
+  if (!['all', 'p1', 'p2', 'p3', 'quiz'].includes(savedPart)) savedPart = 'all';
+  setPart(savedPart);
+
+  /* --- Интерактивный тест по лекциям --- */
+  const QUESTIONS = [{"id":"q1","part":"p1","partLabel":"Часть 1 · Школы, долгие и чередования","q":"В оппозиции «Т – Д» (Пражская ФШ) какой член является немаркированным и в чью пользу обычно происходит нейтрализация?","options":["Немаркированный — Т; нейтрализация обычно происходит в пользу немаркированного члена","Немаркированный — Д; нейтрализация обычно происходит в пользу маркированного члена","Оба члена равноправны, нейтрализация выбирает член случайно","Немаркированный — Т; нейтрализация обычно происходит в пользу Д"],"correct":0,"exp":"Раздел 5 (доп.): немаркированный член оппозиции Т – Д — это Т (выше статистический вес, легче произносить); нейтрализация в языках обычно происходит в пользу немаркированного представителя."},{"id":"q2","part":"p1","partLabel":"Часть 1 · Школы, долгие и чередования","q":"Что такое архифонема в концепции Пражской фонологической школы?","options":["Любая безударная гласная фонема в корне слова","Набор дифференциальных признаков, общих для двух фонем в позиции нейтрализации","Позиционный вариант фонемы, не встречающийся в сильной позиции","Сочетание двух согласных на морфемном стыке"],"correct":1,"exp":"Раздел 5 (доп.): архифонема появляется в позиции нейтрализации и представляет собой набор дифференциальных признаков, общих для двух фонем (КОЗ и КОС — [коС])."},{"id":"q3","part":"p1","partLabel":"Часть 1 · Школы, долгие и чередования","q":"Кто считается основоположником американского дескриптивизма и какой метод используется для выявления смыслоразличительных фонем?","options":["Н. С. Трубецкой; метод привативных оппозиций","Р. О. Якобсон; метод 12 акустических бинарных признаков","Леонард Блумфилд; метод минимальных пар","Л. В. Щерба; метод синтагматического членения"],"correct":2,"exp":"Раздел 6: основоположником американского дескриптивизма считается Лео (Леонард) Блумфилд; для выявления того, как фонемы изменяют смысл, используется метод минимальных пар."},{"id":"q4","part":"p1","partLabel":"Часть 1 · Школы, долгие и чередования","q":"Чем принципиально отличалась универсальная фонология Р. О. Якобсона от классификации Н. С. Трубецкого?","options":["Отказом от понятия дифференциальных признаков","Опорой на 12 универсальных бинарных акустических признаков вместо артикуляционных","Применением только к славянским языкам","Изучением исключительно просодии и интонации"],"correct":1,"exp":"Раздел 7: в 1950-е гг. Р. О. Якобсон построил универсальную бинарную систему из 12 дифференциальных признаков на акустической (а не артикуляционной) основе."},{"id":"q5","part":"p1","partLabel":"Часть 1 · Школы, долгие и чередования","q":"Как в терминах генеративной фонологии соотносятся фонемы речепроизводства и речевосприятия?","options":["Речепроизводства — поверхностные; речевосприятия — глубинные","Речепроизводства — глубинные; речевосприятия — поверхностные","Оба типа называются архифонемами","Генеративная фонология не различает эти два уровня"],"correct":1,"exp":"Раздел 7: в терминологии генеративистов фонемы речепроизводства — глубинные фонемы, а фонемы речевосприятия — поверхностные фонемы."},{"id":"q6","part":"p1","partLabel":"Часть 1 · Школы, долгие и чередования","q":"К какой паре тональных признаков Якобсона относится противопоставление губных/заднеязычных (низкие частоты) и переднеязычных/палатальных (высокие частоты)?","options":["Компактное / диффузное (Compact / Diffuse)","Низкое / высокое (Grave / Acute)","Огубленное / неогубленное (Flat / Plain)","Резко-высокое / нерезко-высокое (Sharp / Plain)"],"correct":1,"exp":"Раздел 7: Низкое / высокое (Grave / Acute) отражает преобладание низких частот (губные, заднеязычные) против высоких частот (переднеязычные, палатальные)."},{"id":"q7","part":"p1","partLabel":"Часть 1 · Школы, долгие и чередования","q":"Каким сочетанием фонем Л. Р. Зиндер трактует долгий мягкий шипящий [ш’:] во всех случаях употребления?","options":["Монофонемой /ш’:/","Сочетанием /с’ч’/","Сочетанием /шч/","Сочетанием /шш/"],"correct":2,"exp":"Раздел 8: Л. Р. Зиндер исходит из того, что внутри фонемы не может проходить морфемная граница, и трактует [ш’:] как бифонемную реализацию сочетания /шч/ (/грушчик/, /шчи/, /во́шчик/)."},{"id":"q8","part":"p1","partLabel":"Часть 1 · Школы, долгие и чередования","q":"Какой фонетический процесс привёл к изменению этимологического *вед-ти → веСТи (алломорфы корня вед-/вод-/вожд-)?","options":["Ассимиляция по мягкости","Диссимиляция зубных смычных (дт > ст)","Качественная редукция гласного","Лабиализация согласного"],"correct":1,"exp":"Раздел 9: переход *вед-ти > вести произошёл вследствие диссимиляции зубных смычных (дт > ст)."},{"id":"q9","part":"p2","partLabel":"Часть 2 · Просодия, синтагма, ударение","q":"На какие два подраздела распадается просодический раздел фонетики?","options":["Морфонологию и орфоэпию","Артикуляционную и акустическую фонетику","Акцентологию и интонологию","Сегментацию и транскрипцию"],"correct":2,"exp":"Раздел 10: просодические характеристики сводятся к ударению и интонации, поэтому раздел распадается на акцентологию и интонологию."},{"id":"q10","part":"p2","partLabel":"Часть 2 · Просодия, синтагма, ударение","q":"Кто определил синтагму как «фонетическое единство, выражающее единое смысловое целое в процессе речи-мысли»?","options":["Л. В. Щерба","С. С. Высотский","Л. Р. Зиндер","И. А. Бодуэн де Куртенэ"],"correct":0,"exp":"Раздел 11: это классическое определение Л. В. Щербы, который исходил из единства смысловой и звуковой сторон языка при доминирующей роли смысла."},{"id":"q11","part":"p2","partLabel":"Часть 2 · Просодия, синтагма, ударение","q":"Что, по данным экспериментально-фонетических исследований, является наиболее существенной характеристикой русского словесного ударения?","options":["Исключительно повышение громкости (интенсивности)","Бо́льшая длительность ударного гласного по сравнению с безударным","Фиксированная позиция на первом слоге слова","Политоническое (мелодическое) изменение тона на каждом слоге"],"correct":1,"exp":"Раздел 12: громкость зависит от качества гласного ([а] громче [у], [и], [ы]) и позиции в слове (в «сады́» безударный сильнее ударного), поэтому существенной характеристикой русского ударения является длительность."},{"id":"q12","part":"p2","partLabel":"Часть 2 · Просодия, синтагма, ударение","q":"Какой язык приводится в лекции как пример количественного (квантитативного) ударения, при котором безударные гласные почти не редуцируются качественно?","options":["Польский","Чешский","Новогреческий","Венгерский"],"correct":2,"exp":"Раздел 12: пример количественного (квантитативного) ударения — новогреческий язык (гласный ударного слога удлиняется, а безударные не подвергаются качественной редукции)."},{"id":"q13","part":"p2","partLabel":"Часть 2 · Просодия, синтагма, ударение","q":"Как распределяется фиксированное ударение в чешском, польском и большинстве тюркских языков соответственно?","options":["На последнем / на первом / на предпоследнем слоге","На первом / на предпоследнем / на последнем слоге","На предпоследнем / на первом / на последнем слоге","Во всех трёх языках ударение разноместное и подвижное"],"correct":1,"exp":"Раздел 12: чешский и венгерский — на первом слоге; польский — на предпоследнем; большинство тюркских — на последнем."},{"id":"q14","part":"p3","partLabel":"Часть 3 · Клитики и виды ударения","q":"Кто предложил разделение клитик на абсолютные и относительные?","options":["Л. В. Щерба","С. С. Высотский","Н. Хомский","М. В. Панов"],"correct":1,"exp":"Раздел 13: разделение клитик на абсолютные и относительные предложено С. С. Высотским (1977)."},{"id":"q15","part":"p3","partLabel":"Часть 3 · Клитики и виды ударения","q":"Какие союзы-проклитики всегда сохраняют в произношении звук [о] без качественной редукции?","options":["да, так","но, то… то","до, на, при","чтобы, если"],"correct":1,"exp":"Раздел 13: союзы «но» и «то… то» всегда сохраняют в произношении [о] (мороз, но солнце [н°о̃ ∪ с°о́нцъ/ы]; овёс то рос, то полёг), выступая относительными проклитиками."},{"id":"q16","part":"p3","partLabel":"Часть 3 · Клитики и виды ударения","q":"Какой гласный произносится в союзе «да» и частице «так» независимо от положения по отношению к ударению?","options":["[а]","[ʌ]","[ъ]","[о]"],"correct":2,"exp":"Раздел 13: в союзе «да» и частице «так» произносится [ъ] вне зависимости от положения к ударению: река да море [дъ ∪ м°о́̃р’ь], Попросят, так вымою [тък ∪ вы́мъ̃иу]."},{"id":"q17","part":"p3","partLabel":"Часть 3 · Клитики и виды ударения","q":"В какой форме произнесения предлог «меж» («Меж ними всё рождало споры») выступает как абсолютная проклитика?","options":["[м’э̃ж ∪ н’и́̃м’ь]","[м’э̃ш ∪ н’и́̃м’ъ̃]","[м’и̃ж-н’и́̃м’ъ̃]","[м’иэ̃ш ∪ н’и́̃м’ъ̃]"],"correct":2,"exp":"Раздел 14: при произношении [м’и̃ж-н’и́̃м’ъ̃] (с редукцией гласного как внутри одного лексического слова) предлог «меж» — абсолютная проклитика; варианты с [э̃] или оглушением [ш] — относительная."},{"id":"q18","part":"p3","partLabel":"Часть 3 · Клитики и виды ударения","q":"Каким знаком обозначаются слабое и побочное (дополнительное) ударения и в чём особенность побочного ударения?","options":["Знаком акут [´]; оно обязательно в любом многосложном слове","Знаком гравис [`]; побочное ударение факультативно и может отсутствовать в потоке речи","Знаком тильда [̃]; встречается только у односложных предлогов","Знаком дуги [∪]; ставится исключительно в заимствованных словах"],"correct":1,"exp":"Раздел 15: и слабое, и побочное (грави́сное) ударение обозначаются грависом [`]. В отличие от основного словесного ударения, побочное факультативно и присутствует в слове не всегда."}];
+  const qModes = document.getElementById('lec-qmodes');
+  const qScore = document.getElementById('lec-qscore');
+  const qBox = document.getElementById('lec-quiz');
+
+  let qMode = 'all';
+  let qIdx = 0;
+  let picked = null;
+  let checked = false;
+  let scoreOk = 0;
+  let scoreTotal = 0;
+  const answered = new Map();
+
+  function list() {
+    return qMode === 'all' ? QUESTIONS : QUESTIONS.filter(x => x.part === qMode);
+  }
+
+  function updateScore() {
+    qScore.textContent = `${scoreOk} из ${scoreTotal}`;
+  }
+
+  function renderQuiz() {
+    const items = list();
+    if (!items.length) return;
+    if (qIdx >= items.length) qIdx = 0;
+    const item = items[qIdx];
+    const prev = answered.get(item.id);
+    if (prev && !checked) {
+      picked = prev.picked;
+      checked = true;
+    }
+
+    const optsHtml = item.options.map((text, idx) => {
+      let cls = 'lec-qopt';
+      if (checked) {
+        if (idx === item.correct) cls += ' good';
+        else if (idx === picked) cls += ' bad';
+      } else if (idx === picked) {
+        cls += ' sel';
+      }
+      return `<button type="button" class="${cls}" data-opt="${idx}" aria-pressed="${picked === idx}" ${checked ? 'disabled' : ''}>
+        <span class="lec-qnum">${idx + 1}.</span>
+        <span>${text}</span>
+      </button>`;
+    }).join('');
+
+    let feedbackHtml = '';
+    if (checked) {
+      const isRight = picked === item.correct;
+      feedbackHtml = `<div class="lec-qfb ${isRight ? 'good' : 'bad'}">
+        <strong>${isRight ? 'Верно.' : 'Неверно.'}</strong> ${item.exp}
+      </div>`;
+    }
+
+    const isLast = qIdx === items.length - 1;
+    qBox.innerHTML = `
+      <div class="lec-qmeta">
+        <span>${item.partLabel}</span>
+        <span aria-hidden="true">·</span>
+        <span>Вопрос ${qIdx + 1} из ${items.length}</span>
+      </div>
+      <p class="lec-qq">${item.q}</p>
+      <div class="lec-qopts" role="group" aria-label="Варианты ответа">${optsHtml}</div>
+      ${feedbackHtml}
+      <div class="sn-qbtns">
+        ${!checked
+          ? `<button type="button" class="mbtn" id="lec-qcheck" ${picked === null ? 'disabled' : ''}>Проверить ответ</button>`
+          : `<button type="button" class="mbtn" id="lec-qnext">${isLast ? 'Начать заново' : 'Следующий вопрос'}</button>`}
+        <button type="button" class="mbtn ghost" id="lec-qprev" ${qIdx === 0 ? 'disabled' : ''}>Предыдущий</button>
+        <button type="button" class="mbtn ghost" id="lec-qreset">Сбросить счёт</button>
+      </div>`;
+  }
+
+  qBox.addEventListener('click', e => {
+    const opt = e.target.closest('[data-opt]');
+    if (opt && !opt.disabled) {
+      picked = Number(opt.dataset.opt);
+      renderQuiz();
+      const btn = qBox.querySelector(`[data-opt="${picked}"]`);
+      if (btn) btn.focus();
+      return;
+    }
+
+    const id = e.target.id;
+    const items = list();
+    const item = items[qIdx];
+
+    if (id === 'lec-qcheck' && picked !== null && !checked) {
+      checked = true;
+      const right = picked === item.correct;
+      if (!answered.has(item.id)) {
+        scoreTotal++;
+        if (right) scoreOk++;
+        answered.set(item.id, { picked, right });
+        updateScore();
+      }
+      renderQuiz();
+      document.getElementById('lec-qnext')?.focus();
+    } else if (id === 'lec-qnext') {
+      if (qIdx < items.length - 1) {
+        qIdx++;
+        const nextItem = items[qIdx];
+        const prev = answered.get(nextItem.id);
+        picked = prev ? prev.picked : null;
+        checked = Boolean(prev);
+      } else {
+        // Restart current filtered topic cleanly
+        items.forEach(it => answered.delete(it.id));
+        qIdx = 0;
+        picked = null;
+        checked = false;
+      }
+      renderQuiz();
+    } else if (id === 'lec-qprev' && qIdx > 0) {
+      qIdx--;
+      const prevItem = items[qIdx];
+      const prev = answered.get(prevItem.id);
+      picked = prev ? prev.picked : null;
+      checked = Boolean(prev);
+      renderQuiz();
+    } else if (id === 'lec-qreset') {
+      answered.clear();
+      scoreOk = 0;
+      scoreTotal = 0;
+      qIdx = 0;
+      picked = null;
+      checked = false;
+      updateScore();
+      renderQuiz();
+    }
+  });
+
+  qModes.addEventListener('click', e => {
+    const b = e.target.closest('[data-qm]');
+    if (!b) return;
+    qMode = b.dataset.qm;
+    qModes.querySelectorAll('[data-qm]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    qIdx = 0;
+    const first = list()[0];
+    const prev = first ? answered.get(first.id) : null;
+    picked = prev ? prev.picked : null;
+    checked = Boolean(prev);
+    renderQuiz();
+  });
+
+  updateScore();
+  renderQuiz();
+})();
+
 </script>
 <script>
 /* ===== App Shell: Theme switcher, offline indicator, PWA install & staged updates ===== */
