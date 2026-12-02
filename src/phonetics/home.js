@@ -1,6 +1,5 @@
 /* ===== Главный экран: интерактивная карта созвездий (SVG) и классический список тем ===== */
-(function () {
-  const DATA = __SKY_DATA_JSON__;
+export function initHome(DATA) {
   const homeTab = document.getElementById('tab-home');
   if (!homeTab || !DATA) return;
 
@@ -788,4 +787,4 @@
   };
   applySettings(initialSettings);
   updateProgressVisuals();
-})();
+}

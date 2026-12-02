@@ -1,7 +1,7 @@
 /* ===== Вкладка «Лекции»: фильтр разделов и тесты для самопроверки ===== */
-(function(){
+export function initLectures(QUESTIONS) {
   const root = document.getElementById('tab-lec');
-  if (!root) return;
+  if (!root || !Array.isArray(QUESTIONS)) return;
 
   const filterBar = document.getElementById('lec-filter');
   const toc = document.getElementById('lec-toc');
@@ -38,7 +38,6 @@
   setPart(savedPart);
 
   /* --- Интерактивный тест по лекциям --- */
-  const QUESTIONS = __LECTURE_QUIZ_JSON__;
   const qModes = document.getElementById('lec-qmodes');
   const qScore = document.getElementById('lec-qscore');
   const qBox = document.getElementById('lec-quiz');
@@ -185,4 +184,4 @@
 
   updateScore();
   renderQuiz();
-})();
+}

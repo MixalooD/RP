@@ -1,5 +1,5 @@
 /* ===== App Shell: Theme switcher, offline indicator, PWA install & staged updates ===== */
-(function(){
+export function initAppShell() {
   const details = document.getElementById('app-tools');
   const install = document.getElementById('app-install');
   const check = document.getElementById('app-check');
@@ -265,6 +265,21 @@
       if (!registration?.active) status.textContent = 'Не удалось подготовить офлайн-доступ.';
     });
 
+  if ('serviceWorker' in navigator) {
+    let hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController) {
+        hadController = true;
+        return;
+      }
+      try {
+        if (sessionStorage.getItem('phonetics-sw-reloaded') === '1') return;
+        sessionStorage.setItem('phonetics-sw-reloaded', '1');
+      } catch {}
+      location.reload();
+    });
+  }
+
   window.addEventListener('online', () => checkForUpdates());
   window.addEventListener('offline', () => {
     if (registration?.active) status.textContent = 'Нет сети. ' + offlineReady;
@@ -275,4 +290,4 @@
   window.setInterval(() => {
     if (document.visibilityState === 'visible') checkForUpdates();
   }, 30 * 60 * 1000);
-})();
+}
