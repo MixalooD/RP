@@ -1,8 +1,8 @@
-// Self-contained offline cache and staged update worker modeled for GitHub Pages.
+// Self-contained offline cache (network-first for HTML, offline fallback) for GitHub Pages.
 const scope = self.registration.scope;
 const index = new URL('index.html', scope).href;
 const stagedIndex = new URL('index.html?phonetics-staged', scope).href;
-const cacheName = 'phonetics-study:' + scope;
+const cacheName = 'phonetics-study-v2:' + scope;
 const fontCacheName = 'phonetics-fonts:' + scope;
 const appAssets = [
   'manifest.webmanifest',
@@ -43,19 +43,26 @@ async function downloadIndex() {
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
-    const active = await cache.match(index);
     await cache.addAll(appAssets.map(url => new Request(url, { cache: 'reload' })));
-    if (active) {
-      await self.skipWaiting();
-      return;
-    }
-    const page = await downloadIndex();
-    await cache.put(index, page);
+    try {
+      const page = await downloadIndex();
+      await cache.put(index, page);
+    } catch {}
     await self.skipWaiting();
   })());
 });
 
-self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(
+      keys
+        .filter(k => k.startsWith('phonetics-study:') && k !== cacheName)
+        .map(k => caches.delete(k))
+    );
+    await self.clients.claim();
+  })());
+});
 
 self.addEventListener('fetch', event => {
   const { request } = event;
@@ -85,9 +92,23 @@ self.addEventListener('fetch', event => {
     (request.mode === 'navigate' && url.origin + url.pathname === scope);
   if (!pageRequest && !appAssets.includes(url.href)) return;
 
+  if (pageRequest) {
+    event.respondWith((async () => {
+      const cache = await caches.open(cacheName);
+      try {
+        const fresh = await downloadIndex();
+        await cache.put(index, fresh.clone());
+        return fresh;
+      } catch {
+        return await cache.match(index) || fetch(request);
+      }
+    })());
+    return;
+  }
+
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
-    return await cache.match(pageRequest ? index : url.href) || fetch(request);
+    return await cache.match(url.href) || fetch(request);
   })());
 });
 

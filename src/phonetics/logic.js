@@ -402,7 +402,7 @@ export function resolveTab(hash, stored, validTabs = ['home', 'j', 'mfsh', 'nd',
 }
 
 export function resolveTheme(stored) {
-  return stored === 'light' || stored === 'dark' ? stored : 'auto';
+  return stored === 'auto' || stored === 'light' || stored === 'dark' ? stored : 'dark';
 }
 
 export function validateStudyHtml(html) {

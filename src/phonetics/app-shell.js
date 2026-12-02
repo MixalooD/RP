@@ -81,23 +81,26 @@
   });
   syncSkySettings(skySettings, false);
 
-  /* --- Theme management (auto / light / dark) --- */
+  /* --- Theme management (auto / light / dark; dark by default) --- */
+  const THEME_KEY = 'phonetics-theme-v2';
   function syncThemeColor() {
     if (!themeMeta) return;
     const isDark = document.documentElement.dataset.theme === 'dark' ||
       (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
     themeMeta.setAttribute('content', isDark ? '#121419' : '#F3F5F2');
   }
-  function applyTheme(mode) {
-    const clean = (mode === 'light' || mode === 'dark') ? mode : 'auto';
+  function applyTheme(mode, persist = false) {
+    const clean = (mode === 'auto' || mode === 'light' || mode === 'dark') ? mode : 'dark';
     if (clean === 'auto') delete document.documentElement.dataset.theme;
     else document.documentElement.dataset.theme = clean;
     themeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeOpt === clean)));
-    try { localStorage.setItem('phonetics-theme', clean); } catch {}
+    if (persist) {
+      try { localStorage.setItem(THEME_KEY, clean); } catch {}
+    }
     syncThemeColor();
   }
-  themeBtns.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeOpt)));
-  try { applyTheme(localStorage.getItem('phonetics-theme') || 'auto'); } catch { applyTheme('auto'); }
+  themeBtns.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeOpt, true)));
+  try { applyTheme(localStorage.getItem(THEME_KEY) || 'dark', false); } catch { applyTheme('dark', false); }
   try {
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeColor);
   } catch {}

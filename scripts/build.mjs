@@ -28,7 +28,7 @@ const LECTURES_JS = path.join(ROOT, 'src/phonetics/lectures.js');
 const OUT_HTML = path.join(ROOT, 'index.html');
 const MANIFEST_PATH = path.join(ROOT, 'manifest.webmanifest');
 
-function buildHtml() {
+export function buildHtml() {
   const raw = fs.readFileSync(SOURCE_HTML, 'utf8');
   const shellCss = fs.readFileSync(SHELL_CSS, 'utf8');
   const shellJs = fs.readFileSync(SHELL_JS, 'utf8');
@@ -79,10 +79,12 @@ function buildHtml() {
   const rawScriptsHtml = bodyInner.slice(firstScript).trim();
   const origTabsDecl = "const TABS={j:'app',mfsh:'tab-mfsh',nd:'tab-nd',snd:'tab-snd'};";
   const origFallback1 = "if(!TABS[k]) k='mfsh';";
+  const origStoredRead = "if(!TABS[k]){ try{k=localStorage.getItem('j-tab')}catch(e){k=null} }";
   const origFallback2 = "open(TABS[k]?k:'mfsh');";
   if (
     !rawScriptsHtml.includes(origTabsDecl) ||
     !rawScriptsHtml.includes(origFallback1) ||
+    !rawScriptsHtml.includes(origStoredRead) ||
     !rawScriptsHtml.includes(origFallback2)
   ) {
     throw new Error('Could not locate TABS router hooks in source inline scripts');
@@ -90,10 +92,11 @@ function buildHtml() {
   const scriptsHtml = rawScriptsHtml
     .replace(origTabsDecl, "const TABS={home:'tab-home',j:'app',mfsh:'tab-mfsh',nd:'tab-nd',snd:'tab-snd',lec:'tab-lec'};")
     .replace(origFallback1, "if(!TABS[k]) k='home';")
+    .replace(origStoredRead, "if(!TABS[k]){ k='home'; }")
     .replace(origFallback2, "open(TABS[k]?k:'home');");
 
   const html = `<!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -104,10 +107,10 @@ function buildHtml() {
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="phonetics-app" content="1">
-<meta name="theme-color" id="meta-theme-color" content="#F3F5F2">
+<meta name="theme-color" id="meta-theme-color" content="#121419">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Фонетика МФШ">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
@@ -151,9 +154,9 @@ ${shellCss}
         <div class="theme-row">
           <span class="theme-lbl">Тема чтения</span>
           <div class="theme-seg" role="group" aria-label="Тема чтения">
-            <button type="button" data-theme-opt="auto" aria-pressed="true">Авто</button>
+            <button type="button" data-theme-opt="auto" aria-pressed="false">Авто</button>
             <button type="button" data-theme-opt="light" aria-pressed="false">Светлая</button>
-            <button type="button" data-theme-opt="dark" aria-pressed="false">Тёмная</button>
+            <button type="button" data-theme-opt="dark" aria-pressed="true">Тёмная</button>
           </div>
         </div>
         <button type="button" id="app-install">Установить</button>
@@ -238,11 +241,14 @@ function verifyProject() {
   });
 }
 
-if (!checkOnly) {
-  const html = buildHtml();
-  fs.writeFileSync(OUT_HTML, html, 'utf8');
-  console.log(`Built index.html (${Buffer.byteLength(html, 'utf8')} bytes)`);
-}
+const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === __filename;
+if (isDirectRun) {
+  if (!checkOnly) {
+    const html = buildHtml();
+    fs.writeFileSync(OUT_HTML, html, 'utf8');
+    console.log(`Built index.html (${Buffer.byteLength(html, 'utf8')} bytes)`);
+  }
 
-verifyProject();
-console.log('Verification passed.');
+  verifyProject();
+  console.log('Verification passed.');
+}

@@ -187,7 +187,9 @@ test('Tab, theme, and HTML integrity helpers follow contract', () => {
 
   assert.equal(resolveTheme('dark'), 'dark');
   assert.equal(resolveTheme('light'), 'light');
-  assert.equal(resolveTheme('anything-else'), 'auto');
+  assert.equal(resolveTheme('auto'), 'auto');
+  assert.equal(resolveTheme('anything-else'), 'dark');
+  assert.equal(resolveTheme(null), 'dark');
 
   assert.equal(validateStudyHtml('<!doctype html><html><head><meta name="phonetics-app" content="1"></head><body>ok</body></html>'), true);
   assert.equal(validateStudyHtml('<!doctype html><html><head></head><body>ok</body></html>'), false);
