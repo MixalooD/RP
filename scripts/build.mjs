@@ -4,6 +4,14 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { validateStudyHtml } from '../src/phonetics/logic.js';
 import { LECTURE_QUIZ } from '../src/phonetics/lectures-data.js';
+import {
+  SKY_BOUNDS,
+  CONSTELLATIONS,
+  STARS,
+  EDGES,
+  CROSS_LINKS,
+  generateBackgroundStars,
+} from '../src/phonetics/sky-data.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -13,6 +21,8 @@ const checkOnly = process.argv.includes('--check');
 const SOURCE_HTML = path.join(ROOT, 'public/assets/aistudio/________j_________1__9e240210.html');
 const SHELL_CSS = path.join(ROOT, 'src/phonetics/app-shell.css');
 const SHELL_JS = path.join(ROOT, 'src/phonetics/app-shell.js');
+const HOME_HTML = path.join(ROOT, 'src/phonetics/home.html');
+const HOME_JS = path.join(ROOT, 'src/phonetics/home.js');
 const LECTURES_HTML = path.join(ROOT, 'src/phonetics/lectures.html');
 const LECTURES_JS = path.join(ROOT, 'src/phonetics/lectures.js');
 const OUT_HTML = path.join(ROOT, 'index.html');
@@ -22,6 +32,21 @@ function buildHtml() {
   const raw = fs.readFileSync(SOURCE_HTML, 'utf8');
   const shellCss = fs.readFileSync(SHELL_CSS, 'utf8');
   const shellJs = fs.readFileSync(SHELL_JS, 'utf8');
+  const homeHtml = fs.readFileSync(HOME_HTML, 'utf8').trim();
+  const homeJsRaw = fs.readFileSync(HOME_JS, 'utf8');
+  if (!homeJsRaw.includes('__SKY_DATA_JSON__')) {
+    throw new Error('Could not find __SKY_DATA_JSON__ placeholder in home.js');
+  }
+  const skyPayload = {
+    bounds: SKY_BOUNDS,
+    constellations: CONSTELLATIONS,
+    stars: STARS,
+    edges: EDGES,
+    crossLinks: CROSS_LINKS,
+    bgStars: generateBackgroundStars(96, SKY_BOUNDS),
+  };
+  const homeJs = homeJsRaw.replace('__SKY_DATA_JSON__', JSON.stringify(skyPayload));
+
   const lecturesHtml = fs.readFileSync(LECTURES_HTML, 'utf8').trim();
   const lecturesJsRaw = fs.readFileSync(LECTURES_JS, 'utf8');
   if (!lecturesJsRaw.includes('__LECTURE_QUIZ_JSON__')) {
@@ -53,13 +78,19 @@ function buildHtml() {
   const panelsHtml = bodyInner.slice(0, firstScript).trim();
   const rawScriptsHtml = bodyInner.slice(firstScript).trim();
   const origTabsDecl = "const TABS={j:'app',mfsh:'tab-mfsh',nd:'tab-nd',snd:'tab-snd'};";
-  if (!rawScriptsHtml.includes(origTabsDecl)) {
-    throw new Error('Could not locate TABS declaration in source inline scripts');
+  const origFallback1 = "if(!TABS[k]) k='mfsh';";
+  const origFallback2 = "open(TABS[k]?k:'mfsh');";
+  if (
+    !rawScriptsHtml.includes(origTabsDecl) ||
+    !rawScriptsHtml.includes(origFallback1) ||
+    !rawScriptsHtml.includes(origFallback2)
+  ) {
+    throw new Error('Could not locate TABS router hooks in source inline scripts');
   }
-  const scriptsHtml = rawScriptsHtml.replace(
-    origTabsDecl,
-    "const TABS={j:'app',mfsh:'tab-mfsh',nd:'tab-nd',snd:'tab-snd',lec:'tab-lec'};"
-  );
+  const scriptsHtml = rawScriptsHtml
+    .replace(origTabsDecl, "const TABS={home:'tab-home',j:'app',mfsh:'tab-mfsh',nd:'tab-nd',snd:'tab-snd',lec:'tab-lec'};")
+    .replace(origFallback1, "if(!TABS[k]) k='home';")
+    .replace(origFallback2, "open(TABS[k]?k:'home');");
 
   const html = `<!doctype html>
 <html lang="ru">
@@ -67,9 +98,9 @@ function buildHtml() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Фонема ‹j› и МФШ</title>
-<meta name="description" content="Учебные материалы по русской фонетике: варианты фонемы ‹j›, позиции и транскрипция по МФШ, плакаты курса, характеристика звуков, лекции и тесты">
+<meta name="description" content="Учебные материалы по русской фонетике: карта созвездий курса, варианты фонемы ‹j›, позиции и транскрипция по МФШ, плакаты курса, характеристика звуков, лекции и тесты">
 <meta property="og:title" content="Фонема ‹j› и МФШ">
-<meta property="og:description" content="Учебные материалы по русской фонетике: варианты фонемы ‹j›, позиции и транскрипция по МФШ, плакаты курса, характеристика звуков, лекции и тесты">
+<meta property="og:description" content="Учебные материалы по русской фонетике: карта созвездий курса, варианты фонемы ‹j›, позиции и транскрипция по МФШ, плакаты курса, характеристика звуков, лекции и тесты">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="phonetics-app" content="1">
@@ -96,27 +127,39 @@ ${shellCss}
   <div class="tabbar-in">
     <span class="brand"><span class="brand-ini" aria-hidden="true">‹j›</span><span class="brand-nm">Фонетика · МФШ</span></span>
     <nav class="tablist" role="tablist" aria-label="Разделы">
+      <button type="button" class="tab" role="tab" id="tb-home" data-tab="home" aria-controls="tab-home" aria-selected="true">Главная</button>
       <button type="button" class="tab" role="tab" id="tb-j" data-tab="j" aria-controls="app" aria-selected="false">Фонема <span class="ph">‹j›</span></button>
-      <button type="button" class="tab" role="tab" id="tb-mfsh" data-tab="mfsh" aria-controls="tab-mfsh" aria-selected="true">Позиции и МФШ</button>
+      <button type="button" class="tab" role="tab" id="tb-mfsh" data-tab="mfsh" aria-controls="tab-mfsh" aria-selected="false">Позиции и МФШ</button>
       <button type="button" class="tab" role="tab" id="tb-nd" data-tab="nd" aria-controls="tab-nd" aria-selected="false">Не для чайников</button>
       <button type="button" class="tab" role="tab" id="tb-snd" data-tab="snd" aria-controls="tab-snd" aria-selected="false">Характеристика звуков</button>
       <button type="button" class="tab" role="tab" id="tb-lec" data-tab="lec" aria-controls="tab-lec" aria-selected="false">Лекции</button>
     </nav>
     <details class="app-tools" id="app-tools">
-      <summary>Приложение</summary>
+      <summary>Настройки</summary>
       <div class="app-panel">
-        <button type="button" id="app-install">Установить</button>
-        <button type="button" id="app-check" disabled>Проверить обновления</button>
-        <a id="app-download" href="./index.html" download="fonetika-mfsh.html">Скачать HTML</a>
-        <a id="app-website" href="./" hidden>Открыть сайт</a>
+        <div class="set-group">
+          <span class="set-lbl">Главный экран</span>
+          <button type="button" class="set-switch" role="switch" id="opt-sky-enabled" aria-checked="true">
+            <span>Карта звёздного неба на главном экране</span>
+            <span class="set-track" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="set-switch" role="switch" id="opt-sky-anim" aria-checked="true">
+            <span>Анимация звёздного неба</span>
+            <span class="set-track" aria-hidden="true"></span>
+          </button>
+        </div>
         <div class="theme-row">
-          <span class="theme-lbl">Тема оформления</span>
-          <div class="theme-seg" role="group" aria-label="Тема оформления">
+          <span class="theme-lbl">Тема чтения</span>
+          <div class="theme-seg" role="group" aria-label="Тема чтения">
             <button type="button" data-theme-opt="auto" aria-pressed="true">Авто</button>
             <button type="button" data-theme-opt="light" aria-pressed="false">Светлая</button>
             <button type="button" data-theme-opt="dark" aria-pressed="false">Тёмная</button>
           </div>
         </div>
+        <button type="button" id="app-install">Установить</button>
+        <button type="button" id="app-check" disabled>Проверить обновления</button>
+        <a id="app-download" href="./index.html" download="fonetika-mfsh.html">Скачать HTML</a>
+        <a id="app-website" href="./" hidden>Открыть сайт</a>
         <p id="app-status" role="status">Подготавливаем доступ без интернета…</p>
       </div>
     </details>
@@ -124,6 +167,7 @@ ${shellCss}
 </header>
 <div class="offline-bar" id="offline-bar" role="status" hidden>Нет сети — используется сохранённая офлайн-копия.</div>
 <main>
+${homeHtml}
 ${panelsHtml}
 ${lecturesHtml}
 </main>
@@ -141,6 +185,9 @@ ${lecturesJs}
 <script>
 ${shellJs}
 </script>
+<script>
+${homeJs}
+</script>
 </body></html>`;
 
   if (!validateStudyHtml(html)) {
@@ -155,6 +202,9 @@ function verifyProject() {
     'sw.js',
     'src/phonetics/logic.js',
     'src/phonetics/logic.test.js',
+    'src/phonetics/sky-data.js',
+    'src/phonetics/sky-logic.js',
+    'src/phonetics/home.js',
     'src/phonetics/lectures-data.js',
     'src/phonetics/lectures.js',
     'src/phonetics/app-shell.js',

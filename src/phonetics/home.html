@@ -1,0 +1,75 @@
+<div class="tabpanel home-panel" id="tab-home" role="tabpanel" aria-labelledby="tb-home">
+  <!-- ===== РЕЖИМ 1: ИНТЕРАКТИВНАЯ КАРТА ЗВЁЗДНОГО НЕБА ===== -->
+  <section class="sky-shell" id="home-map-wrap" aria-label="Карта тем в виде созвездий">
+    <div class="sky-bar">
+      <div class="sky-chips" id="sky-chips" role="group" aria-label="Созвездия курса">
+        <button type="button" class="sky-chip" data-cid="all" aria-pressed="true">Все созвездия</button>
+      </div>
+      <div class="sky-bar-right">
+        <span class="sky-prog" id="sky-prog" aria-live="polite">0 / 27</span>
+        <button type="button" class="sky-mode-btn" id="sky-view-toggle" title="Переключиться на список тем">
+          <span aria-hidden="true">☰</span>
+          <span>Список</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sky-stage" id="sky-stage">
+      <svg id="sky-svg" class="sky-svg" role="application" aria-label="Интерактивная карта созвездий курса фонетики. Перетаскивайте для обзора, используйте колесо мыши или кнопки масштаба, нажмите на звезду для выбора темы."></svg>
+
+      <div class="sky-legend" aria-hidden="true">
+        <span><i class="lg-done"></i>изучено</span>
+        <span><i class="lg-solid"></i>созвездие</span>
+        <span><i class="lg-dash"></i>смысловая связь</span>
+      </div>
+
+      <div class="sky-controls" role="group" aria-label="Управление картой">
+        <button type="button" id="sky-zoom-in" aria-label="Приблизить" title="Приблизить">+</button>
+        <button type="button" id="sky-zoom-out" aria-label="Отдалить" title="Отдалить">−</button>
+        <button type="button" id="sky-reset" class="sky-reset-btn" title="Показать всю карту">Сбросить вид</button>
+      </div>
+
+      <aside class="sky-preview" id="sky-preview" aria-live="polite" hidden>
+        <div class="sky-pv-top">
+          <span class="sky-pv-const" id="sky-pv-const"></span>
+          <button type="button" class="sky-pv-close" id="sky-pv-close" aria-label="Закрыть карточку">×</button>
+        </div>
+        <h2 class="sky-pv-title" id="sky-pv-title"></h2>
+        <p class="sky-pv-desc" id="sky-pv-desc"></p>
+        <div class="sky-pv-foot">
+          <div class="sky-pv-state">
+            <span class="sky-pv-badge" id="sky-pv-status">Не изучено</span>
+            <button type="button" class="sky-pv-mark" id="sky-pv-mark">Отметить</button>
+          </div>
+          <button type="button" class="sky-pv-open" id="sky-pv-open">Открыть</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== РЕЖИМ 2: КЛАССИЧЕСКИЙ СПИСОК РАЗДЕЛОВ И ТЕМ ===== -->
+  <section class="wrap hlist-wrap" id="home-list-wrap" aria-label="Список разделов и тем" hidden>
+    <header class="top hlist-top">
+      <div class="intro">
+        <span class="eyebrow">Оглавление курса · все разделы</span>
+        <h1>Разделы и темы по фонетике</h1>
+        <p class="lead">Быстрый доступ ко всем лекциям, схемам и тренажёрам. Отмечайте пройденные темы — прогресс синхронизируется с картой созвездий.</p>
+      </div>
+      <div class="hlist-actions">
+        <span class="hlist-prog" id="hlist-prog">Изучено 0 из 27</span>
+        <button type="button" class="mbtn ghost hlist-mode-btn" id="list-view-toggle" title="Открыть карту звёздного неба">
+          <span aria-hidden="true">✦</span>
+          <span>Карта</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="hlist-searchbar">
+      <input type="search" id="home-search" class="hlist-input" placeholder="Поиск по темам, школам и терминам (например: Бодуэн, клитики, Якобсон, ‹j›)…" autocomplete="off" aria-label="Поиск по темам">
+      <button type="button" class="mbtn ghost" id="home-progress-reset">Сбросить прогресс</button>
+    </div>
+
+    <div class="hlist-grid" id="home-list-grid"></div>
+    <p class="hlist-empty" id="home-list-empty" hidden>По вашему запросу тем не найдено.</p>
+  </section>
+</div>

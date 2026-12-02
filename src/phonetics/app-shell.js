@@ -36,6 +36,51 @@
     }
   });
 
+  /* --- Sky map settings (enabled + animation, with prefers-reduced-motion support) --- */
+  const optSkyEnabled = document.getElementById('opt-sky-enabled');
+  const optSkyAnim = document.getElementById('opt-sky-anim');
+  const SKY_ENABLED_KEY = 'phonetics-sky-enabled';
+  const SKY_ANIM_KEY = 'phonetics-sky-anim';
+
+  function loadSkySettings() {
+    let rawEn = null;
+    let rawAnim = null;
+    try {
+      rawEn = localStorage.getItem(SKY_ENABLED_KEY);
+      rawAnim = localStorage.getItem(SKY_ANIM_KEY);
+    } catch {}
+    const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const skyEnabled = rawEn === 'false' || rawEn === '0' ? false : true;
+    const skyAnim = rawAnim === 'false' || rawAnim === '0' ? false : rawAnim === 'true' || rawAnim === '1' ? true : !reduced;
+    return { skyEnabled, skyAnim };
+  }
+
+  let skySettings = loadSkySettings();
+  window.__PHONETICS_SKY_SETTINGS__ = skySettings;
+
+  function syncSkySettings(next, persist = true) {
+    skySettings = { ...skySettings, ...next };
+    window.__PHONETICS_SKY_SETTINGS__ = skySettings;
+    if (optSkyEnabled) optSkyEnabled.setAttribute('aria-checked', String(skySettings.skyEnabled));
+    if (optSkyAnim) optSkyAnim.setAttribute('aria-checked', String(skySettings.skyAnim));
+    if (persist) {
+      try {
+        localStorage.setItem(SKY_ENABLED_KEY, String(skySettings.skyEnabled));
+        localStorage.setItem(SKY_ANIM_KEY, String(skySettings.skyAnim));
+      } catch {}
+    }
+    window.dispatchEvent(new CustomEvent('phonetics:sky-settings', { detail: skySettings }));
+  }
+
+  optSkyEnabled?.addEventListener('click', () => syncSkySettings({ skyEnabled: !skySettings.skyEnabled }));
+  optSkyAnim?.addEventListener('click', () => syncSkySettings({ skyAnim: !skySettings.skyAnim }));
+  window.addEventListener('phonetics:set-sky-enabled', e => {
+    if (e.detail && typeof e.detail.skyEnabled === 'boolean') {
+      syncSkySettings({ skyEnabled: e.detail.skyEnabled });
+    }
+  });
+  syncSkySettings(skySettings, false);
+
   /* --- Theme management (auto / light / dark) --- */
   function syncThemeColor() {
     if (!themeMeta) return;

@@ -26,6 +26,23 @@ import {
   filterLectureQuiz,
   evaluateLectureChoice,
 } from './lectures-data.js';
+import {
+  SKY_BOUNDS,
+  CONSTELLATIONS,
+  STARS,
+  EDGES,
+  CROSS_LINKS,
+  generateBackgroundStars,
+} from './sky-data.js';
+import {
+  computeOverviewCamera,
+  clampCamera,
+  zoomAtPoint,
+  computeConstellationCamera,
+  resolveSkySettings,
+  filterTopicsByQuery,
+  computeProgressStats,
+} from './sky-logic.js';
 
 test('phoneme <j>: intervocalic stressed [и́] yields Ø in course algorithm and Panov, differs from presentation', () => {
   const state = { prev: 'vow', next: 'i', str: 's', pstr: 's', vq: 'w' };
@@ -164,8 +181,9 @@ test('Sound quiz evaluator scores full and partial answers accurately', () => {
 test('Tab, theme, and HTML integrity helpers follow contract', () => {
   assert.equal(resolveTab('#j', 'mfsh'), 'j');
   assert.equal(resolveTab('#lec', 'mfsh'), 'lec');
+  assert.equal(resolveTab('#home', 'mfsh'), 'home');
   assert.equal(resolveTab('#unknown', 'snd'), 'snd');
-  assert.equal(resolveTab('', null), 'mfsh');
+  assert.equal(resolveTab('', null), 'home');
 
   assert.equal(resolveTheme('dark'), 'dark');
   assert.equal(resolveTheme('light'), 'light');
@@ -218,4 +236,58 @@ test('Lecture quiz evaluator distinguishes correct, incorrect, and invalid selec
     right: false,
     correctIndex: sample.correct,
   });
+});
+
+test('Constellation dataset has valid cross-references and deterministic background stars', () => {
+  const constIds = new Set(CONSTELLATIONS.map(c => c.id));
+  const starIds = new Set();
+  assert.equal(CONSTELLATIONS.length, 6);
+  assert.ok(STARS.length >= 25);
+
+  for (const s of STARS) {
+    assert.ok(!starIds.has(s.id), `duplicate star id ${s.id}`);
+    starIds.add(s.id);
+    assert.ok(constIds.has(s.constellation), `unknown constellation ${s.constellation}`);
+    assert.ok(s.x > 0 && s.x < SKY_BOUNDS.width);
+    assert.ok(s.y > 0 && s.y < SKY_BOUNDS.height);
+    assert.ok(['j', 'mfsh', 'nd', 'snd', 'lec'].includes(s.target.tab));
+  }
+
+  for (const [a, b] of EDGES) {
+    assert.ok(starIds.has(a) && starIds.has(b), `invalid edge ${a}-${b}`);
+  }
+  for (const link of CROSS_LINKS) {
+    assert.ok(starIds.has(link.from) && starIds.has(link.to), `invalid cross-link ${link.from}-${link.to}`);
+  }
+
+  const bg1 = generateBackgroundStars(40, SKY_BOUNDS);
+  const bg2 = generateBackgroundStars(40, SKY_BOUNDS);
+  assert.deepEqual(bg1, bg2);
+});
+
+test('Sky camera math, search filter, progress stats, and settings respect constraints', () => {
+  const vp = { width: 1200, height: 700 };
+  const overview = computeOverviewCamera(vp, SKY_BOUNDS);
+  assert.ok(overview.scale >= 0.55 && overview.scale <= 1.35);
+
+  const zoomed = zoomAtPoint(overview, 1.5, 600, 350, vp, SKY_BOUNDS);
+  assert.ok(zoomed.scale > overview.scale);
+
+  const clamped = clampCamera({ x: 99999, y: -99999, scale: 10 }, vp, SKY_BOUNDS);
+  assert.equal(clamped.scale, 2.8);
+  assert.ok(clamped.x <= vp.width * 0.42 + 1);
+
+  const focused = computeConstellationCamera('origins', STARS, { width: 390, height: 680 }, SKY_BOUNDS);
+  assert.ok(focused.scale >= 0.55 && focused.scale <= 2.05);
+
+  const hits = filterTopicsByQuery(STARS, 'Бодуэн');
+  assert.ok(hits.some(s => s.id === 's-baudouin'));
+
+  const stats = computeProgressStats(STARS, new Set(['s-baudouin', 's-mfsh-lec', 'non-existent']));
+  assert.equal(stats.done, 2);
+  assert.equal(stats.total, STARS.length);
+
+  assert.deepEqual(resolveSkySettings(null, null, false), { skyEnabled: true, skyAnim: true });
+  assert.deepEqual(resolveSkySettings(null, null, true), { skyEnabled: true, skyAnim: false });
+  assert.deepEqual(resolveSkySettings('false', 'true', true), { skyEnabled: false, skyAnim: true });
 });
