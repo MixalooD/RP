@@ -1,0 +1,371 @@
+/* ===== App Shell: 3-zone top bar, PWA menu, update notice, theme switcher ===== */
+html, body {
+  overflow-x: clip;
+}
+.tabbar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.tabbar-in {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.tabbar .brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 0;
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink);
+}
+.brand-ini {
+  font-family: var(--f-tr);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--pres);
+  line-height: 1;
+}
+.brand-nm {
+  font-family: var(--f-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.tablist {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.tablist::-webkit-scrollbar {
+  display: none;
+}
+.tab {
+  border: 0;
+  background: transparent;
+  padding: 7px 13px;
+  min-height: 36px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13.5px;
+  line-height: 1.2;
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.tab:hover {
+  color: var(--ink);
+}
+.tab[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  margin-bottom: 0;
+  border-color: transparent;
+}
+.tab .ph {
+  font-size: 1.05em;
+}
+
+/* App menu (<details class="app-tools">) modeled on MixalooD/SSL */
+.app-tools {
+  position: relative;
+  flex-shrink: 0;
+}
+.app-tools summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.app-tools summary::-webkit-details-marker {
+  display: none;
+}
+.app-tools summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.15s ease;
+}
+.app-tools[open] summary {
+  border-color: var(--pres);
+  background: var(--pres-soft);
+}
+.app-tools[open] summary::after {
+  transform: rotate(-135deg) translateY(-1px);
+}
+.app-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: min(296px, calc(100vw - 24px));
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 12px 32px rgba(18, 20, 25, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 50;
+}
+.app-panel > button,
+.app-panel > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.app-panel > button:hover:not([disabled]),
+.app-panel > a:hover {
+  border-color: var(--pres);
+  background: var(--pres-soft);
+}
+.app-panel > button#app-install {
+  background: var(--pres);
+  border-color: var(--pres);
+  color: var(--bg);
+  font-weight: 600;
+}
+.app-panel > button#app-install:hover {
+  opacity: 0.92;
+  background: var(--pres);
+}
+.app-panel > button[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.app-panel [hidden] {
+  display: none !important;
+}
+.theme-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.theme-row .theme-lbl {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.theme-seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.theme-seg button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.theme-seg button:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+.theme-seg button[aria-pressed="true"],
+.theme-seg button[aria-pressed="true"]:hover {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+#app-status {
+  margin: 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Update toast banner (<aside class="app-notice">) */
+.app-notice {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  max-width: min(360px, calc(100vw - 32px));
+  background: var(--surface);
+  border: 1px solid var(--pres);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 12px 32px rgba(18, 20, 25, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.app-notice[hidden] {
+  display: none !important;
+}
+.app-notice p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.app-notice .notice-btns {
+  display: flex;
+  gap: 8px;
+}
+.app-notice button {
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.app-notice button#app-apply {
+  background: var(--pres);
+  border-color: var(--pres);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+/* Subtle offline banner */
+.offline-bar {
+  background: var(--panov-soft);
+  color: var(--panov);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  padding: 6px 16px;
+}
+.offline-bar[hidden] {
+  display: none !important;
+}
+
+/* Subtle polish for touch targets, chip alignment, and tabular numbers */
+.pcard .chip {
+  align-self: flex-start;
+}
+.sn-score, .t44, .sn-t {
+  font-variant-numeric: tabular-nums;
+}
+.opt {
+  min-height: 38px;
+}
+.sn-q select {
+  min-height: 40px;
+}
+.wrap {
+  padding-top: 24px;
+}
+
+@media (max-width: 900px) {
+  .tabbar-in {
+    gap: 10px;
+    padding: 8px 12px;
+  }
+  .brand-nm {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .tabbar-in {
+    gap: 8px;
+    padding: 6px 10px;
+  }
+  .tabbar .brand {
+    display: none;
+  }
+  .tablist {
+    flex: 1;
+    min-width: 0;
+    padding-right: 14px;
+    -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+  }
+  .tab {
+    padding: 7px 10px;
+    font-size: 13px;
+    min-height: 38px;
+  }
+  .app-tools summary {
+    padding: 6px 10px;
+    font-size: 13px;
+    min-height: 38px;
+  }
+  .wrap {
+    padding-inline: 14px;
+    padding-block: 18px 44px;
+    gap: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab, .app-tools summary, .app-tools summary::after, .app-panel button, .app-panel a {
+    transition: none;
+  }
+}

@@ -1,0 +1,2406 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Фонема ‹j› и МФШ</title>
+<meta name="description" content="Учебные материалы по русской фонетике: варианты фонемы ‹j›, позиции и транскрипция по МФШ, плакаты курса и характеристика звуков">
+<meta property="og:title" content="Фонема ‹j› и МФШ">
+<meta property="og:description" content="Учебные материалы по русской фонетике: варианты фонемы ‹j›, позиции и транскрипция по МФШ, плакаты курса и характеристика звуков">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="phonetics-app" content="1">
+<meta name="theme-color" id="meta-theme-color" content="#F3F5F2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Фонетика МФШ">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+
+/* Layout: схема-«ряд чередований» сверху (корень ‹j› → 4 ветви презентации, под ними пунктиром — дополнения Панова), под ней карточка выбранного варианта, затем определитель позиции, расхождения, условные знаки. */
+:root{
+  --bg:#F3F5F2; --surface:#FFFFFF; --ink:#1B1E26; --muted:#5B6270; --line:#D3D7CE;
+  --pres:#2340A6; --pres-soft:#E5E9F8; --panov:#9A540C; --panov-soft:#F6EBDC;
+  --hl:#C4261C; --alg:#0B7568; --alg-soft:#DCF1EC; --ok:#27724A; --ok-soft:#E1F1E7; --bad:#AE2A20; --bad-soft:#F8E3E0; --none:#7A808C; --none-soft:#ECEDEF;
+  --f-display:"Literata", "PT Serif", Georgia, serif;
+  --f-body:"IBM Plex Sans", "PT Sans", "Segoe UI", system-ui, sans-serif;
+  --f-tr:"Gentium Book Plus", "Gentium Plus", "Charis SIL", "Noto Serif", "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#121419; --surface:#1A1D24; --ink:#E7E8E3; --muted:#A0A6B2; --line:#30343D;
+  --pres:#9DB0FF; --pres-soft:#1F2748; --panov:#E6A85E; --panov-soft:#33271A;
+  --hl:#FF7F72; --alg:#5FD3C0; --alg-soft:#11302B; --ok:#79D3A0; --ok-soft:#18301F; --bad:#FF8C80; --bad-soft:#3A1D1A; --none:#9AA0AB; --none-soft:#252830;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#121419; --surface:#1A1D24; --ink:#E7E8E3; --muted:#A0A6B2; --line:#30343D;
+  --pres:#9DB0FF; --pres-soft:#1F2748; --panov:#E6A85E; --panov-soft:#33271A;
+  --hl:#FF7F72; --alg:#5FD3C0; --alg-soft:#11302B; --ok:#79D3A0; --ok-soft:#18301F; --bad:#FF8C80; --bad-soft:#3A1D1A; --none:#9AA0AB; --none-soft:#252830;
+  color-scheme:dark; }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:28px 56px;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(28px,4.4vw,42px)}
+h2{font-size:22px}
+h3{font-size:17px}
+p{margin:0}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tr{font-family:var(--f-tr);font-size:1.12em;white-space:nowrap}
+.tr b{color:var(--hl);font-weight:700}
+.ph{font-family:var(--f-tr)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pres);outline-offset:2px}
+
+/* header */
+header.top{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+header.top .intro{display:flex;flex-direction:column;gap:10px;max-width:640px;min-width:0}
+header.top .lead{color:var(--muted)}
+.lead .k-pres{color:var(--pres);font-weight:600}
+.lead .k-pan{color:var(--panov);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:7px 14px;border-radius:999px;cursor:pointer;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.seg button[disabled]{opacity:.35;cursor:not-allowed}
+
+/* schema */
+.schema{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 20px 26px;overflow:hidden}
+.root-row{display:flex;justify-content:center;position:relative;padding-bottom:26px}
+.root-row::after{content:"";position:absolute;left:50%;bottom:0;height:26px;border-left:2px solid var(--pres)}
+.node{cursor:pointer;border:2px solid var(--pres);background:var(--surface);border-radius:12px;text-align:left;display:flex;flex-direction:column;gap:2px;padding:10px 12px;transition:background .15s, transform .15s;width:100%}
+.node:hover{background:var(--pres-soft)}
+.node[aria-current="true"]{background:var(--pres);color:var(--bg)}
+.node[aria-current="true"] .sym, .node[aria-current="true"] .nm, .node[aria-current="true"] .num{color:var(--bg)}
+.node.root{width:auto;align-items:center;padding:10px 26px;border-radius:999px}
+.node.root .sym{font-size:30px}
+.sym{font-family:var(--f-tr);font-size:26px;line-height:1.1;color:var(--pres);font-weight:700}
+.nm{font-size:13px;color:var(--muted)}
+.num{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--pres);font-weight:600}
+
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative;padding-top:22px}
+.cols::before{content:"";position:absolute;top:0;left:12.5%;right:12.5%;border-top:2px solid var(--pres)}
+.col{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0}
+.col::before{content:"";position:absolute;top:-22px;left:50%;height:22px;border-left:2px solid var(--pres)}
+.pos{list-style:none;margin:0;padding:0 0 0 2px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.pos li{display:flex;flex-direction:column;gap:1px;padding-left:10px;border-left:2px solid var(--pres-soft)}
+.pos .cond{color:var(--muted)}
+.pan-branch{display:flex;flex-direction:column;gap:8px;margin-top:4px;padding-left:12px;border-left:2px dashed var(--panov);position:relative}
+.pan-branch .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--panov);font-weight:600}
+.pan-branch .agree{font-size:13px;color:var(--muted)}
+.node.pan{border:1.5px dashed var(--panov);padding:8px 10px}
+.node.pan:hover{background:var(--panov-soft)}
+.node.pan .sym{font-size:20px;color:var(--panov)}
+.node.pan[aria-current="true"]{background:var(--panov);border-style:solid}
+.node.pan[aria-current="true"] .sym,.node.pan[aria-current="true"] .nm{color:var(--bg)}
+
+.pres-only .panov{display:none!important}
+
+/* detail */
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;scroll-margin-top:16px}
+.detail .head{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:baseline;padding:20px 22px;border-bottom:1px solid var(--line)}
+.detail .head .big{font-family:var(--f-tr);font-size:40px;line-height:1;font-weight:700;color:var(--pres)}
+.detail .head.is-pan .big{color:var(--panov)}
+.detail .head .ttl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pane{padding:18px 22px 22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pane + .pane{border-left:1px solid var(--line)}
+.pane.p1{background:var(--surface)}
+.pane.p2{background:var(--panov-soft)}
+.pane .tag{display:inline-flex;align-self:flex-start;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:3px 9px;border-radius:999px}
+.pane.p1 .tag{background:var(--pres-soft);color:var(--pres)}
+.pane.p2 .tag{background:var(--surface);color:var(--panov)}
+.pane ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.pane .src{font-size:12.5px;color:var(--muted)}
+.pane .empty{color:var(--muted);font-style:italic}
+.pres-only .detail{grid-template-columns:minmax(0,1fr)}
+.cmp{grid-column:1/-1;padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.chip.agree{background:var(--ok-soft);color:var(--ok)}
+.chip.refine{background:var(--panov-soft);color:var(--panov)}
+.chip.differ{background:var(--bad-soft);color:var(--bad)}
+.chip.only{background:var(--panov-soft);color:var(--panov);border:1px dashed var(--panov)}
+.chip.none{background:var(--none-soft);color:var(--none)}
+.cmp p{flex:1 1 300px;min-width:0}
+.chip.gap{background:var(--alg-soft);color:var(--alg)}
+.chip.algc{background:var(--alg);color:var(--bg)}
+.algrow{grid-column:1/-1;padding:14px 22px;border-top:1px solid var(--line);background:var(--alg-soft);display:flex;flex-direction:column;gap:6px}
+.algrow .tag{display:inline-flex;align-self:flex-start;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--surface);color:var(--alg)}
+.lead .k-alg{color:var(--alg);font-weight:600}
+/* algorithm section */
+.alg{display:flex;flex-direction:column;gap:16px}
+.alg-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.walker{background:var(--surface);border:1.5px solid var(--alg);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.crumbs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+.crumbs li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.crumbs .ans{font-weight:600}
+.crumbs .ans.y{color:var(--hl)} .crumbs .ans.n{color:var(--pres)}
+.wq{font-family:var(--f-display);font-size:20px;font-weight:700;text-wrap:balance}
+.whint{color:var(--muted);font-size:13.5px}
+.wbtns{display:flex;gap:10px;flex-wrap:wrap}
+.wbtn{border:0;border-radius:10px;padding:10px 22px;font-weight:600;cursor:pointer;font-size:15px}
+.wbtn.y{background:var(--hl);color:var(--bg)}
+.wbtn.n{background:var(--pres);color:var(--bg)}
+.wbtn.r{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500;padding:8px 14px;font-size:14px}
+.wres{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.wres .big{font-family:var(--f-tr);font-size:46px;font-weight:700;color:var(--alg);line-height:1}
+.wfinal{border-top:1px dashed var(--alg);padding-top:12px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.tree-wrap{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow-x:auto;min-width:0}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{padding-left:18px;border-left:1.5px solid var(--line);margin-left:6px}
+.tree li{padding:3px 0 3px 4px;font-size:13.5px}
+.tree .lab{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
+.tree .lab.y{color:var(--hl)} .tree .lab.n{color:var(--pres)}
+.tree .tq{display:inline-block;padding:2px 8px;border-radius:6px;border:1px solid var(--line)}
+.tree .tr-res{display:inline-block;padding:1px 10px;border-radius:6px;background:var(--alg-soft);color:var(--alg);font-family:var(--f-tr);font-weight:700;font-size:16px}
+.tree .on > .tq,.tree .on > .tr-res{outline:2px solid var(--alg);outline-offset:1px;background:var(--alg-soft)}
+.tree .tail{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--muted);font-size:13px}
+.algdiffs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.algdiffs li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.algdiffs h3{font-size:15px;font-family:var(--f-body);font-weight:600}
+.algdiffs p{color:var(--muted);font-size:14px}
+.algsum{background:var(--alg-soft);border-radius:12px;padding:14px 16px;font-size:14.5px}
+
+/* determinator */
+.det{display:flex;flex-direction:column;gap:16px}
+.det .qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.q{display:flex;flex-direction:column;gap:8px;min-width:0}
+.q .ql{font-size:13px;font-weight:600}
+.q .opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13.5px}
+.opt:hover:not([disabled]){border-color:var(--pres)}
+.opt[aria-pressed="true"]{background:var(--pres);border-color:var(--pres);color:var(--bg)}
+.opt[disabled]{opacity:.35;cursor:not-allowed}
+.formula{grid-column:1/-1;font-family:var(--f-tr);font-size:18px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.formula b{color:var(--hl)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.pres-only .res{grid-template-columns:repeat(2,minmax(0,1fr))}
+.res .cell{padding:16px 20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.res .cell + .cell{border-left:1px solid var(--line)}
+.res .c2{background:var(--panov-soft)}
+.res .c3{background:var(--alg-soft)}
+.res .c3 .rsym{color:var(--alg)}
+.res .steps{margin:0;padding-left:18px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.res .rsym{font-family:var(--f-tr);font-size:32px;font-weight:700;line-height:1.1}
+.res .c1 .rsym{color:var(--pres)}
+.res .c2 .rsym{color:var(--panov)}
+.res .foot{grid-column:1/-1;border-top:1px solid var(--line);padding:12px 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.res .foot p{flex:1 1 300px;min-width:0}
+.linkish{align-self:flex-start;text-align:left;background:none;border:0;padding:0;color:var(--pres);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* diffs + legend */
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px}
+.diffs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.diffs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start}
+.diffs .n{font-family:var(--f-display);font-weight:700;color:var(--panov);font-size:18px;line-height:1.3}
+.diffs h3{font-size:15px;font-family:var(--f-body);font-weight:600}
+.diffs p{grid-column:2;color:var(--muted);font-size:14px}
+.legend{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:13.5px;align-items:baseline}
+.legend dt{font-family:var(--f-tr);font-size:19px;color:var(--pres);text-align:center;min-width:44px}
+.legend dt.pz{color:var(--panov)}
+.legend dd{margin:0;color:var(--muted)}
+section > .sh{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+section > .sh p{color:var(--muted);max-width:720px}
+.sources{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:4px}
+
+@media (max-width:820px){
+  .cols{grid-template-columns:minmax(0,1fr);padding-top:0;padding-left:22px;gap:22px}
+  .cols::before{top:0;bottom:0;left:0;right:auto;border-top:0;border-left:2px solid var(--pres)}
+  .col::before{top:22px;left:-22px;height:0;width:22px;border-left:0;border-top:2px solid var(--pres)}
+  .root-row{justify-content:flex-start}
+  .root-row::after{left:0}
+  .detail,.res{grid-template-columns:minmax(0,1fr)}
+  .pane + .pane,.res .cell + .cell{border-left:0;border-top:1px solid var(--line)}
+  .det .qs{grid-template-columns:minmax(0,1fr)}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .alg-grid,.algdiffs{grid-template-columns:minmax(0,1fr)}
+  .res,.pres-only .res{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){ .node{transition:none} }
+
+[hidden]{display:none!important}
+/* ===== вкладки ===== */
+.tabbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabbar-in{max-width:1120px;margin:0 auto;padding-inline:20px;display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap;padding-block:10px 0}
+.tabbar .brand{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:auto;padding-bottom:10px}
+.tab{border:1px solid transparent;border-bottom:0;background:transparent;padding:9px 16px 10px;border-radius:10px 10px 0 0;cursor:pointer;font-size:14.5px;color:var(--muted);font-weight:500}
+.tab[aria-selected="true"]{background:var(--surface);border-color:var(--line);color:var(--ink);font-weight:600;margin-bottom:-1px}
+.tab .ph{font-size:1.05em}
+
+/* ===== вкладка МФШ ===== */
+.lead .k-tb{color:var(--alg);font-weight:600}
+.mq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.mres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.pcard .feat{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.pcard .verdict{font-family:var(--f-display);font-size:24px;font-weight:700;line-height:1.15}
+.pcard.s .verdict{color:var(--ok)}
+.pcard.w .verdict{color:var(--bad)}
+.pcard.s{border-top:4px solid var(--ok)}
+.pcard.w{border-top:4px solid var(--bad)}
+.pcard .rule{font-weight:600}
+.pcard .row{font-size:14px}
+.pcard .row b{font-weight:600}
+.pcard .src-s{color:var(--pres)}
+.pcard .src-t{color:var(--alg)}
+.pcard .note{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.chip.kind{background:var(--none-soft);color:var(--ink)}
+.plists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.plist{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.plist h3{margin-bottom:10px}
+.plist .grp{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:10px 0 6px}
+.plist .grp.s{color:var(--ok)} .plist .grp.w{color:var(--bad)}
+.plist ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.plist li{padding:4px 8px;border-radius:8px;margin-left:-8px}
+.plist li.on{background:var(--pres-soft);outline:1.5px solid var(--pres)}
+.plist li .ex{display:block;color:var(--muted);font-size:13px}
+.plist li .tbx{display:block;color:var(--alg);font-size:12.5px}
+
+.mw-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.mwalker{background:var(--surface);border:1.5px solid var(--pres);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.mwalker .wq{font-family:var(--f-display);font-size:20px;font-weight:700;text-wrap:balance}
+.mwalker .whint{color:var(--muted);font-size:13.5px}
+.mbtn{border:0;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer;font-size:15px;background:var(--pres);color:var(--bg)}
+.mbtn.alt{background:var(--ink)}
+.mbtn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500;padding:8px 14px;font-size:14px}
+.mres-big{font-family:var(--f-display);font-size:22px;font-weight:700;color:var(--pres)}
+.steps3{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:st}
+.steps3 li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 46px;position:relative;font-size:14px;counter-increment:st}
+.steps3 li::before{content:counter(st);position:absolute;left:14px;top:11px;width:22px;height:22px;border-radius:50%;background:var(--pres);color:var(--bg);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.steps3 li.on{outline:2px solid var(--pres)}
+.rules2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.rbox{background:var(--pres-soft);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:14px;min-width:0}
+.rbox h3{font-size:15px;font-family:var(--f-body);font-weight:700}
+
+.hy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.hcard .hw{font-weight:600}
+.hcard .hh{font-family:var(--f-tr);font-size:24px;font-weight:700;color:var(--pres)}
+.hcard.tb .hh{color:var(--alg)}
+.hcard .why{font-size:13.5px;color:var(--muted)}
+.hcard .who{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--pres)}
+.hcard.tb .who{color:var(--alg)}
+.defbox{background:var(--surface);border-left:4px solid var(--pres);border-radius:0 12px 12px 0;padding:14px 18px;font-size:15px;max-width:820px}
+
+.wsel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.wbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.whead{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
+.whead .mf{font-family:var(--f-tr);font-size:26px;font-weight:700;color:var(--pres)}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px}
+.pch{font-family:var(--f-tr);font-size:20px;min-width:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.1}
+.pch small{font-family:var(--f-body);font-size:11px;color:var(--muted)}
+.pch.s{border-color:var(--ok)} .pch.w{border-color:var(--bad)} .pch.h{border-color:var(--pres);border-style:dashed}
+.pch[aria-pressed="true"]{background:var(--pres);color:var(--bg)}
+.pch[aria-pressed="true"] small{color:var(--bg)}
+.pdet{background:var(--bg);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14.5px;align-items:baseline}
+.pdet dt{color:var(--muted);font-size:13px}
+.pdet dd{margin:0}
+.legend2{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted)}
+.legend2 span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;border:2px solid var(--line);margin-right:6px;vertical-align:-2px}
+.legend2 .s::before{border-color:var(--ok)} .legend2 .w::before{border-color:var(--bad)} .legend2 .h::before{border-color:var(--pres);border-style:dashed}
+.samp{font-family:var(--f-tr);font-size:18px;background:var(--bg);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:nowrap}
+.olist{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+
+details.lw{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+details.lw + details.lw{margin-top:8px}
+details.lw summary{cursor:pointer;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+details.lw summary .w{font-weight:600}
+details.lw summary .tr{color:var(--pres)}
+details.lw ul{margin:8px 0 2px;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:3px}
+.flag{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14px}
+
+.t44{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+.t44 th,.t44 td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.t44 th{background:var(--bg);font-weight:600;font-size:13px}
+.t44 td.snd{font-family:var(--f-tr);font-size:18px;font-weight:700;text-align:center;color:var(--alg)}
+.t44 tr.click{cursor:pointer}
+.t44 tr.click:hover td{background:var(--alg-soft)}
+.t44 tr.on td{background:var(--alg-soft)}
+.t44 .grp{writing-mode:horizontal-tb;font-weight:600;background:var(--bg)}
+.tscroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.t44det{margin-top:10px;background:var(--alg-soft);border-radius:12px;padding:12px 16px;font-size:14px}
+.t43{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.t43 .col{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.t43 h3{margin-bottom:6px}
+.t43 .grp{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:10px 0 4px}
+.t43 .grp.s{color:var(--ok)} .t43 .grp.w{color:var(--bad)}
+.t43 ul{margin:0;padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:5px}
+.t43 .pr{color:var(--muted)}
+.discr{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.discr li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14px}
+.discr li b{display:block;margin-bottom:3px}
+
+@media (max-width:820px){
+  .mq,.mres,.plists,.mw-grid,.rules2,.hy,.t43{grid-template-columns:minmax(0,1fr)}
+}
+
+
+/* ===== вкладка «не для чайников» ===== */
+.nd-warn-k{color:var(--bad);font-weight:600}
+.nd-wrap{white-space:normal;line-height:1.7}
+.nd-note{color:var(--muted);font-size:14px;margin-top:10px}
+.nd-list{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.nd-pos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.nd-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.nd-box h3{margin-bottom:6px}
+.nd-t td{font-size:14px;font-family:var(--f-body)}
+.nd-t td .ph{font-weight:700;color:var(--alg)}
+.nd-t th{width:auto}
+@media (max-width:820px){.nd-pos{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== вкладка «Характеристика звуков» ===== */
+.sn-order{display:flex;flex-direction:column;gap:6px;margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.sn-t{border-collapse:collapse;font-size:12.5px;min-width:980px;width:100%}
+.sn-t th,.sn-t td{border:1px solid var(--line);padding:4px 5px;text-align:center;vertical-align:middle}
+.sn-t thead th{background:var(--bg);font-weight:600;font-size:12px;line-height:1.25}
+.sn-t .sn-vert{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.2em;font-weight:700;background:var(--bg)}
+.sn-t .sn-mn{text-align:left;font-weight:600;background:var(--bg);white-space:nowrap}
+.sn-t .sn-vc{font-weight:500;color:var(--muted);background:var(--bg)}
+.sn-t td{min-width:44px;height:38px}
+.sn-cell{font-family:var(--f-tr);font-size:17px;font-weight:700;border:1px solid transparent;background:transparent;color:var(--ink);border-radius:6px;padding:1px 5px;cursor:pointer;margin:1px}
+.sn-cell:hover{border-color:var(--pres)}
+.sn-cell.on{background:var(--pres);color:var(--bg)}
+.sn-cell.allo{font-weight:500;color:var(--muted)}
+.sn-fx{font-family:var(--f-tr);color:var(--none);font-size:12.5px;font-style:italic}
+.sn-card{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--pres);border-radius:0 12px 12px 0;padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+.sn-hint{color:var(--muted)}
+.sn-sym{font-family:var(--f-tr);font-size:30px;font-weight:700;color:var(--pres);line-height:1}
+.sn-line{font-size:16px;font-weight:600}
+.sn-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:14px}
+.sn-steps span{display:inline-block;width:18px;color:var(--muted);font-weight:600}
+.sn-steps em{font-style:normal;color:var(--muted)}
+.sn-ex{font-size:13.5px;color:var(--muted)}
+.sn-pick{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.sn-lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:6px}
+.sn-btns{display:flex;flex-wrap:wrap;gap:5px}
+.sn-btns .pch{min-width:40px;font-size:18px;padding:4px 8px}
+.sn-btns .pch.allo{color:var(--muted);border-style:dashed}
+.sn-modes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.sn-modes [aria-pressed="true"]{background:var(--pres);color:var(--bg);border-color:var(--pres)}
+.sn-score{margin-left:auto;font-weight:600;color:var(--muted)}
+.sn-quiz{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.sn-qsym{font-family:var(--f-tr);font-size:40px;font-weight:700;color:var(--pres);line-height:1}
+.sn-qfirst{font-size:14px;color:var(--muted)}
+.sn-qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.sn-q{display:flex;flex-direction:column;gap:4px;font-size:13.5px;border-radius:10px;padding:8px;border:1.5px solid transparent}
+.sn-q select{font:inherit;font-size:14.5px;padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.sn-q.good{border-color:var(--ok);background:var(--ok-soft)}
+.sn-q.bad{border-color:var(--bad);background:var(--bad-soft)}
+.sn-right{color:var(--bad);font-weight:600}
+.sn-qbtns{display:flex;gap:8px;flex-wrap:wrap}
+.sn-feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.sn-feat article{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.sn-feat h3{margin:0 0 10px;font-size:17px}
+.sn-feat ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:14px;font-size:14.5px}
+.sn-feat li b:first-child{display:block;margin-bottom:3px}
+.sn-feat small{display:block;margin-top:6px;color:var(--muted);font-size:13px}
+.sn-pairs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sn-pairs span{font-family:var(--f-tr);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:14px}
+.sn-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 10px;margin:6px 0 0}
+.sn-dl dt{font-weight:600}.sn-dl dd{margin:0}
+.sn-but{margin-top:8px;border-left:3px solid var(--bad);background:var(--bad-soft);padding:7px 10px;border-radius:0 8px 8px 0}
+.sn-but b:first-child{display:inline;color:var(--bad)}
+.sn-add{font-size:14px;border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:2px}
+.sn-add b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sn-add em{font-style:normal;color:var(--muted)}
+.sn-lbar{display:flex;justify-content:flex-end;margin-bottom:8px}
+.sn-lists{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px}
+.sn-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.sn-list li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;padding:7px 12px;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.sn-list li:first-child{border-top:0}
+.sn-ph{font-family:var(--f-tr);font-weight:700;font-size:17px;color:var(--pres)}
+.sn-ph.v{color:var(--muted);font-weight:600}
+.sn-addl{color:var(--muted)}
+.sn-list small{display:block;color:var(--muted);font-size:12.5px}
+@media (max-width:820px){.sn-feat,.sn-lists{grid-template-columns:minmax(0,1fr)}.sn-dl{grid-template-columns:minmax(0,1fr)}.sn-dl dd{margin-bottom:4px}}
+
+.sn-qres{font-size:14.5px}
+.sn-ok{color:var(--ok)} .sn-no{color:var(--bad)}
+@media (max-width:820px){.sn-pick{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== App Shell: 3-zone top bar, PWA menu, update notice, theme switcher ===== */
+html, body {
+  overflow-x: clip;
+}
+.tabbar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.tabbar-in {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 0;
+  margin: 0;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink);
+}
+.brand-ini {
+  font-family: var(--f-tr);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--pres);
+  line-height: 1;
+}
+.brand-nm {
+  font-family: var(--f-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.tablist {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.tablist::-webkit-scrollbar {
+  display: none;
+}
+.tab {
+  border: 0;
+  background: transparent;
+  padding: 7px 13px;
+  min-height: 36px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13.5px;
+  line-height: 1.2;
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.tab:hover {
+  color: var(--ink);
+}
+.tab[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  margin-bottom: 0;
+  border-color: transparent;
+}
+.tab .ph {
+  font-size: 1.05em;
+}
+
+/* App menu (<details class="app-tools">) modeled on MixalooD/SSL */
+.app-tools {
+  position: relative;
+  flex-shrink: 0;
+}
+.app-tools summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.app-tools summary::-webkit-details-marker {
+  display: none;
+}
+.app-tools summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.15s ease;
+}
+.app-tools[open] summary {
+  border-color: var(--pres);
+  background: var(--pres-soft);
+}
+.app-tools[open] summary::after {
+  transform: rotate(-135deg) translateY(-1px);
+}
+.app-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: min(296px, calc(100vw - 24px));
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 12px 32px rgba(18, 20, 25, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 50;
+}
+.app-panel button,
+.app-panel a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.app-panel button:hover:not([disabled]),
+.app-panel a:hover {
+  border-color: var(--pres);
+  background: var(--pres-soft);
+}
+.app-panel button#app-install {
+  background: var(--pres);
+  border-color: var(--pres);
+  color: var(--bg);
+  font-weight: 600;
+}
+.app-panel button#app-install:hover {
+  opacity: 0.92;
+  background: var(--pres);
+}
+.app-panel button[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.app-panel [hidden] {
+  display: none !important;
+}
+.theme-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.theme-row .theme-lbl {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.theme-seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.theme-seg button {
+  min-height: 32px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.theme-seg button:hover {
+  color: var(--ink);
+  background: transparent;
+  border-color: transparent;
+}
+.theme-seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+#app-status {
+  margin: 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Update toast banner (<aside class="app-notice">) */
+.app-notice {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  max-width: min(360px, calc(100vw - 32px));
+  background: var(--surface);
+  border: 1px solid var(--pres);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 12px 32px rgba(18, 20, 25, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.app-notice[hidden] {
+  display: none !important;
+}
+.app-notice p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.app-notice .notice-btns {
+  display: flex;
+  gap: 8px;
+}
+.app-notice button {
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.app-notice button#app-apply {
+  background: var(--pres);
+  border-color: var(--pres);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+/* Subtle offline banner */
+.offline-bar {
+  background: var(--panov-soft);
+  color: var(--panov);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  padding: 6px 16px;
+}
+.offline-bar[hidden] {
+  display: none !important;
+}
+
+/* Subtle polish for touch targets and tabular numbers */
+.sn-score, .t44, .sn-t {
+  font-variant-numeric: tabular-nums;
+}
+.opt {
+  min-height: 38px;
+}
+.sn-q select {
+  min-height: 40px;
+}
+.wrap {
+  padding-top: 24px;
+}
+
+@media (max-width: 900px) {
+  .tabbar-in {
+    gap: 10px;
+    padding: 8px 12px;
+  }
+  .brand-nm {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .tabbar-in {
+    gap: 8px;
+    padding: 6px 10px;
+  }
+  .brand {
+    display: none;
+  }
+  .tablist {
+    flex: 1;
+    min-width: 0;
+  }
+  .tab {
+    padding: 7px 10px;
+    font-size: 13px;
+    min-height: 38px;
+  }
+  .app-tools summary {
+    padding: 6px 10px;
+    font-size: 13px;
+    min-height: 38px;
+  }
+  .wrap {
+    padding-inline: 14px;
+    padding-block: 18px 44px;
+    gap: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab, .app-tools summary, .app-tools summary::after, .app-panel button, .app-panel a {
+    transition: none;
+  }
+}
+
+</style>
+</head>
+<body>
+<header class="tabbar">
+  <div class="tabbar-in">
+    <span class="brand"><span class="brand-ini" aria-hidden="true">‹j›</span><span class="brand-nm">Фонетика · МФШ</span></span>
+    <nav class="tablist" role="tablist" aria-label="Разделы">
+      <button type="button" class="tab" role="tab" id="tb-j" data-tab="j" aria-controls="app" aria-selected="false">Фонема <span class="ph">‹j›</span></button>
+      <button type="button" class="tab" role="tab" id="tb-mfsh" data-tab="mfsh" aria-controls="tab-mfsh" aria-selected="true">Позиции и МФШ</button>
+      <button type="button" class="tab" role="tab" id="tb-nd" data-tab="nd" aria-controls="tab-nd" aria-selected="false">Не для чайников</button>
+      <button type="button" class="tab" role="tab" id="tb-snd" data-tab="snd" aria-controls="tab-snd" aria-selected="false">Характеристика звуков</button>
+    </nav>
+    <details class="app-tools" id="app-tools">
+      <summary>Приложение</summary>
+      <div class="app-panel">
+        <button type="button" id="app-install">Установить</button>
+        <button type="button" id="app-check" disabled>Проверить обновления</button>
+        <a id="app-download" href="./index.html" download="fonetika-mfsh.html">Скачать HTML</a>
+        <a id="app-website" href="./" hidden>Открыть сайт</a>
+        <div class="theme-row">
+          <span class="theme-lbl">Тема оформления</span>
+          <div class="theme-seg" role="group" aria-label="Тема оформления">
+            <button type="button" data-theme-opt="auto" aria-pressed="true">Авто</button>
+            <button type="button" data-theme-opt="light" aria-pressed="false">Светлая</button>
+            <button type="button" data-theme-opt="dark" aria-pressed="false">Тёмная</button>
+          </div>
+        </div>
+        <p id="app-status" role="status">Подготавливаем доступ без интернета…</p>
+      </div>
+    </details>
+  </div>
+</header>
+<div class="offline-bar" id="offline-bar" role="status" hidden>Нет сети — используется сохранённая офлайн-копия.</div>
+<main>
+<div class="wrap tabpanel" id="app" role="tabpanel" aria-labelledby="tb-j">
+  <header class="top">
+    <div class="intro">
+      <span class="eyebrow">Фонетика · позиционные чередования</span>
+      <h1>Варианты фонемы <span class="ph">‹j›</span></h1>
+      <p class="lead"><span class="k-pres">Сплошные линии</span> — четыре варианта из презентации (основа). <span class="k-pan">Пунктир</span> — то, что добавляет М. В. Панов. <span class="k-alg">Бирюзовым</span> — алгоритм курса (Т. В. Губернская, Д. В. Салмина). Нажмите на любой узел, чтобы открыть разбор.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Что показывать">
+      <button id="mode-pres" type="button" aria-pressed="false">Только презентация</button>
+      <button id="mode-all" type="button" aria-pressed="true">Презентация + Панов</button>
+    </div>
+  </header>
+
+  <section class="schema" aria-label="Схема вариантов">
+    <div class="root-row"><button class="node root" data-id="root" type="button"><span class="sym">‹j›</span><span class="nm">фонема</span></button></div>
+    <div class="cols" id="cols"></div>
+  </section>
+
+  <section class="detail" id="detail" aria-live="polite"></section>
+
+  <section class="det">
+    <div class="sh">
+      <span class="eyebrow">Определитель</span>
+      <h2>Какой вариант будет в этой позиции?</h2>
+      <p>Выберите, что стоит до и после ‹j›. Слева ответ по презентации, в середине — по алгоритму курса, справа — что говорит Панов.</p>
+    </div>
+    <div class="qs" id="qs"></div>
+    <div class="res" id="res" aria-live="polite"></div>
+  </section>
+
+  <section class="alg" id="alg">
+    <div class="sh">
+      <span class="eyebrow">Алгоритм курса · Т. В. Губернская, Д. В. Салмина</span>
+      <h2>Алгоритм определения варианта фонемы <span class="ph">‹j›</span></h2>
+      <p>Блок-схема из курса «Современный русский литературный язык: Фонетика». Отвечайте «да» или «нет», справа подсвечивается пройденный путь.</p>
+    </div>
+    <div class="alg-grid">
+      <div class="walker" id="walker" aria-live="polite"></div>
+      <div class="tree-wrap"><ul class="tree" id="tree"></ul></div>
+    </div>
+    <div class="sh" style="margin:10px 0 0">
+      <h3>Сходится ли с презентацией</h3>
+    </div>
+    <p class="algsum" id="algsum"></p>
+    <ul class="algdiffs" id="algdiffs"></ul>
+  </section>
+
+  <section class="two">
+    <div class="panov">
+      <div class="sh">
+        <span class="eyebrow">Сверка источников</span>
+        <h2>Где Панов расходится с презентацией</h2>
+      </div>
+      <ol class="diffs" id="diffs"></ol>
+    </div>
+    <div>
+      <div class="sh">
+        <span class="eyebrow">Условные знаки</span>
+        <h2>Как читать транскрипцию</h2>
+      </div>
+      <dl class="legend" id="legend"></dl>
+    </div>
+  </section>
+
+  <footer class="sources">
+    <strong>Источники</strong>
+    <span>Основа: презентация «Варианты реализации фонемы ‹j›, отмечаемые в усложнённой транскрипции» (слайды 2–5).</span>
+    <span>Алгоритм: Губернская Т. В., Салмина Д. В. «Алгоритм определения варианта фонемы ‹j›» — для курса «Современный русский литературный язык: Фонетика».</span>
+    <span class="panov">П-79: Панов М. В. Современный русский язык. Фонетика. М.: Высшая школа, 1979. С. 24–26, 108–110, 244.</span>
+    <span class="panov">П-67: Панов М. В. Русская фонетика. М.: Просвещение, 1967. § 385 (с. 224), с. 36.</span>
+  </footer>
+</div>
+
+<div class="wrap tabpanel" id="tab-mfsh" role="tabpanel" aria-labelledby="tb-mfsh" hidden>
+  <header class="top">
+    <div class="intro">
+      <span class="eyebrow">Фонология · Московская школа</span>
+      <h1>Позиции и транскрипция по МФШ</h1>
+      <p class="lead"><span class="k-pres">Синим</span> — слайды с пары (основа). <span class="k-tb">Бирюзовым</span> — учебник И. С. Куликовой и Д. В. Салминой «Введение в языкознание». <span class="k-pan">Янтарным</span> — Панов. Где источники расходятся, верным считаем слайд.</p>
+    </div>
+  </header>
+
+  <section class="det" aria-labelledby="m-h1">
+    <div class="sh">
+      <span class="eyebrow">1 · Позиции согласных</span>
+      <h2 id="m-h1">Сильная или слабая?</h2>
+      <p>Укажите, где стоит согласный и что идёт после него. Звонкость-глухость и твёрдость-мягкость проверяются отдельно: одна и та же позиция может быть сильной по одному признаку и слабой по другому.</p>
+    </div>
+    <div class="mq" id="m-pq"></div>
+    <div class="mres" id="m-pres" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="m-h2">
+    <div class="sh">
+      <span class="eyebrow">Слайд «Позиции» (по Н. В. Богдановой; в учебнике — с. 157–158)</span>
+      <h2 id="m-h2">Списки позиций целиком</h2>
+      <p>Строка, подходящая под выбор в определителе, подсвечивается.</p>
+    </div>
+    <div class="plists" id="m-plists"></div>
+  </section>
+
+  <section aria-labelledby="m-h3">
+    <div class="sh">
+      <span class="eyebrow">2 · Алгоритм московской фонематической транскрипции</span>
+      <h2 id="m-h3">Как определить фонему</h2>
+      <p>Три шага из файла-образца и учебника (с. 158–159). Пройдите по шагам для любого звука.</p>
+    </div>
+    <div class="mw-grid">
+      <div class="mwalker" id="m-walker" aria-live="polite"></div>
+      <ol class="steps3" id="m-steps">
+        <li data-s="1"><b>Тип позиции.</b> Сильная — пишем фонему. Слабая — шаг 2.</li>
+        <li data-s="2"><b>Тип морфемы.</b> Ищем сильную позицию: в <b>корне</b> — только в этом же корне, в <b>аффиксе</b> — в том же аффиксе в любых словах. Нашли — пишем фонему, нет — шаг 3.</li>
+        <li data-s="3"><b>Гиперфонема.</b> Пишем все фонемы, которые по законам произношения могут здесь звучать.</li>
+      </ol>
+    </div>
+    <div class="rules2">
+      <div class="rbox">
+        <h3>В корне</h3>
+        <span>Сильную позицию ищем «в возможных видоизменениях исключительно этого корня».</span>
+        <span>серёжка → <b>серёжек</b> (ж), <b>се́рьги</b> (э); стог → <b>сто́га</b> (г); подставкой → <b>подставля́ть</b> (в).</span>
+      </div>
+      <div class="rbox">
+        <h3>В аффиксе</h3>
+        <span>Можно брать любые корни с тем же аффиксом; для окончаний — того же склонения или спряжения.</span>
+        <span>под- → <b>по́дпись</b> (о), <b>подлови́ть</b> (д); -ой → <b>копно́й, дуго́й, стено́й</b>; -ет → <b>поёт, зовёт, несёт</b>; -а → <b>стена́, тоска́, весна́</b>.</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="m-h4">
+    <div class="sh">
+      <span class="eyebrow">3 · Гиперфонема</span>
+      <h2 id="m-h4">Когда сильной позиции нет</h2>
+    </div>
+    <p class="defbox">«Ряд звуков, позиционно чередующихся в пределах одной морфемы, но представленных только в слабых позициях, называется гиперфонемой» (слайд «?Доп.»). В учебнике: гиперфонема — «группа фонем, способных реализоваться в данной позиции в виде конкретного аллофона»; она «появляется в абсолютно слабых позициях» (с. 158).</p>
+    <div class="hy" id="m-hy" style="margin-top:14px"></div>
+  </section>
+
+  <section aria-labelledby="m-h5">
+    <div class="sh">
+      <span class="eyebrow">4 · Разборы с пары</span>
+      <h2 id="m-h5">Слово по фонемам</h2>
+      <p>Нажмите на фонему, чтобы увидеть позицию и проверку.</p>
+    </div>
+    <div class="wsel" id="m-wsel" role="group" aria-label="Слово"></div>
+    <div class="wbox" id="m-wbox" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="m-h6">
+    <div class="sh">
+      <span class="eyebrow">5 · Задание II с</span>
+      <h2 id="m-h6">Комментарий к транскрипции: Лермонтов, «Мцыри»</h2>
+      <p>Транскрипция со слайда; под каждым словом — комментарий по алгоритму.</p>
+    </div>
+    <div class="samp">&lt;Т’Э/ИП’ ’ЭР’ О/А Д ’ИН С/ЗТАР’ ’ИК С’ЭДО́Й | РАЗВ ’АЛИН С/ТРАЖ ПОЛУЖИВО́Й | … СМ’ОТ ’АЙОТ ПЫЛ’ С—МО/АГ ’ИЛ’НИХ ПЛ’ИТ ||&gt;</div>
+    <div id="m-lerm" style="margin-top:12px"></div>
+    <div id="m-lflags" style="margin-top:12px;display:flex;flex-direction:column;gap:8px"></div>
+  </section>
+
+  <section aria-labelledby="m-h7">
+    <div class="sh">
+      <span class="eyebrow">6 · Образец из файла «Алгоритм московской фонематической транскрипции»</span>
+      <h2 id="m-h7">«Сосед мой поспешает в отъезжие поля с охотою своей…»</h2>
+    </div>
+    <div class="samp">&lt; со/а с’э́д мой посп’эша́йот в-отйе́з/сжий э/и пол’а́ с-о/а хо́тойу свойэ́й || &gt;</div>
+    <ol class="olist" id="m-samp" style="margin-top:10px"></ol>
+    <p style="margin-top:10px;color:var(--muted);font-size:14px">По ПФШ (для сравнения): /сас’э́т мой пасп’иша́(й)ит в-атйэ́жжы(й)и пал’а́ с-ахо́тайу свайэ́й ||/</p>
+  </section>
+
+  <section aria-labelledby="m-h8">
+    <div class="sh">
+      <span class="eyebrow">7 · Учебник, табл. 4.4 (с. 137)</span>
+      <h2 id="m-h8">Качественная редукция безударных гласных</h2>
+      <p>Нажмите на строку — появятся примеры и тип процесса.</p>
+    </div>
+    <div class="tscroll"><table class="t44" id="m-t44"></table></div>
+    <div class="t44det" id="m-t44det" aria-live="polite"></div>
+    <p class="defbox" style="margin-top:10px;border-left-color:var(--alg)"><b>Гласный [и]</b> в таблице не указан: он редуцируется в основном количественно. Но «в заударных слогах сильной качественной редукции может подвергаться также гласный „и“» (с. 136): е́дется [jэ́д’ьц:ʌ], разва́лин [рʌзва́л’ьн], си́ний [с’и́н’ьи̯]. В предударных слогах и в начале слова [и] сохраняется: не [н’и], и [и].</p>
+    <p class="defbox" style="margin-top:10px"><b>Абсолютный конец слова</b> — перед паузой и, по правилу с пары, перед гласным следующего слова. Здесь <b>слабая</b> редукция, как в 1-м предударном слоге: ва́та [ва́тʌ], зе́ркало [з’э́ркълʌ], го́ре [г°о́р’и]; не идётся и не… [н’ĩ_ид’°•о́ц:ʌ и_н’ĩ…]. Перед согласным следующего слова — обычная сильная: отли́чно па́дается [ʌтл’и́ч’нъ̃ па́дъьц:ʌ]. Вариант [ъ]/[ь] в абсолютном конце учебник допускает для разговорного стиля (лягушка [л’игу́шкʌ/ъ]).</p>
+  </section>
+
+  <section aria-labelledby="m-h9">
+    <div class="sh">
+      <span class="eyebrow">8 · Учебник, табл. 4.3 (с. 131–132)</span>
+      <h2 id="m-h9">Комбинаторно сильные и слабые позиции</h2>
+      <p>Слабость здесь вызвана соседним звуком (ассимиляция, аккомодация). Слабость из-за места в слове — оглушение на конце, редукция — называется позиционной (с. 129).</p>
+    </div>
+    <div class="t43" id="m-t43"></div>
+    <div class="defbox" style="margin-top:14px;max-width:none"><b>Как обозначать аккомодацию</b> (учебник, табл. 4.3 и образец задания 11, с. 177)
+      <ul style="margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:14.5px">
+        <li><span class="ph">[м’•а́л]</span> — точка <b>перед</b> гласным: прогрессивная переднерядная аккомодация гласного (а, о, у после мягкого, в том числе после [j]).</li>
+        <li><span class="ph">[да́•т’]</span> — точка <b>после</b> гласного: регрессивная переднерядная (а, о, у перед мягким).</li>
+        <li><span class="ph">[с’•а́•т’]</span> — точки <b>с двух сторон</b>: двусторонняя (между мягкими).</li>
+        <li><span class="ph">[цы́рк], [пʌд-ы́въj]</span> — [ы] на месте [и]: заднерядная прогрессивная (и, э после твёрдого).</li>
+        <li><span class="ph">[мã́к]</span> — тильда: назализация гласного после носового [м], [н] (и между носовыми).</li>
+        <li><span class="ph">[с°т°у́л]</span> — кружок: лабиализация согласного (или группы согласных) перед [о], [у].</li>
+        <li><span class="ph">[кн’иг’и]</span> (ср. книга) — аккомодационная палатализация: твёрдый смягчается перед [и], [э], если в других формах он твёрдый.</li>
+        <li><span class="ph">[л’•э́•д’]</span> — [э] после мягкого и перед мягким на паре тоже отмечают точками: гололе́дица [гълʌл’•э́•д’ьцʌ], е́дется [j•э́•д’ьц:ʌ]. В табл. 4.3 сказано, что [и], [э] после мягкого не аккомодируют (сера [с’э́рʌ]), но в образцах учебника точка перед [э] стоит: тесной [т’•э́снъ̃j], сердце [с’•э́рцы/ъ]. [и] после мягкого точками не отмечаем (сила [с’и́лʌ]).</li>
+        <li>Аккомодации нет: а, о, у, ы после твёрдого (сам, сом, сук, сыр).</li>
+        <li><span class="ph">[н’ĩ_ид’°•о́ц:ʌ и_н’ĩ_j•э́•д’ьц:ʌ]</span> — знак _ соединяет проклитики и энклитики со словом: не_идётся, и_не_е́дется, почему́_ж. Между самостоятельными словами — пробел.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="m-h10">
+    <div class="sh">
+      <span class="eyebrow">Сверка</span>
+      <h2 id="m-h10">Где слайды и учебник расходятся</h2>
+    </div>
+    <ul class="discr" id="m-discr"></ul>
+  </section>
+
+  <footer class="sources">
+    <strong>Источники</strong>
+    <span>Основа: слайды Д. В. Салминой «Фонетика» (фото с пары) и файл «Алгоритм московской фонематической транскрипции».</span>
+    <span>Учебник: Куликова И. С., Салмина Д. В. Введение в языкознание. М.: Юрайт, 2013. § 4.5 (с. 128–138), табл. 4.3 (с. 131–132), табл. 4.4 (с. 137); хрестоматия (Н. В. Богданова), с. 156–159.</span>
+    <span>Панов М. В. Современный русский язык. Фонетика. М., 1979.</span>
+  </footer>
+</div>
+
+<div class="wrap tabpanel" id="tab-nd" role="tabpanel" aria-labelledby="tb-nd" hidden>
+  <header class="top">
+    <div class="intro">
+      <span class="eyebrow">Плакаты Т. В. Губернской и Д. В. Салминой к курсу «Современный русский литературный язык: Фонетика»</span>
+      <h1>Фонетика «не для чайников»</h1>
+      <p class="lead">Интерактивный плакат «Фонетика не для чайников» (главный источник раздела) и три плаката «для чайников»: редукция, ч. 1 и 2, и переднерядная аккомодация. Плакаты сделаны для нашего курса, поэтому там, где они расходятся с учебником, верными считаем их. Опечатки и сомнительные места в плакатах отмечены <span class="nd-warn-k">красным</span>.</p>
+    </div>
+  </header>
+
+  <section aria-labelledby="nd-h0">
+    <div class="sh"><span class="eyebrow">Главный плакат</span><h2 id="nd-h0">Образец расширенной транскрипции</h2></div>
+    <div class="samp nd-wrap">[j°•у́нъь д°р°у•з’j•а́ || с’ив°о́•д’н’ъ д͡л’и_ва́с | пъфтʌр’•а́ьм i̯ь(ы)зыкʌзна̃•н’ъи | п’ишъм° у̃слʌжн’°•о̃н:°у•i̯°•у фънъ̃т’и́ч’ьс°к°у•i̯°•у трʌнскр’и́пцыi̯°•у ||]</div>
+    <p class="nd-note">«Юные друзья! Сегодня для вас повторяем языкознание, пишем усложнённую фонетическую транскрипцию». Что здесь видно:</p>
+    <ul class="nd-list">
+      <li>Знак _ соединяет клитику со словом: <span class="ph">[д͡л’и_ва́с]</span>.</li>
+      <li>Лабиализация переходит через границу слов: <span class="ph">[п’ишъм° у̃…]</span> — [м°] перед [у] следующего слова.</li>
+      <li>Дуга над [д͡л’], [д͡н] — фаукальный и боковой взрыв (см. ниже).</li>
+      <li>Вокализованный йот пишется <span class="ph">[i̯]</span> (i с дужкой снизу), перед [у] — <span class="ph">[i̯°]</span>.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="nd-h1">
+    <div class="sh"><span class="eyebrow">Плакаты «для чайников» 2 и 3</span><h2 id="nd-h1">Качественная редукция</h2>
+      <p>Количественной редукции подвергаются гласные верхнего подъёма ([и], [ы], [у]): сокращаются, но сохраняют тембр. Качественной — неверхнего ([а], [о], [э]). Сильная качественная редукция [и] в заударных слогах — тема курса СРЯ (так сказано на плакате).</p></div>
+    <div class="nd-pos">
+      <div class="nd-box"><h3>Слабая редукция</h3><p>Абсолютное начало слова, 1-й предударный слог, <b>абсолютный конец, если дальше пауза или следующее слово начинается с гласного</b>.</p></div>
+      <div class="nd-box"><h3>Сильная редукция</h3><p>2-й, 3-й и дальше предударные, заударные, <b>абсолютный конец, если следующее слово начинается с согласного</b>.</p></div>
+    </div>
+    <div class="tscroll" style="margin-top:14px"><table class="t44 nd-t">
+      <thead><tr><th></th><th>После твёрдого (и в абсолютном начале)</th><th>После мягкого</th></tr></thead>
+      <tbody>
+        <tr><th>Слабая, без аккомодации</th><td><span class="ph">&lt;а&gt;, &lt;о&gt; → [ʌ] ([α])</span><br>акваланг [ʌквʌла́нк], оборот [ʌбʌр°о́т]; Палата открыта. [пʌла́тʌ ʌткры́тʌ ||]; Золото исчезло. [з°о́лътʌ иш’:•э́злʌ ||]</td><td><span class="ph">&lt;э&gt; → [и]</span><br>седьмой [с’ид’м°о̃•i̯]; в шарфе и шляпе [ф_ша́рф’и и_шл’•а́•п’и ||]</td></tr>
+        <tr><th>Сильная, без аккомодации</th><td><span class="ph">&lt;а&gt;, &lt;о&gt; → [ъ]</span><br>косоворотка [късъвʌр°о́ткʌ/ъ], задавака [зъдʌва́кʌ/ъ]; город [г°о́рът], выпас [вы́пъс]; Палата закрыта. [пʌла́тъ зʌкры́тʌ ||]</td><td><span class="ph">&lt;э&gt; → [ь]</span><br>перебежать [п’ьр’ьб’ижа́•т’], осень [о́•с’ьн’]; в шляпе большой [ф_шл’•а́•п’ь бʌл’ш°о́•i̯ ||]</td></tr>
+        <tr><th>Слабая + аккомодация</th><td><span class="ph">&lt;э&gt; → [ы]</span> (заднерядная)<br>наш этаж [наш ыта́ш], цена [цына̃́]; Ветер всё тише и тише… [в’•э́•т’ьр фс’°•о́ т’и́шы и_т’и́шы ||]</td><td><span class="ph">&lt;а&gt;, &lt;о&gt; → [и]</span> (переднерядная)<br>ряды [р’иды́] (&lt;р’ат&gt;), ледок [л’ид°о́к] (&lt;л’от&gt;); тётя ушла [т’°•о́•т’и ушла́ ||]; поле овса [п°о́•л’и ʌфса́ ||] (&lt;пол’о&gt; = &lt;окно&gt;)</td></tr>
+        <tr><th>Сильная + аккомодация</th><td><span class="ph">&lt;э&gt; → [ъ]</span> (заднерядная)<br>ценовой [цънʌв°о́•i̯], вышелушенный [вы́шъл°ушън:ыi̯]; тише воды ниже травы [т’и́шъ вʌды́ н’ĩжъ трʌвы́ ||]</td><td><span class="ph">&lt;а&gt;, &lt;о&gt; → [ь]</span> (переднерядная)<br>рядовой [р’ьдъв°о́•i̯], ледяной [л’ьд’ин°о̃•i̯]; участь [у́•ч’ьс’т’], наледь [на́•л’ьт’]; тётя зашла [т’°•о́•т’ь зʌшла́ ||]; поле ржи [п°о́•л’ь ржы́ ||]</td></tr>
+      </tbody>
+    </table></div>
+    <p class="nd-note">Шпаргалка с плаката: заднерядная — [э]→[ы], [и]→[ы], [ь]→[ъ]; переднерядная — [а], [о] → [•а], [•о]; [ʌ]→[и] (слабая), [ъ]→[ь] (сильная).</p>
+  </section>
+
+  <section aria-labelledby="nd-h2">
+    <div class="sh"><span class="eyebrow">Плакат «для чайников» 4</span><h2 id="nd-h2">Переднерядная аккомодация</h2>
+      <p>Гласные (кроме [и] и [ы]) рядом с мягкими согласными становятся более передними. В транскрипции: «ча — ща пиши не с буквой А, а с переднерядной аккомодацией»: [ч’•а́с] — [ч’исы́] — [ч’ьсʌфш’:и́к].</p></div>
+    <div class="t43">
+      <div class="col"><h3>&lt;у&gt; — и под ударением, и без ударения: знак [•]</h3><ul>
+        <li>после мягкого: чупа-чупс [ч’°•упʌч’°•у́пс]</li>
+        <li>перед мягким: окультурить [ʌк°у•л’т°у́•р’ит’]</li>
+        <li>между мягкими: кочующий [кʌч’°•у́•i̯°•у•ш’:иi̯] (на плакате [j°], см. сверку)</li></ul></div>
+      <div class="col"><h3>&lt;э&gt;, &lt;а&gt;, &lt;о&gt; под ударением: знак [•]</h3><ul>
+        <li>после мягкого: сев [с’•э́ф], ряд [р’•а́т], тёс [т’°•о́с]</li>
+        <li>перед мягким: шесть [шэ́•с’т’], рать [ра́•т’], толь [т°о́•л’]</li>
+        <li>между мягкими: сеть [с’•э́•т’], рябь [р’•а́•п’], тётя [т’°•о́•т’и/ь]</li></ul></div>
+      <div class="col"><h3>&lt;а&gt;, &lt;о&gt; без ударения</h3><ul>
+        <li>Точку не ставим: аккомодация уже входит в [и] (слабая редукция) и [ь] (сильная): ряды [р’иды́], рядовой [р’ьдъв°о́•i̯].</li></ul></div>
+      <div class="col"><h3>Важно для наших разборов</h3><ul>
+        <li><b>[э] после мягкого точку получает</b> (сев, сеть). В табл. 4.3 учебника сказано обратное, но плакат сделан для нашего курса — верным считаем его.</li>
+        <li>После выпавшего [j] мягкое влияние йота сохраняется: мо́ем [мо́•ьм], ла́ять [ла́•ьт’] (см. диэрезу). Значит, гуля́ет — [г°у•л’•а́•ьт], а не [г°у•л’•а́ьт].</li></ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="nd-h3">
+    <div class="sh"><span class="eyebrow">Окно плаката</span><h2 id="nd-h3">Заднерядная аккомодация</h2>
+      <p>Гласные переднего ряда после твёрдых согласных становятся более задними: [и]→[ы], [ь]→[ъ].</p></div>
+    <ul class="nd-list">
+      <li><b>Внутри слова</b> после ж, ш, ц: живший [жы́фшыi̯], цитация [цыта́цыi̯и/ь]; в заимствованиях: фонетический [фънъ̃т’и́ч’ьск’ьi̯], фонематический [фънъ̃мʌ̃т’и́ч’ьск’ьi̯].</li>
+      <li><b>Внутри фонетического слова</b> (после проклитики на твёрдый согласный): под ивой [пʌд_ы́въi̯].</li>
+      <li><b>На стыке двух фонетических слов</b> (внешнее сандхи): Мороз и солнце. [мʌр°о́с ы_с°о́нцы ||].</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="nd-h4">
+    <div class="sh"><span class="eyebrow">Окна плаката</span><h2 id="nd-h4">Аллофоны фонемы &lt;j&gt; и её диэреза</h2></div>
+    <div class="t43">
+      <div class="col"><h3>Аллофоны</h3><ul>
+        <li><span class="ph">[j]</span> — основной: перед ударными, кроме [у], [о]: [j•а́], [j•э́•л’].</li>
+        <li><span class="ph">[j°]</span> — комбинаторный: перед ударными [у], [о]: [j°•у́к], [j°•о́лкʌ/ъ].</li>
+        <li><span class="ph">[i̯]</span> — позиционный (вокализованный йот): перед безударными (кроме [у] и не между гласными), перед согласными, в абсолютном конце: [вi̯иж:а́•т’], [м°о́•i̯кʌ/ъ], [ла́•i̯].</li>
+        <li><span class="ph">[i̯°]</span> — комбинаторно-позиционный: перед безударным [у], в том числе между гласными: [i̯°•ужа́нкʌ/ъ], [мо̃•i̯°•у].</li></ul></div>
+      <div class="col"><h3>Диэреза &lt;j&gt;</h3><ul>
+        <li>Между гласными &lt;j&gt; сохраняется только перед ударными и перед [у]: моя́ [мʌ̃j•а́], моей [мʌ̃j•э́•i̯], мою́ [мʌ̃j°•у́], мо́ю [мо́•i̯°•у].</li>
+        <li>В остальных случаях выпадает: мо́ем [мо́•ьм] (&lt;мо́jом&gt;), ла́ять [ла́•ьт’] (&lt;ла́jат’&gt;). Мягкое влияние йота сохраняется — отсюда точки.</li>
+        <li>Перед ударным [и́] тоже выпадает: мои́ [мʌ̃и́], пои́ть [пʌи́т’], строи́тель [стрʌи́т’ьл’].</li>
+        <li>Панов: фонемы, выраженные нулём, — «фигуры не имеющие».</li></ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="nd-h5">
+    <div class="sh"><span class="eyebrow">Окна плаката</span><h2 id="nd-h5">Гоморганные согласные и фаукальный взрыв</h2></div>
+    <div class="t43">
+      <div class="col"><h3>Гоморганные — одного места образования</h3><ul>
+        <li>Лабиализация распространяется на группу, если совпадает только <b>активный орган</b>: стружка [с°т°р°у́шкʌ/ъ], но вслух [фс°л°у́х] ([ф] губной — не лабиализуется).</li>
+        <li>Для язычных различие передне-, средне- и заднеязычных не важно: круг [к°р°у́к].</li>
+        <li>Взрывы (фаукальный, боковой) — при совпадении активного и пассивного органов: обмен [ʌб͡м’•э̃н], одна [ʌд͡на̃], тля [т͡л’•а́].</li>
+        <li>Для ассимиляции по мягкости иногда не хватает даже совпадения обоих органов: стяг [с’т’•а́к], но слив [сл’и́ф].</li></ul></div>
+      <div class="col"><h3>Фаукальный взрыв</h3><ul>
+        <li>Ослабление воздушной струи у смычных взрывных перед гоморганными носовыми: [д]/[т] + [н] (переднеязычные зубные), [б]/[п] + [м] (губно-губные).</li>
+        <li>Обозначается дугой над парой: дно [д͡н°о̃], сотня [с°о́•т͡н’ĩ/ъ̃], обман [ʌб͡ма̃н].</li>
+        <li>«Ямб медноголосый» (Левитанский): [j•а́мп͡ м’ъ̃д͡нъгʌл°о́сыi̯].</li></ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="nd-h6">
+    <div class="sh"><span class="eyebrow">Сверка</span><h2 id="nd-h6">Что в плакатах проверить</h2></div>
+    <ul class="discr">
+      <li><b>«Переднерядная аккомодация»: «сев [шэ•с’т]»</b>Транскрипция от слова «шесть», а подпись — «сев» (опечатка). Правильно: шесть [шэ́•с’т’].</li>
+      <li><b>«Кочующий [кʌч’°•у•j°•у•ш’:иi̯]»</b>Перед безударным [у] между гласными по окну «Аллофоны» должен быть [i̯°], а не [j°]. Расходится с правилом самого плаката.</li>
+      <li><b>«Передедерядную»</b>Опечатка в заголовке четвёртого плаката: «переднерядную».</li>
+      <li><b>Диэреза: «мой [мʌ̃и́]»</b>Ударение на и: это форма «мои́». Слово «мой» односложное, [j] там на конце: [м°о́•i̯].</li>
+      <li><b>[э] после мягкого</b>Табл. 4.3 учебника: «аккомодации нет» (сера [с’э́рʌ]). Плакаты курса ставят точку: сев [с’•э́ф], сеть [с’•э́•т’]. Берём плакаты.</li>
+    </ul>
+  </section>
+
+  <footer class="sources">
+    <strong>Источники</strong>
+    <span>Т. В. Губернская, Д. В. Салмина. «Фонетика не для чайников» (интерактивный плакат Genially) и «Фонетика для чайников» 2–4 — для курса «Современный русский литературный язык: Фонетика».</span>
+  </footer>
+</div>
+
+<div class="wrap tabpanel" id="tab-snd" role="tabpanel" aria-labelledby="tb-snd" hidden>
+  <header class="top">
+    <div class="intro">
+      <span class="eyebrow">Классификационные признаки · Куликова, Салмина (§ 4.4) · Касаткин (§ 9) · Попов (§ 4–5) · Панов</span>
+      <h1>Характеристика звуков</h1>
+      <p class="lead">Заполненная таблица согласных, уточняющие и интегральные признаки, список всех фонем с характеристикой, ответ по любому звуку и тренажёр. Порядок признаков — как на паре.</p>
+      <div class="sn-order">
+        <div><b>Согласная фонема:</b> согласная → место образования (активный и пассивный органы) → способ образования → работа голосовых связок (шумная глухая / шумная звонкая / сонорная) → твёрдая / мягкая → работа нёбной занавески (ротовая / носовая)</div>
+        <div><b>Гласная фонема:</b> гласная → ряд → подъём → лабиализованность</div>
+      </div>
+    </div>
+  </header>
+
+  <section aria-labelledby="sn-h1">
+    <div class="sh"><span class="eyebrow">1 · Таблица</span><h2 id="sn-h1">Классификационные признаки согласных</h2>
+      <p>Нажмите на звук — ниже появится его характеристика. Серым — примеры из других языков (по учебнику), в квадратных скобках — позиционные или факультативные звуки, не самостоятельные фонемы.</p></div>
+    <div class="tscroll"><table class="sn-t" id="sn-table"></table></div>
+    <div class="sn-card" id="sn-tcard" aria-live="polite"><span class="sn-hint">Выберите звук в таблице.</span></div>
+  </section>
+
+
+  <section aria-labelledby="sn-h5">
+    <div class="sh"><span class="eyebrow">2 · Слайды Салминой</span><h2 id="sn-h5">Уточняющие и интегральные признаки</h2>
+      <p>Добавляются к основной характеристике, когда признак вообще применим к звуку. Ответ курса — по слайдам; где учебники расходятся, это сказано в скобках.</p></div>
+    <div class="sn-feat">
+      <article>
+        <h3>Уточняющие признаки</h3>
+        <ol>
+          <li><b>Гомоорганные и гетероорганные</b>
+            Гомоорганные образуются одними и теми же органами (одно место образования), а различаются другим признаком: носовая — неносовая. Гетероорганные образуются разными органами.
+            <div class="sn-pairs"><span>&lt;м&gt; — &lt;б&gt;, &lt;б’&gt;, &lt;п&gt;, &lt;п’&gt;</span><span>&lt;н&gt; — &lt;д&gt;, &lt;д’&gt;, &lt;т&gt;, &lt;т’&gt;</span></div>
+            <small>Что даёт гомоорганность на стыке: смычка не размыкается, а «перекачивается» — фаукальный взрыв в <i>дно</i> [д͡н°о̃], боковой взрыв в <i>подло</i>, <i>тля</i> [т͡л’•а́]; ассимиляция по мягкости (<i>гости, везде</i>); лабиализация по всей группе.</small></li>
+          <li><b>Положение кончика языка</b> — только для переднеязычных
+            <dl class="sn-dl">
+              <dt>Дорсальные</dt><dd>кончик языка опущен вниз: &lt;т&gt;, &lt;д&gt;, &lt;с&gt;, &lt;з&gt;, &lt;н&gt;, &lt;ц&gt; и их мягкие пары</dd>
+              <dt>Какуминальные</dt><dd>кончик загнут к твёрдому нёбу: &lt;ш&gt;, &lt;ж&gt;, &lt;р&gt; (по Попову)</dd>
+              <dt>Апикальные</dt><dd>кончик на альвеолах — <b>в других языках</b> (англ. t, d, l)</dd>
+            </dl>
+            <div class="sn-but"><b>Но!</b> В русском апикальная только твёрдая &lt;л&gt;, и упирается она во внутреннюю поверхность верхних зубов, а не в альвеолы. Поэтому в таблице &lt;л&gt; — переднеязычная <b>зубная</b>.</div>
+            <small>Попов считает апикальными ещё &lt;ч’&gt;, &lt;ш’&gt;, &lt;р’&gt;, &lt;л’&gt;; на паре апикальной названа только &lt;л&gt;.</small></li>
+        </ol>
+      </article>
+      <article>
+        <h3>Интегральные признаки</h3>
+        <ol start="3">
+          <li><b>Форма щелевого прохода</b> — только у щелевых
+            <dl class="sn-dl">
+              <dt>Круглощелевые</dt><dd>&lt;с’&gt;, &lt;з’&gt; (слайд); у Касаткина также &lt;с&gt;, &lt;з&gt;: щель — продольный желобок на передней части языка</dd>
+              <dt>Плоскощелевые</dt><dd>&lt;й&gt;, &lt;ф&gt;, &lt;х&gt; (слайд) и остальные срединные щелевые: &lt;в&gt;, &lt;ш&gt;, &lt;ж&gt;, &lt;ш’&gt;</dd>
+            </dl></li>
+          <li><b>Место щелевого прохода</b> — только у щелевых
+            <dl class="sn-dl">
+              <dt>Срединные</dt><dd>&lt;й&gt; и все прочие щелевые: воздух идёт по середине языка</dd>
+              <dt>Боковые</dt><dd>&lt;л&gt;, &lt;л’&gt;: середина перекрыта, воздух идёт по бокам</dd>
+            </dl></li>
+          <li><b>Однофокусные и двухфокусные</b>
+            <dl class="sn-dl">
+              <dt>Двухфокусные</dt><dd>&lt;ш&gt;, &lt;ж&gt; (слайд); учебник и Попов добавляют &lt;ш’&gt;, &lt;ж’&gt;, &lt;ч’&gt;: это «шипящие»</dd>
+              <dt>Однофокусные</dt><dd>все остальные, в том числе «свистящие» &lt;с&gt;, &lt;з&gt;, &lt;ц&gt;</dd>
+            </dl>
+            <small>Касаткин: у части говорящих [ш], [ж] однофокусные (длиннощелевые).</small></li>
+        </ol>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="sn-h6">
+    <div class="sh"><span class="eyebrow">3 · Список</span><h2 id="sn-h6">Фонемы с полной характеристикой</h2>
+      <p>Фонемы — по МФШ. Сначала основные признаки по алгоритму, затем, серым, уточняющие и интегральные.</p></div>
+    <div class="sn-lbar"><button type="button" class="mbtn ghost" id="sn-copy">Скопировать список</button></div>
+    <div class="sn-lists">
+      <div><div class="sn-lab">Согласные фонемы</div><ul class="sn-list" id="sn-list-c"></ul></div>
+      <div><div class="sn-lab">Гласные фонемы</div><ul class="sn-list" id="sn-list-v"></ul>
+        <div class="sn-lab" style="margin-top:18px">Не фонемы: позиционные и факультативные варианты</div><ul class="sn-list" id="sn-list-x"></ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sn-h2">
+    <div class="sh"><span class="eyebrow">4 · Ответ по звуку</span><h2 id="sn-h2">Характеристика по алгоритму</h2></div>
+    <div class="sn-pick">
+      <div><div class="sn-lab">Согласные</div><div class="sn-btns" id="sn-cbtns"></div></div>
+      <div><div class="sn-lab">Гласные</div><div class="sn-btns" id="sn-vbtns"></div></div>
+    </div>
+    <div class="sn-card" id="sn-card" aria-live="polite"><span class="sn-hint">Выберите звук.</span></div>
+  </section>
+
+  <section aria-labelledby="sn-h3">
+    <div class="sh"><span class="eyebrow">5 · Тренажёр</span><h2 id="sn-h3">Охарактеризуйте звук</h2>
+      <p>Заполните признаки по порядку и нажмите «Проверить». Ошибки подсвечиваются, правильный ответ появится рядом.</p></div>
+    <div class="sn-modes" role="group" aria-label="Режим">
+      <button type="button" class="mbtn ghost" data-m="c" aria-pressed="true">Согласные</button>
+      <button type="button" class="mbtn ghost" data-m="v" aria-pressed="false">Гласные</button>
+      <button type="button" class="mbtn ghost" data-m="a" aria-pressed="false">Вперемешку</button>
+      <span class="sn-score" id="sn-score">0 из 0</span>
+    </div>
+    <div class="sn-quiz" id="sn-quiz"></div>
+  </section>
+
+  <section aria-labelledby="sn-h4">
+    <div class="sh"><span class="eyebrow">Сверка источников</span><h2 id="sn-h4">Где источники расходятся</h2></div>
+    <ul class="discr">
+      <li><b>Плоскощелевые и круглощелевые</b>Слайд Салминой: круглощелевые [с’], [з’]; плоскощелевые [й], [ф], [х]. Касаткин: круглощелевые [с], [с’], [з], [з’] (щель — желобок на передней части языка), остальные срединные щелевые — плоскощелевые. Попов: круглощелевые только твёрдые [с], [з], а мягкие плоскощелевые. Пишем по слайду и Касаткину: все четыре свистящие щелевые круглощелевые.</li>
+      <li><b>Положение кончика языка</b>Слайд: в русском апикальна только твёрдая [л], и упирается она в зубы, а не в альвеолы. Попов: апикальные ещё [ч’], [ш’:], [р’], [л’], какуминальные [ш], [ж], [р]; остальные переднеязычные дорсальные. В ответе — как на слайде.</li>
+      <li><b>[ш], [ж], [ш’:], [ж’:], [ч’], [р], [р’]</b>Учебник (с. 126): передненёбные, [ш], [ж], [ш’:], [ж’:], [ч’] — двухфокусные (шипящие). Касаткин: передненёбные, «их называют также альвеолярными». Попов: по активному органу [ш], [ж], [р] — какуминальные, [ч’], [ш’:], [л] — апикальные. Пишем «передненёбный», как в учебнике курса.</li>
+      <li><b>[л], [л’]</b>В учебнике не названы. Касаткин: зубные, [л] — апикальный. Попов: апикальные (альвеолярные). Пишем «переднеязычный зубной» (Касаткин); способ — боковой (в таблице курса это отдельная строка сонорных).</li>
+      <li><b>[j]</b>Сонорный щелевой среднеязычный, всегда мягкий (непарный по твёрдости). При эмфазе может становиться шумным (Касаткин, с. 41–42).</li>
+      <li><b>[к’], [г’], [х’]</b>По месту — заднеязычные, но при мягкости смещаются к средней части нёба (Касаткин: «средненёбные»). В МФШ — варианты фонем &lt;к&gt;, &lt;г&gt;, &lt;х&gt;, в таблице стоят в колонке «заднеязычные, мягкие».</li>
+      <li><b>[ы]</b>Учебник (табл. 4.2) и Касаткин: среднего ряда; Попов делит ряды на передние и непередние. Пишем «среднего ряда».</li>
+    </ul>
+  </section>
+
+  <footer class="sources">
+    <strong>Источники</strong>
+    <span>Куликова И. С., Салмина Д. В. Введение в языкознание. 2013. § 4.4, с. 120–128, табл. 4.2. Касаткин Л. Л. Современный русский язык. Фонетика. 2006. § 8–9, с. 30–43. Попов М. Б. Фонетика современного русского языка. СПб., 2014. § 4–5, табл. 6 (с. 88–98). Панов М. В. Современный русский язык. Фонетика. 1979 (фонемы &lt;ш’&gt;, &lt;ж’&gt;).</span>
+  </footer>
+</div>
+</main>
+<aside class="app-notice" id="app-notice" aria-label="Обновление приложения" hidden>
+  <p role="status">Новая версия уже скачана.</p>
+  <div class="notice-btns">
+    <button type="button" id="app-apply">Обновить</button>
+    <button type="button" id="app-later">Позже</button>
+  </div>
+</aside>
+<script>
+(function(){
+const NS='̯', AC='́', TL='̃';
+const I='и'+NS;               // [и̯]
+const Y='ы'+NS, U='у'+NS, E='э'+NS;
+const t = s => '<span class="tr">'+s+'</span>';
+const b = s => '<b>'+s+'</b>';
+const a = v => v+AC;          // ударение
+
+/* ---------- данные узлов ---------- */
+const N = {
+ root:{sym:'‹j›', kind:'root', title:'Фонема ‹j›', sub:'Ряд позиционно чередующихся реализаций',
+  pres:`<p>В презентации выделены четыре варианта ‹j›, которые отмечаются в усложнённой транскрипции:</p>
+   <ul><li>сильный ${t('['+b('j')+']')} — в ударном слоге;</li>
+   <li>вокализованный ${t('['+b(I)+']')} — на конце, перед согласным, после ъ/ь в безударном слоге;</li>
+   <li>вариантный ${t('['+b('j°')+'] / ['+b(I+'°')+']')} — перед ${t('[у]')};</li>
+   <li>${t('['+b('Ø')+']')} — выпадение в безударной интервокальной позиции.</li></ul>`,
+  panov:`<p>${t('[j]')} — «не твердый и не мягкий», средненёбный, <em>палатальный</em> согласный: язык поднимается к средней части нёба, дополнительной артикуляции нет.</p>
+   <p>Итог ряда ‹j›: звуки ${t('[j], ['+I+'], ['+Y+'], ['+U+'], ['+E+'], [ç], [и]')}; звуковой признак — сдвиг следующего гласного кпереди; движение интонации; нуль. Общего признака у ряда нет. Одной фонемой его делает только то, что все члены позиционно чередуются.</p>
+   <p>Панов сравнивает это с булочной: старушка и девочка никогда не приходят в один день, поэтому продавцы считают их «одним покупателем». Так и варианты фонемы не встречаются в одной позиции.</p>
+   <p class="src">П-79, с. 24, 108–110</p>`,
+  status:'refine', cmp:'Презентация даёт 4 варианта, которые нужны для транскрипции. Панов показывает, что позиций больше (10), и собирает в один ряд звуки, признак звука, интонацию и нуль.'},
+
+ v1:{sym:'[j]', kind:'pres', num:'Вариант 1', title:'Сильный [j]', sub:'в ударном слоге',
+  pos:[['после гласных','моя ['+'мʌ'+TL+b('j')+'•'+a('а')+']'],['после разделительных ъ, ь','съезд [с'+b('j'+AC)+'•эст]'],['в абсолютном начале слова','я ['+b('j')+'•'+a('а')+']']],
+  pres:`<p>Сильный ${t('['+b('j')+']')} стоит в ударном слоге:</p>
+   <ul><li>после гласных: моя ${t('[мʌ'+TL+b('j')+'•'+a('а')+']')};</li>
+   <li>после разделительных ъ и ь: съезд ${t('[с'+b('j'+AC)+'•эст]')};</li>
+   <li>в абсолютном начале слова: я ${t('['+b('j')+'•'+a('а')+']')}.</li></ul>`,
+  panov:`<p>П. 1: «перед ударными гласными она представлена сонорным ${t('[j]')}: яд, ёж, лью».</p>
+   <p>В «Русской фонетике» (§ 385) условия такие: после согласных и в начале слова ${t('[j]')} стоит перед любым гласным (tja, #ja), после гласных — только перед ударным, «но не ${t('[и'+AC+']')}».</p>
+   <p class="src">П-79, с. 108; П-67, с. 224</p>`,
+  status:'agree', cmp:'Совпадает. Оговорка Панова: после гласного перед ударным [и] ‹j› не звучит (свои), см. «нуль перед [и]».',
+  pan:[] },
+
+ v2:{sym:'['+I+']', kind:'pres', num:'Вариант 2', title:'Вокализованный ['+I+'] ([i̯])', sub:'неслоговой гласный',
+  pos:[['в абсолютном конце','край [кр'+a('а')+b(I)+']'],['после гласных в ударном слоге','майка [м'+'а'+TL+AC+b(I)+'кʌ]'],['после ъ, ь в безударном слоге','подворье [пʌдв°'+a('о')+'•р’'+b(I)+'и/ь]']],
+  pres:`<p>Вокализованный ${t('['+b(I)+']')} (${t('[i̯]')}):</p>
+   <ul><li>в абсолютном конце: край ${t('[кр'+a('а')+b(I)+']')};</li>
+   <li>после гласных в ударном слоге: майка ${t('[ма'+TL+AC+b(I)+'кʌ]')};</li>
+   <li>после разделительных ъ и ь в безударном слоге: подворье ${t('[пʌдв°'+a('о')+'•р’'+b(I)+'и/ь]')}.</li></ul>`,
+  panov:`<p>Панов делит эту зону на несколько позиций:</p>
+   <ul><li>перед безударным гласным — ${t('['+I+']')}: ядро ${t('['+b(I)+'идр'+a('о')+']')} (п. 2);</li>
+   <li>после твёрдого согласного предыдущего слова — ${t('['+Y+']')}: вот ядро ${t('[вот'+b(Y)+'идр'+a('о')+']')} (п. 3);</li>
+   <li>после широких ${t('[а], [о]')} не перед гласным — ${t('['+E+']')}: стайка, играй ${t('[игр'+a('а')+b(E)+']')} (п. 5);</li>
+   <li>перед сонорным без гласного после него — слоговой ${t('[и]')}: войн = воин (п. 8);</li>
+   <li>на конце в эмоциональной речи — глухой ${t('[ç]')}: отдай! (п. 7);</li>
+   <li>после безударного ${t('[и]')} на конце — нуль: синий (п. 10).</li></ul>
+   <p class="src">П-79, с. 108–110; П-67, § 385, строки 3–4</p>`,
+  status:'differ', cmp:'Главное расхождение: у презентации майка и край с [и̯], у Панова после [а], [о] звучит [э̯]. После узких гласных ([и], [ы], [у]) источники совпадают.',
+  pan:['pe','py','pi','pc'] },
+
+ v3:{sym:'[j°] / ['+I+'°]', kind:'pres', num:'Вариант 3', title:'Вариантный [j°] / ['+I+'°]', sub:'перед [у]',
+  pos:[['перед [у]','м'+a('о')+'ю [м°'+'о'+TL+AC+'•'+b('j°')+'•у] / [м°'+a('о')+'•'+b(I+'°')+'•у]']],
+  pres:`<p>Перед ${t('[у]')} ‹j› огубляется: ${t('['+b('j°')+']')} или ${t('['+b(I+'°')+']')}.</p>
+   <p>мóю ${t('[м°о'+TL+AC+'•'+b('j°')+'•у]')} / ${t('[м°'+a('о')+'•'+b(I+'°')+'•у]')}.</p>`,
+  panov:`<ul><li>П. 4: перед безударным ${t('[у]')} в начале слова ‹j› — это лабиализованный ${t('['+I+']')}, а «лабиализованный ${t('['+I+']')} — это ${t('['+U+']')}»: юбилей ${t('['+b(U)+'уб’ил’'+a('э')+I+']')} (Л. Л. Касаткин, 1976).</li>
+   <li>П. 6: между гласными перед безударным возможны ${t('[м'+a('о')+b(I)+'у]')} и ${t('[м'+a('о')+'ӱ]')}. Во втором случае звука нет, ‹j› выдаёт только сильно продвинутый вперёд ${t('[ӱ]')}.</li></ul>
+   <p class="src">П-79, с. 108–109</p>`,
+  status:'refine', cmp:'Панов уточняет: в начале слова огубленный [и̯°] доходит до [у̯], а после гласного вместо [j°]/[и̯°] возможен нуль.',
+  pan:['pu'] },
+
+ v4:{sym:'[Ø]', kind:'pres', num:'Вариант 4', title:'Нуль [Ø]', sub:'‹j› выпадает',
+  pos:[['безударная интервокальная позиция','знает [зн'+a('а')+'ьт]']],
+  pres:`<p>${t('['+b('Ø')+']')}: ‹j› выпадает в безударной интервокальной позиции: знает ${t('[зн'+a('а')+'ьт]')}.</p>`,
+  panov:`<ul><li>П. 6: между гласными перед безударным — колебание ${t('['+I+'] ~ Ø')}: ${t('[ч’'+a('а')+b(I)+'а]')} ~ ${t('[ч’'+a('а')+'ӓ]')}. Нулевой вариант заметен по сдвигу следующего гласного кпереди (Шахматов 1911, Щерба 1912).</li>
+   <li>П. 9: после гласного перед ${t('[и]')} — всегда нуль, и под ударением тоже: строить, строитель; свои (Карцевский 1937, Еськова 1957).</li>
+   <li>П. 10: на конце синий, лисий, колоний ${t('[и]')} обычно не произносится; синий отличается от сини восходящим тоном закрытого слога.</li></ul>
+   <p class="src">П-79, с. 108–110, 244</p>`,
+  status:'refine', cmp:'Панов расширяет: нуль бывает не только в безударной интервокальной позиции, но и перед ударным [и] (свои) и на конце после [и] (синий).',
+  pan:['pfr','p0i','pint'] },
+
+ /* --- Панов --- */
+ pe:{sym:'['+E+']', kind:'pan', parent:'v2', title:'Неслоговой ['+E+']', sub:'после широких [а], [о]',
+  panov:`<p>П. 5: после широких гласных ${t('[а], [о]')}, не перед гласным, ‹j› выражена неслоговым ${t('['+E+']')}. В исходе дифтонга язык поднимается только до положения ${t('[э]')}: Айвазовский ${t('[а'+b(E)+'…]')}, стá${t('['+b(E)+']')}ка, игра${t('['+b(E)+']')} (играй!).</p>
+   <p>Мальчик, знавший буквы, подписал рисунок собаки «ла<b>е</b>ка»: неслоговой звук ближе к ${t('[э]')}, чем к ${t('[и]')}. Впервые отметил А. И. Томсон (1906).</p>
+   <p>Панов сам пишет, что граница позиции не выяснена: неясно, будет ли ${t('['+E+']')} после ударного ${t('[э]')} (семейка, сумей) и перед мягкими (облейте, на флейте).</p>
+   <p>В П-67 (§ 385) это отдельная строка: «после широких гласных перед согласным или #» — ${t('['+E+']')}, «после узких» — ${t('['+I+']')}.</p>
+   <p class="src">П-79, с. 108; П-67, с. 224</p>`,
+  pres:'В презентации этого варианта нет: майка и край транскрибируются с [и̯].',
+  status:'differ', cmp:'Расходится с вариантом 2: для майка, край презентация даёт [и̯], Панов — [э̯].'},
+ py:{sym:'['+Y+']', kind:'pan', parent:'v2', title:'Неслоговой ['+Y+']', sub:'после твёрдого согласного',
+  panov:`<p>П. 3: ${t('['+I+']')} появляется в абсолютном начале речи, после паузы. После твёрдого согласного предыдущего слова вместо него звучит ${t('['+Y+']')}: вот ядро ${t('[вот'+b(Y)+'идр'+a('о')+']')}.</p>
+   <p>Это то же правило, что и мена ${t('[и] → [ы]')} после твёрдых (игра — сыграть). Впервые заметил шведский фонетист Й. Лунделль (1912).</p>
+   <p class="src">П-79, с. 108</p>`,
+  pres:'В презентации не рассматривается: позиции ‹j› на стыке слов нет.',
+  status:'only', cmp:'Только у Панова: позиция на стыке слов, которую презентация не разбирает.'},
+ pi:{sym:'[и]', kind:'pan', parent:'v2', title:'Слоговой [и]', sub:'перед сонорным без гласного',
+  panov:`<p>П. 8: после гласного перед сонорным, за которым не следует гласный, ‹j› выражена <em>слоговым</em> ${t('[и]')}. В обычной речи войн и воин, стойл и стоил, как правило, совпадают.</p>
+   <p>В особо тщательной (сценической) речи возможен неслоговой ${t('['+I+']')} (или ${t('['+E+']')}): войн, сейм, кайр, кайл.</p>
+   <p>Задание 35: как звучит «й» в словах пойнтер, рокайльный?</p>
+   <p class="src">П-79, с. 109</p>`,
+  pres:'В презентации все позиции «после гласного перед согласным» объединены в варианте 2: [и̯].',
+  status:'differ', cmp:'Расходится с вариантом 2: по презентации [и̯], по Панову — слоговой [и], то есть лишний слог.'},
+ pc:{sym:'[ç]', kind:'pan', parent:'v2', title:'Глухой [ç]', sub:'эмоциональная речь, конец слова',
+  panov:`<p>П. 7: в напряжённо-эмоциональной речи ‹j› на конце слова реализуется глухим щелевым средненёбным ${t('[ç]')} (немецкий Ich-Laut). Если у вас что-то бесцеремонно отнимают, вы крикнете: отда${t('['+b('ç')+']')}! Другой пример Панова: сто${t('[ç]')}!</p>
+   <p>Звук похож на ${t('[х’]')}, но у ${t('[х’]')} артикуляция захватывает заднюю часть нёба. Впервые описал А. А. Реформатский (1948).</p>
+   <p class="src">П-79, с. 26, 109; П-67, с. 36</p>`,
+  pres:'В презентации не рассматривается: она описывает нейтральную речь.',
+  status:'only', cmp:'Только у Панова, и только для эмоциональной речи.'},
+ pu:{sym:'['+U+']', kind:'pan', parent:'v3', title:'Неслоговой ['+U+']', sub:'перед безударным [у] в начале слова',
+  panov:`<p>П. 4: перед безударным ${t('[у]')} в начале слова ‹j› представлена лабиализованным ${t('['+I+']')}. Огубленный ${t('['+I+']')} по сути и есть ${t('['+U+']')}: юбилей ${t('['+b(U)+'уб’ил’'+a('э')+I+']')} (Л. Л. Касаткин, 1976).</p>
+   <p class="src">П-79, с. 108</p>`,
+  pres:'В презентации близкий вариант 3: [j°] / [и̯°] перед [у] (мóю).',
+  status:'refine', cmp:'Уточняет вариант 3: презентация пишет [и̯°], Панов доводит огубление до [у̯].'},
+ pfr:{sym:'Ø + ӱ', kind:'pan', parent:'v4', title:'Нуль со сдвигом кпереди', sub:'между гласными перед безударным',
+  panov:`<p>П. 6: между гласными, если последующий безударный, возможны две реализации: ${t('[м'+a('о')+b(I)+'у]')} и ${t('[м'+a('о')+'ӱ]')}, ${t('[ч’'+a('а')+b(I)+'а]')} и ${t('[ч’'+a('а')+'ӓ]')}.</p>
+   <p>Во втором случае особого звука нет. О ‹j› говорит только то, что ${t('[у]')}, ${t('[а]')} сильно продвинуты вперёд. Так Панов вводит в ряд ‹j› <em>звуковой признак</em>, а не звук (Шахматов 1911, Щерба 1912).</p>
+   <p class="src">П-79, с. 108–109; П-67, § 385, строка 5</p>`,
+  pres:'В презентации соответствуют вариант 4 (знает [знáьт]) и вариант 3 (мóю).',
+  status:'refine', cmp:'Уточняет варианты 3 и 4: нуль не «пустой», его выдаёт продвинутость следующего гласного. Отсюда же точка • в транскрипции презентации.'},
+ p0i:{sym:'Ø / _и', kind:'pan', parent:'v4', title:'Нуль перед [и]', sub:'после гласного перед [и]',
+  panov:`<p>П. 9: после гласного перед ${t('[и]')} ‹j› выражена нулём. Корень стройка, строй, строю, строя явно кончается на ‹j›, но в строить, строитель, строительство звука нет.</p>
+   <p>Задание 36: доказать, что в удвоить, беспокоить, левкои, горностаи, свои, хоккеист корни кончаются на ‹j› (удвою, двойка; левкой; горностай; свой, свою; хоккей). Фонемный состав: ${t('‹своjи›')}.</p>
+   <p class="src">П-79, с. 109, 244 (ответ); П-67, § 385, строка 6</p>`,
+  pres:'Презентация покрывает только безударный случай (строить — безударная интервокальная позиция, вариант 4). Для ударного [и] (свои) по её правилу ожидался бы сильный [j].',
+  status:'differ', cmp:'Частично совпадает: в строить оба источника дают нуль. В свои, левкои расходятся: [j] по логике варианта 1, нуль по Панову.'},
+ pint:{sym:'Ø + ↗', kind:'pan', parent:'v4', title:'Нуль + интонация', sub:'конец слова после безударного [и]',
+  panov:`<p>П. 10: в конце слов синий, лисий, колоний ${t('[и]')} (то есть ‹j›), как правило, не произносится (Щерба 1912; Трофимов и Джоунз 1923).</p>
+   <p>Но (носы их) сини и (нос у него) синий различаются. Закрытый слог имеет восходящее внутрислоговое движение тона, и последний слог синий звучит так, даже когда звука нет (Богородицкий и Андреев 1909).</p>
+   <p class="src">П-79, с. 109–110; П-67, с. 224, сноска</p>`,
+  pres:'В презентации этот случай подпадает под вариант 2 («в абсолютном конце» — [и̯]).',
+  status:'differ', cmp:'Расходится с вариантом 2: по презентации синий кончается на [и̯], по Панову ‹j› выражена только интонацией.'}
+};
+
+const STAT = {agree:'Совпадает', refine:'Панов уточняет', differ:'Расходятся', only:'Только у Панова', none:'Позиции нет', gap:'Закрывает пробел'};
+const Li='i'+NS;   // латинская запись алгоритма: [i̯]
+const ALG = {
+ root:`Алгоритм ведёт к пяти результатам: ${t('[j]')}, ${t('[j°]')}, ${t('Ø')}, ${t('['+Li+'°]')}, ${t('['+Li+']')}. Это те же четыре варианта, что в презентации, но огубленные разведены: ${t('[j°]')} — перед ударными ${t('[у́]')} или ${t('[о́]')}, ${t('['+Li+'°]')} — перед безударным ${t('[у]')}. Последний шаг для всех веток — проверка переднерядной аккомодации соседних гласных.`,
+ v1:`${t('[j]')} — перед ударным гласным, кроме ${t('[у́]')}, ${t('[о́]')} и кроме ${t('[и́]')} между гласными. С презентацией совпадает. Перед ${t('[о́]')} алгоритм даёт огубленный ${t('[j°]')} (ёж, моё) — это следует и из транскрипции презентации, где согласные перед ${t('[о́]')} огубляются (${t('[м°о́]')}).`,
+ v2:`${t('['+Li+']')} — если ‹j› не перед ударным гласным, не между гласными и не перед ${t('[у]')}: край, майка, ядро, подворье. Ударность предыдущего гласного алгоритм не учитывает, так что войска́, но́вой — тоже ${t('['+Li+']')}.`,
+ v3:`Алгоритм разводит два огубленных варианта: ${t('[j°]')} перед ударными ${t('[у́]')} или ${t('[о́]')} (юг, мою́, ёж), ${t('['+Li+'°]')} перед безударным ${t('[у]')} (мóю, юбилей). Значит, мóю по алгоритму — только ${t('[м°о́•'+b(Li+'°')+'•у]')}, а вариант с ${t('[j°]')} из презентации сюда не подходит.`,
+ v4:`${t('Ø')} в двух случаях: между гласными перед безударным гласным, кроме ${t('[у]')} (знает, строить), и между гласными перед ударным ${t('[и́]')} (свои, левкои).`,
+ p0i:`Алгоритм подтверждает Панова: между гласными перед ${t('[и́]')} — ${t('Ø')}.`,
+ pu:`Алгоритм даёт здесь ${t('['+Li+'°]')}: огубленный неслоговой, но не ${t('['+U+']')}.`,
+ pfr:`Алгоритм: между гласными перед безударным ${t('[у]')} — ${t('['+Li+'°]')}, перед другими безударными — ${t('Ø')}. Колебания «звук ~ нуль» в нём нет.`
+};
+
+/* ---------- схема ---------- */
+const cols = document.getElementById('cols');
+['v1','v2','v3','v4'].forEach(id=>{
+  const d=N[id];
+  const col=document.createElement('div'); col.className='col';
+  let h=`<button class="node" data-id="${id}" type="button"><span class="num">${d.num}</span><span class="sym">${d.sym}</span><span class="nm">${d.sub}</span></button>`;
+  h+='<ul class="pos">'+d.pos.map(p=>`<li><span class="cond">${p[0]}</span>${t(p[1])}</li>`).join('')+'</ul>';
+  h+='<div class="pan-branch panov"><span class="lbl">Панов</span>';
+  if(!d.pan.length) h+='<span class="agree">Совпадает (п. 1): яд, ёж, лью</span>';
+  d.pan.forEach(pid=>{const p=N[pid]; h+=`<button class="node pan" data-id="${pid}" type="button"><span class="sym">${p.sym}</span><span class="nm">${p.sub}</span></button>`;});
+  h+='</div>';
+  col.innerHTML=h; cols.appendChild(col);
+});
+
+/* ---------- карточка ---------- */
+const detail=document.getElementById('detail');
+let current='root';
+function show(id, scroll){
+  current=id; const d=N[id];
+  document.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-current', n.dataset.id===id?'true':'false'));
+  const isPan=d.kind==='pan';
+  const label = d.kind==='root' ? 'Фонема' : (isPan ? 'Дополнение Панова · к варианту '+N[d.parent].num.split(' ')[1] : d.num);
+  const presHTML = isPan ? `<p class="empty">${d.pres}</p>` : d.pres;
+  detail.innerHTML = `
+    <div class="head ${isPan?'is-pan':''}"><span class="big">${d.sym}</span>
+      <div class="ttl"><span class="eyebrow">${label}</span><h2>${d.title}</h2><span class="nm">${d.sub}</span></div></div>
+    <div class="pane p1"><span class="tag">Презентация · основа</span>${presHTML}</div>
+    <div class="pane p2 panov"><span class="tag">Панов · дополнение</span>${d.panov}</div>
+    ${ALG[id]?`<div class="algrow"><span class="tag">Алгоритм курса</span><p>${ALG[id]}</p></div>`:''}
+    <div class="cmp panov"><span class="chip ${d.status}">${STAT[d.status]}</span><p>${d.cmp}</p></div>`;
+  if(scroll){ const r=detail.getBoundingClientRect(); if(r.top>window.innerHeight*0.6||r.top<0) detail.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'}); }
+}
+document.addEventListener('click',e=>{const n=e.target.closest('.node, .linkish[data-go]'); if(!n) return; const id=n.dataset.id||n.dataset.go; if(N[id]){ if(N[id].kind==='pan'&&document.body.classList.contains('pres-only')) setMode(false); show(id,true);} });
+
+/* ---------- режим ---------- */
+const bP=document.getElementById('mode-pres'), bA=document.getElementById('mode-all');
+function setMode(presOnly){
+  document.body.classList.toggle('pres-only',presOnly);
+  bP.setAttribute('aria-pressed',presOnly); bA.setAttribute('aria-pressed',!presOnly);
+  if(presOnly && N[current].kind==='pan') show(N[current].parent);
+  try{localStorage.setItem('j-mode',presOnly?'p':'a')}catch(e){}
+}
+bP.onclick=()=>setMode(true); bA.onclick=()=>setMode(false);
+
+/* ---------- определитель ---------- */
+const Q = {
+  prev:{l:'Что стоит перед ‹j›?', o:[['pause','начало слова, пауза'],['cons','согласный (ъ, ь)'],['vow','гласный']]},
+  next:{l:'Что стоит после ‹j›?', o:[['v','гласный [а], [э]'],['o','ударный [о́]'],['u','[у]'],['i','[и]'],['c','согласный'],['son','сонорный + не гласный (войн)'],['end','конец слова']]},
+  str:{l:'Следующий гласный ударный?', o:[['s','да, ударный'],['n','нет, безударный']]},
+  pstr:{l:'Гласный перед ‹j› ударный?', o:[['s','да, ударный (мáйка)'],['n','нет, безударный (войскá)']]},
+  vq:{l:'Какой это гласный?', o:[['w','широкий [а], [о]'],['i','[и]'],['yu','[ы], [у]'],['e','[э]']]}
+};
+const S={prev:'vow',next:'c',str:'s',pstr:'s',vq:'w'};
+
+function avail(){
+  const pre = S.prev==='vow'&&['c','end'].includes(S.next);
+  const need={str:['v','u','i'].includes(S.next), pstr:pre, vq:pre};
+  const dis={next:[], vq:[]};
+  if(S.prev!=='vow') dis.next=['c','son','end'];
+  if(S.pstr==='n') dis.vq=['e'];
+  return {need,dis};
+}
+function fix(){
+  const {dis}=avail();
+  if(dis.next.includes(S.next)) S.next='v';
+  if(dis.vq.includes(S.vq)) S.vq='w';
+}
+const R=(var_,psym,ptext,nsym,ntext,status,cmp)=>({var_,psym,ptext,nsym,ntext,status,cmp});
+function resolve(){
+  const {prev,next,str,vq}=S;
+  const ex=(w,tr)=>w+' '+t(tr);
+  if(next==='o'){
+    const W={pause:['ёж','['+b('j')+'•'+a('о')+'ш]'],cons:['бьёт','[б’'+b('j')+'•'+a('о')+'т]'],vow:['моё','[мʌ'+TL+b('j')+'•'+a('о')+']']}[prev];
+    const Wo={pause:['ёж','['+b('j°')+'•'+a('о')+'ш]'],cons:['бьёт','[б’'+b('j°')+'•'+a('о')+'т]'],vow:['моё','[мʌ'+TL+b('j°')+'•'+a('о')+']']}[prev];
+    return R('v3','[j°]',ex(Wo[0],Wo[1])+'. На слайде 3 огубление показано только перед [у], но транскрипция презентации огубляет согласные и перед [о́]: [м°о́•ю], [пʌдв°о́•р’…]. Значит, [j°] перед [о́] следует из её же правил.','[j]','П. 1: «ёж» — сильный [j]. Огубление ‹j› в этом списке не отмечено, хотя согласные перед [о] у Панова огубляются: бе[з°] Оли (с. 113).','refine','По сути то же: Панов просто не отмечает огубление [j] отдельно.');
+  }
+  if(prev==='pause'){
+    if(next==='v') return str==='s'
+      ? R('v1','[j]',ex('я','['+b('j')+'•'+a('а')+']'),'[j]','П. 1: яд, ёж.','agree','Оба источника: сильный [j].')
+      : R(null,'['+I+']?','В презентации позиция отдельно не названа. По логике варианта 2 (безударный слог) — [и̯].','['+I+']',`П. 2: ядро ${t('['+b(I)+'идр'+a('о')+']')}. П. 3: после твёрдого согласного — ${t('['+Y+']')}: вот ядро ${t('[вот'+b(Y)+'идр'+a('о')+']')}.`,'only','Позицию прямо разбирает только Панов.');
+    if(next==='u') return str==='s'
+      ? R('v3','[j°]','Вариант 3, «перед [у]»: юг '+t('['+b('j°')+'•ук]')+' (транскрипция по правилу презентации).','[j]','П. 1: перед ударным — сонорный [j].','refine','Панов не выделяет огубленный [j°] в особый вариант.')
+      : R('v3','['+I+'°]','Вариант 3: [j°] / [и̯°] перед [у].','['+U+']',`П. 4: юбилей ${t('['+b(U)+'уб’ил’'+a('э')+I+']')}.`,'refine','Панов доводит огубление до [у̯].');
+    if(next==='i') return R(null,'—','Сочетание ‹j› + [и] в начале слова в примерах не встречается.','—','У Панова тоже не разбирается.','none','Такой позиции в материале нет.');
+  }
+  if(prev==='cons'){
+    if(next==='v') return str==='s'
+      ? R('v1','[j]',ex('съезд','[с'+b('j'+AC)+'•эст]'),'[j]','П. 1: лью (после ь, перед ударным).','agree','Оба источника: сильный [j].')
+      : R('v2','['+I+']',ex('подворье','[пʌдв°'+a('о')+'•р’'+b(I)+'и/ь]'),'['+I+'] / [j]','П-79, п. 2: перед безударными — [и̯]. П-67, § 385: после согласных — [j] при любом ударении.','refine','С учебником 1979 г. совпадает; в книге 1967 г. Панов писал здесь [j].');
+    if(next==='u') return str==='s'
+      ? R('v3','[j°]','Вариант 3: перед [у] — [j°]: лью '+t('[л’'+b('j°')+'•'+a('у')+']')+' (по правилу презентации).','[j]','П. 1: «лью» — прямо его пример сильного [j].','refine','Панов пишет здесь просто [j].')
+      : R('v3','['+I+'°]','Вариант 3 + безударный слог (вариант 2): [и̯°].','['+I+']','Отдельно не разобрано; по п. 2 — неслоговой [и̯].','refine','Близко; Панов не отмечает огубление особо.');
+    if(next==='i') return str==='s'
+      ? R('v1','[j]',ex('соловьи','[сʌлʌв’'+b('j')+'•'+a('и')+']')+' (по правилу варианта 1).','[j]','П-67, § 385: после согласных — [j].','agree','Оба источника: [j].')
+      : R('v2','['+I+']',ex('ульи','['+a('у')+'л’'+b(I)+'ь]')+' (по правилу варианта 2).','['+I+']','П. 2: перед безударным — [и̯].','agree','Оба источника: [и̯].');
+  }
+  if(prev==='vow'){
+    const emo=` В эмоциональной речи — глухой ${t('[ç]')}: отдай! (п. 7).`;
+    if(next==='v') return str==='s'
+      ? R('v1','[j]',ex('моя','[мʌ'+TL+b('j')+'•'+a('а')+']'),'[j]','П-67, § 385: после гласных перед ударным (но не [и́]) — [j].','agree','Оба источника: сильный [j].')
+      : R('v4','[Ø]',ex('знает','[зн'+a('а')+'ьт]'),'['+I+'] ~ Ø',`П. 6: ${t('[ч’'+a('а')+b(I)+'а]')} ~ ${t('[ч’'+a('а')+'ӓ]')}; нуль заметен по сдвигу гласного кпереди.`,'refine','Панов допускает и [и̯], и нуль, а нуль выдаёт продвинутый гласный.');
+    if(next==='u') return str==='s'
+      ? R('v3','[j°]','Вариант 3: мою́ '+t('[мʌ'+TL+b('j°')+'•'+a('у')+']')+' (по правилу презентации).','[j]','П. 1: перед ударным — [j].','refine','Панов не выделяет огубленный [j°].')
+      : R('v3','[j°] / ['+I+'°]',ex('мóю','[м°о'+TL+AC+'•'+b('j°')+'•у] / [м°'+a('о')+'•'+b(I+'°')+'•у]'),'['+I+'] ~ Ø',`П. 6: ${t('[м'+a('о')+b(I)+'у]')} ~ ${t('[м'+a('о')+'ӱ]')}.`,'refine','Панов добавляет нулевой вариант.');
+    if(next==='i') return str==='s'
+      ? R('v1','[j]?','По правилу варианта 1 (ударный слог, после гласного) ожидался бы [j]: свои.','Ø',`П. 9: перед [и] — нуль: свои ${t('[свʌ'+a('и')+']')}, левкои, горностаи.`,'differ','Расходятся: презентация этот случай не выделяет, Панов даёт нуль.')
+      : R('v4','[Ø]',ex('строить','[стр'+a('о')+'ит’]')+' — безударная интервокальная позиция.','Ø','П. 9: строить, строитель (Карцевский, Еськова).','agree','Оба источника: нуль.');
+    if(next==='son') return R('v2','['+I+']','Вариант 2 (после гласного перед согласным): войн '+t('[в'+a('о')+b(I)+'н]')+'.','[и]',`П. 8: слоговой ${t('[и]')}: войн = воин; в сценической речи — [и̯].`,'differ','Расходятся: у Панова ‹j› здесь образует слог.');
+    const st = S.pstr==='s';
+    const narrowNote = vq==='i' ? ' После [и] перед ‹j› + согласный общеупотребительных слов почти нет; правило то же, что для [ы], [у].' : '';
+    if(next==='c'){
+      if(st){
+        if(vq==='w') return R('v2','['+I+']',ex('майка','[ма'+TL+AC+b(I)+'кʌ]')+' — вариант 2 прямо называет ударный слог.','['+E+']',`П. 5: стá${t('['+b(E)+']')}ка.`,'differ','Расходятся: [и̯] у презентации, [э̯] у Панова.');
+        if(vq==='e') return R('v2','['+I+']','семейка — вариант 2: [и̯].','['+I+'] / ['+E+']?','П. 5: будет ли [э̯] после ударного [э] (семейка), Панов считает невыясненным.','refine','Панов оставляет вопрос открытым.');
+        return R('v2','['+I+']',ex('буйный','[б'+a('у')+b(I)+'ныи̯]')+' (по правилу варианта 2).'+narrowNote,'['+I+']','П-67, § 385: после узких гласных перед согласным — [и̯].','agree','Оба источника: [и̯].');
+      }
+      if(vq==='w') return R('v2','['+I+']?',ex('войска','[вʌ'+b(I)+'ск'+a('а')+']')+'. Вариант 2 прямо называет только ударный слог; для безударного [и̯] — по аналогии.','['+E+']',`П. 5: Айвазовский ${t('[а'+b(E)+'…]')} — здесь [а] как раз безударный: «язык в исходе дифтонга поднимается только до положения [э]».`,'differ','Презентация говорит только об ударном слоге; Панов распространяет [э̯] и на безударный.');
+      return R('v2','['+I+']?',ex('буйвол','[бу'+b(I)+'в'+a('о')+'л]')+'. Вариант 2 прямо называет только ударный слог; для безударного [и̯] — по аналогии.'+narrowNote,'['+I+']','П-67, § 385: после узких гласных перед согласным — [и̯], ударение не оговаривается.','agree','Оба источника: [и̯].');
+    }
+    if(next==='end'){
+      if(st){
+        if(vq==='w') return R('v2','['+I+']',ex('край','[кр'+a('а')+b(I)+']'),'['+E+']',`П. 5: игра${t('['+b(E)+']')} (играй!).`+emo,'differ','Расходятся: [и̯] у презентации, [э̯] у Панова.');
+        if(vq==='e') return R('v2','['+I+']','сумей — вариант 2: [и̯].','['+I+'] / ['+E+']?','П. 5: после [э] (сумей) — вопрос открыт.'+emo,'refine','Панов оставляет вопрос открытым.');
+        if(vq==='i') return R('v2','['+I+']',ex('кий','[к’'+a('и')+b(I)+']')+' (по правилу варианта 2).','['+I+']','П-67, § 385: после узких гласных перед # — [и̯].'+emo,'agree','Оба источника: [и̯].');
+        return R('v2','['+I+']',ex('дуй','[д'+a('у')+b(I)+']')+' (по правилу варианта 2).','['+I+']','П-67, § 385: после узких гласных перед # — [и̯].'+emo,'agree','Оба источника: [и̯].');
+      }
+      if(vq==='w') return R('v2','['+I+']',ex('новой','[н'+a('о')+'въ'+b(I)+']')+' — вариант 2, «в абсолютном конце», ударение не оговаривается.','['+I+'] / ['+E+']?','П. 5 говорит о [а], [о]; после редуцированного [ъ] (новой, старой) Панов этот случай отдельно не разбирает.'+emo,'refine','Презентация даёт [и̯]; у Панова прямого ответа нет.');
+      if(vq==='i') return R('v2','['+I+']',ex('синий','[с’'+a('и')+'н’ь'+b(I)+']')+' — вариант 2, «в абсолютном конце».','Ø + ↗',`П. 10: [и] не произносится (синий, лисий, колоний); синий отличается от сини восходящим тоном закрытого слога.`,'differ','Расходятся: у Панова ‹j› выражена только интонацией.');
+      return R('v2','['+I+']',ex('добрый','[д'+a('о')+'бры'+b(I)+']')+' — вариант 2, «в абсолютном конце».','['+I+']','П. 10 про нуль касается только безударного [и] (синий), не [ы]. По § 385 (П-67) после узких — [и̯].'+emo,'agree','Оба источника: [и̯]. Сравните с синий, где у Панова нуль.');
+    }
+  }
+  return R(null,'—','—','—','—','none','');
+}
+/* алгоритм курса */
+const AQ={A:'‹j› перед ударным гласным?',B:'‹j› в интервокальной позиции?',D:'‹j› перед [и́]?',E:'‹j› перед [у́] или [о́]?',C:'‹j› в интервокальной позиции?',F:'‹j› перед [у]?',G:'‹j› перед [у]?'};
+const AT={A:['B','C'],B:['D','E'],D:['R0','E'],E:['Rjo','Rj'],C:['F','G'],F:['Rio','R0'],G:['Rio','Ri']};
+const AR={
+ Rj:{sym:'[j]',ex:'я, съезд, моя, соловьи',var_:'v1'},
+ Rjo:{sym:'[j°]',ex:'юг, лью, мою́, ёж, моё',var_:'v3'},
+ R0:{sym:'Ø',ex:'знает, строить, свои',var_:'v4'},
+ Rio:{sym:'['+Li+'°]',ex:'мóю, юбилей, бурью',var_:'v3'},
+ Ri:{sym:'['+Li+']',ex:'край, майка, ядро, подворье, ульи',var_:'v2'}
+};
+function algAnswers(){
+  const {prev,next,str}=S;
+  const vowelNext=['v','o','u','i'].includes(next);
+  const stressed = next==='o' || (vowelNext && str==='s');
+  const inter = prev==='vow' && vowelNext;
+  return {A:stressed,B:inter,C:inter,D:next==='i',E:next==='u'||next==='o',F:next==='u',G:next==='u'};
+}
+function algRun(ans){
+  let n='A'; const path=[];
+  while(AQ[n]){ const y=ans[n]; path.push([n,y]); n=AT[n][y?0:1]; }
+  return {res:n,path};
+}
+function accom(){
+  const bits=[];
+  if(S.prev==='vow') bits.push('гласный перед ‹j› — продвинутый конец (V•)');
+  if(['v','o','u','i'].includes(S.next)) bits.push('гласный после ‹j› — продвинутое начало (•V)');
+  return bits.length ? 'Переднерядная аккомодация: '+bits.join('; ')+'.' : 'Соседнего гласного после ‹j› нет; аккомодация только у предшествующего гласного, если он есть.';
+}
+const norm=s=>s.replace(/i/g,'и').replace(/\[Ø\]/g,'Ø').replace(/[?\s]/g,'');
+function algVsPres(r,A){
+  if(r.status==='none') return ['none','Такой позиции в материале нет.'];
+  const p=norm(r.psym), q=norm(A.sym);
+  if(r.psym.includes('?')) return p===q ? ['gap','Презентация прямо эту позицию не называет; алгоритм даёт тот же ответ, что выводится по её логике.'] : ['gap','Презентация прямо эту позицию не называет, а по её логике выходило бы '+r.psym.replace('?','')+'. Алгоритм даёт '+A.sym+'.'];
+  if(p===q) return ['agree','Алгоритм совпадает с презентацией.'];
+  if(p.includes('/') && p.split('/').includes(q)) return ['refine','Из двух вариантов презентации алгоритм оставляет один: '+A.sym+'.'];
+  return ['differ','Презентация: '+r.psym+', алгоритм: '+A.sym+'.'];
+}
+const qs=document.getElementById('qs'), res=document.getElementById('res');
+function renderQ(){
+  fix(); const {need,dis}=avail();
+  let h='';
+  for(const k of ['prev','next','str','pstr','vq']){
+    if((k==='str'&&!need.str)||(k==='pstr'&&!need.pstr)||(k==='vq'&&!need.vq)) continue;
+    h+=`<div class="q"><span class="ql" id="ql-${k}">${Q[k].l}</span><div class="opts" role="group" aria-labelledby="ql-${k}">`;
+    h+=Q[k].o.map(([v,l])=>`<button type="button" class="opt" id="o-${k}-${v}" data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}" ${(dis[k]||[]).includes(v)?'disabled':''}>${l}</button>`).join('');
+    h+='</div></div>';
+  }
+  const pl={pause:'#',cons:'C',vow:'V'}[S.prev] + (need.pstr && S.pstr==='s' ? AC : '');
+  const nl={v:'V',o:'о'+AC,u:'у',i:'и',c:'C',son:'R(C)',end:'#'}[S.next];
+  const acc = need.str && S.str==='s' ? AC : '';
+  h+=`<div class="formula">позиция: ${pl} ‹<b>j</b>› ${nl}${acc}</div>`;
+  qs.innerHTML=h;
+  const r=resolve();
+  const vlink = r.var_ ? `<button class="linkish" data-go="${r.var_}" type="button">${N[r.var_].num} — открыть разбор</button>` : '<span class="nm">В четырёх вариантах презентации прямо не описано</span>';
+  const run=algRun(algAnswers()), A=AR[run.res];
+  const av = r.status==='none' ? ['none','Такой позиции в материале нет.'] : algVsPres(r,A);
+  const algCell = r.status==='none'
+    ? `<div class="cell c3"><span class="eyebrow" style="color:var(--alg)">Алгоритм курса</span><span class="rsym">—</span><p>Позиция в словах не встречается.</p></div>`
+    : `<div class="cell c3"><span class="eyebrow" style="color:var(--alg)">Алгоритм курса</span><span class="rsym">${A.sym}</span><ol class="steps">${run.path.map(([n,y])=>`<li>${AQ[n]} — <b>${y?'да':'нет'}</b></li>`).join('')}</ol><p class="nm">${accom()}</p></div>`;
+  res.innerHTML=`<div class="cell c1"><span class="tag eyebrow" style="color:var(--pres)">Презентация</span><span class="rsym">${r.psym}</span><p>${r.ptext}</p>${vlink}</div>
+   ${algCell}
+   <div class="cell c2 panov"><span class="eyebrow" style="color:var(--panov)">Панов</span><span class="rsym">${r.nsym}</span><p>${r.ntext}</p></div>
+   <div class="foot"><span class="chip ${av[0]}">Алгоритм: ${({agree:'совпадает',refine:'уточняет',gap:'закрывает пробел',differ:'расходится',none:'позиции нет'})[av[0]]}</span><p>${av[1]}</p></div>
+   <div class="foot panov"><span class="chip ${r.status}">${STAT[r.status]}</span><p>${r.cmp}</p></div>`;
+}
+qs.addEventListener('click',e=>{const o=e.target.closest('.opt'); if(!o||o.disabled) return; S[o.dataset.k]=o.dataset.v; renderQ(); const f=document.getElementById('o-'+o.dataset.k+'-'+o.dataset.v); if(f) f.focus();});
+
+/* ---------- раздел «Алгоритм курса» ---------- */
+const HINT={A:'Смотрите на гласный сразу после ‹j›: ударный ли он?',B:'Интервокальная позиция — между двумя гласными: моя, свои.',C:'Интервокальная позиция — между двумя гласными: знает, мóю.',D:'Ударный [и] после ‹j›: свои́, левкои́.',E:'Ударный [у] или [о] после ‹j›: юг, мою́, ёж, моё.',F:'Безударный [у] между гласными: мóю.',G:'Безударный [у] не между гласными: юбилей, бурью.'};
+let W=[];
+const walker=document.getElementById('walker'), tree=document.getElementById('tree');
+function cur(){ let n='A'; for(const y of W){ n=AT[n][y?0:1]; } return n; }
+function onPath(){ const set=new Set(['A']); let n='A'; for(const y of W){ n=AT[n][y?0:1]; set.add(n); } return set; }
+function renderWalker(){
+  const n=cur();
+  let crumbs='', m='A';
+  W.forEach(y=>{ crumbs+=`<li><span>${AQ[m]}</span><span class="ans ${y?'y':'n'}">${y?'да':'нет'}</span></li>`; m=AT[m][y?0:1]; });
+  let body;
+  if(AQ[n]) body=`<p class="wq">${AQ[n]}</p><p class="whint">${HINT[n]}</p>
+    <div class="wbtns"><button type="button" class="wbtn y" id="w-yes">Да</button><button type="button" class="wbtn n" id="w-no">Нет</button>${W.length?'<button type="button" class="wbtn r" id="w-back">Шаг назад</button>':''}</div>`;
+  else { const R_=AR[n]; body=`<div class="wres"><span class="big">${R_.sym}</span><div><span class="eyebrow" style="color:var(--alg)">Результат</span><p>Примеры: ${R_.ex}</p><button class="linkish" data-go="${R_.var_}" type="button">${N[R_.var_].num} презентации — открыть</button></div></div>
+    <div class="wfinal"><strong>Последний шаг алгоритма</strong><span>Проверьте возможность переднерядной аккомодации соседних гласных: гласный после ‹j› начинается продвинуто (${t('j•а́')}), гласный перед ‹j› продвинут в конце (${t('о́•j')}). В транскрипции это точка •.</span></div>
+    <div class="wbtns"><button type="button" class="wbtn r" id="w-back">Шаг назад</button><button type="button" class="wbtn r" id="w-reset">Начать сначала</button></div>`; }
+  walker.innerHTML = (crumbs?`<ol class="crumbs">${crumbs}</ol>`:'<span class="eyebrow" style="color:var(--alg)">Начало</span>') + body;
+  const on=onPath();
+  tree.querySelectorAll('[data-n]').forEach(el=>el.classList.toggle('on',on.has(el.dataset.n)));
+}
+function branch(n,label){
+  const lab = label? `<span class="lab ${label==='да'?'y':'n'}">${label}</span>`:'';
+  if(AR[n]) return `<li data-n="${n}">${lab}<span class="tr-res">${AR[n].sym}</span></li>`;
+  return `<li data-n="${n}">${lab}<span class="tq">${AQ[n]}</span><ul>${branch(AT[n][0],'да')}${branch(AT[n][1],'нет')}</ul></li>`;
+}
+tree.innerHTML = branch('A','') + '<li class="tail">Все ветки → проверка возможности переднерядной аккомодации соседних гласных → конец.</li>';
+walker.addEventListener('click',e=>{
+  const id=e.target.id;
+  if(id==='w-yes') W.push(true); else if(id==='w-no') W.push(false);
+  else if(id==='w-back') W.pop(); else if(id==='w-reset') W=[]; else return;
+  renderWalker(); const f=walker.querySelector('.wbtn'); if(f) f.focus();
+});
+
+document.getElementById('algsum').innerHTML='В основном алгоритм совпадает с презентацией: сильный [j] перед ударным гласным, [i̯] на конце, перед согласным и после ъ, ь в безударном слоге, нуль в безударной интервокальной позиции, огубленный вариант перед [у]. Настоящее расхождение одно — «мóю» (пункт 2). Огубление перед [о́] (пункт 1) следует из самой транскрипции презентации. Ещё в трёх местах алгоритм закрывает её пробелы (пункты 3–5).';
+const algd=[
+ ['agree','Перед ударным [о́] — [j°]','Алгоритм огубляет ‹j› и перед [о́]: ёж, моё. На слайде 3 огубление названо только перед [у], но в транскрипции презентации согласные перед [о́] тоже огублены: [м°о́•ю], [пʌдв°о́•р’…]. Так что это не расхождение, а правило, которое в презентации показано на одном примере.'],
+ ['refine','мóю — только [i̯°]','Презентация даёт два варианта: [м°о́•j°•у] / [м°о́•и̯°•у]. По алгоритму перед безударным [у] между гласными — только [i̯°]; [j°] бывает лишь перед ударными [у́], [о́]. У Панова здесь [и̯] ~ нуль.'],
+ ['gap','Свои, левкои — нуль','Между гласными перед ударным [и́] алгоритм даёт Ø. Презентация этот случай не описывает (по её правилу «ударный слог» выходил бы [j]). Алгоритм здесь совпадает с Пановым (п. 9).'],
+ ['gap','Ядро — [i̯]','Начало слова перед безударным гласным: в презентации позиция не названа, алгоритм даёт [i̯]. Так же у Панова (п. 2).'],
+ ['gap','Безударный гласный перед ‹j› — тоже [i̯]','Презентация пишет «после гласных в ударном слоге» (майка). Алгоритм ударность предшествующего гласного не проверяет: войска́, но́вой — [i̯].'],
+ ['agree','Последний шаг — аккомодация','Проверка переднерядной аккомодации соседних гласных — это точки • в транскрипции презентации ([j•а́], [о́•j]) и «сдвиг кпереди» у Панова.'],
+ ['none','Чего в алгоритме нет','Как и в презентации, нет вариантов Панова: [э̯] после [а], [о] (стайка), слоговой [и] (войн), [ы̯] на стыке слов, глухой [ç], нуль с интонацией в «синий». Алгоритм описывает только курсовой набор из пяти результатов.']
+];
+document.getElementById('algdiffs').innerHTML=algd.map((d,i)=>`<li><span class="chip ${d[0]==='none'?'none':d[0]}" style="align-self:flex-start">${i+1}. ${({differ:'Расходится',refine:'Расходится',gap:'Закрывает пробел',agree:'Совпадает по сути',none:'Не охвачено'})[d[0]]}</span><h3>${d[1]}</h3><p>${d[2]}</p></li>`).join('');
+
+/* ---------- расхождения и легенда ---------- */
+const diffs=[
+ ['Майка, край: [и̯] или [э̯]?','Презентация: после гласного перед согласным и на конце — [и̯]. Панов: после широких [а], [о] звучит неслоговой [э̯] (стáэ̯ка, играэ̯), [и̯] — только после узких.','pe'],
+ ['Нуль между гласными','Презентация: нуль в безударной интервокальной позиции (знает). Панов: здесь колебание [и̯] ~ нуль, причём нуль заметен по продвинутости следующего гласного ([мóӱ], [ч’áӓ]).','pfr'],
+ ['Перед [и] — всегда нуль','Презентация отдельно этот случай не выделяет. Панов: после гласного перед [и] ‹j› не звучит никогда, даже под ударением (свои, левкои); доказывается формами свой, свою.','p0i'],
+ ['Лишний слог в «войн»','Панов: перед сонорным без гласного после него ‹j› = слоговой [и], войн звучит как воин. В презентации это общий случай [и̯].','pi'],
+ ['После ъ, ь в безударном слоге','Презентация: [и̯] (подворье). Панов в 1979 г. согласен ([и̯] перед безударными), а в 1967 г. (§ 385) давал после согласных [j] при любом ударении.','v2'],
+ ['Только у Панова','[ы̯] на стыке слов (вот ядро), [у̯] в начале перед безударным [у] (юбилей), глухой [ç] в эмоциональной речи (отдай!), нуль с интонацией в синий.','pc']
+];
+document.getElementById('diffs').innerHTML=diffs.map((d,i)=>`<li><span class="n">${i+1}</span><h3>${d[0]}</h3><p>${d[1]} <button class="linkish" data-go="${d[2]}" type="button">Открыть</button></p></li>`).join('');
+
+const leg=[
+ ['и'+NS,'','Дужка снизу — неслоговой гласный: [и̯] = [i̯].'],
+ ['j•а'+AC,'','Точка — продвинутость гласного вперёд. Перед гласным: начало продвинуто после [j] или мягкого. После гласного: конец продвинут перед [j].'],
+ ['j°','','Кружок — огубление (лабиализация) перед [у], [о]: [м°], [j°].'],
+ ['ʌ','','Гласный первого предударного слога после твёрдого (в презентации — Λ).'],
+ ['и/ь','','Безударный гласный после мягкого: [и] или редуцированный [ь].'],
+ ['а'+TL+AC,'','Знак ~ над гласным перед ‹j› стоит в презентации (моя, майка, мóю). Смысл сверьте с конспектом лекции.'],
+ ['j'+AC,'','Знак ´ над [j] в слове «съезд» перенесён из презентации как есть. Вероятно, это мягкость [с’] по старшей норме.'],
+ ['Ø','','Нулевая реализация: звука нет.'],
+ ['i'+NS,'','В алгоритме курса неслоговой записан латиницей: [i̯] = [и̯], [i̯°] = [и̯°].'],
+ ['ӱ ӓ','pz','Панов: гласные, сильно продвинутые вперёд.'],
+ ['ç','pz','Панов: глухой средненёбный щелевой «йот» (Ich-Laut).']
+];
+document.getElementById('legend').innerHTML=leg.map(l=>`<dt class="${l[1]}${l[1]?' panov':''}">${l[0]}</dt><dd class="${l[1]?'panov':''}">${l[2]}</dd>`).join('');
+
+/* ---------- старт ---------- */
+let saved=null; try{saved=localStorage.getItem('j-mode')}catch(e){}
+setMode(saved==='p');
+show('root');
+renderQ();
+renderWalker();
+})();
+</script>
+<script>
+/* ===================== вкладка «Позиции и МФШ» ===================== */
+(function(){
+const $=id=>document.getElementById(id);
+const tr=s=>'<span class="tr">'+s+'</span>';
+
+/* ---------- 1. Позиции ---------- */
+const POS={
+ vs1:{g:'v',st:'s',t:'Перед гласными внутри слова',ex:'кол — гол, пара — дара',tb:'том — дом'},
+ vs2:{g:'v',st:'s',t:'Перед сонорными внутри слова',ex:'отрез — подрез, подлёг — подлог',tb:'отрыв — подрыв'},
+ vs3:{g:'v',st:'s',t:'Перед [в], [в’]',ex:'отвал — подвал',tb:'отвёз — подвёз'},
+ vw1:{g:'v',st:'w',kind:'c',t:'Перед шумными — внутри слова и на стыке слов',ex:'по<b>д</b>садить [тс], во<b>к</b>зал [гз], е<b>шь</b> быстро [жб], у<b>ж</b> снег (идёт) [шс]',tb:'во[г]зал, на[ж] дом, во[с] сена, по[т]кинуть',proc:'ассимиляция по глухости или по звонкости (табл. 4.3)'},
+ vw2:{g:'v',st:'w',kind:'p',t:'Конец слова перед паузой, гласной, сонорной или [в], [в’]',ex:'но[ш], са[т] ожил, во[с] мал, дру[к] взял',tb:'горо[т], моро[с] отпустил, горо[т] наш, хле[п] взять',proc:'оглушение на конце слова — позиционный процесс (с. 129, 136)'},
+ hs1:{g:'h',st:'s',t:'Конец слова',ex:'мыт — мыть, был — быль',tb:'быт — быть, пыл — пыль'},
+ hs2:{g:'h',st:'s',t:'Перед гласными [а], [о], [у], [э]',ex:'пат — пять, вол — вёл, тук — тюк, ЛЭС — лес',tb:'мать — мять, нос — нёс, лук — люк, ЛЭФ — лев'},
+ hs3:{g:'h',st:'s',t:'Перед твёрдыми согласными',ex:'полка — полька, банка — банька',tb:'то же'},
+ hs4:{g:'h',st:'s',t:'Перед мягкими негомоорганными (другого места образования)',ex:'в хо<b>дь</b>бе — о<b>т</b>бить',tb:'то же'},
+ hw1:{g:'h',st:'w',kind:'c',t:'Перед [и] внутри слова',ex:'пить',tb:'пить',proc:'аккомодационная палатализация: перед [и] согласный смягчается (книги ← книга, табл. 4.3)'},
+ hw2:{g:'h',st:'w',kind:'c',t:'Перед [ы] внутри слова',ex:'быть',tb:'быть',proc:'перед [ы] возможен только твёрдый согласный'},
+ hw3:{g:'h',st:'w',kind:'c',t:'Перед мягкими гомоорганными переднеязычными (того же места)',ex:'<b>с</b>тена [с’т’], <b>з</b>десь [з’д’]',tb:'стена, здесь',proc:'ассимиляция по мягкости: снять, здесь, но смять (табл. 4.3)'}
+};
+const PQ={
+ where:{l:'Где стоит согласный?',o:[['in','внутри слова'],['end','на конце слова']]},
+ nin:{l:'Что идёт после него?',o:[['v','гласный [а], [о], [у], [э]'],['i','гласный [и]'],['y','гласный [ы]'],['son','сонорный: [м], [н], [л], [р], [j]'],['vv','[в] или [в’]'],['noisy','шумный (кроме [в])']]},
+ nend:{l:'С чего начинается следующее слово?',o:[['pause','пауза, слова нет'],['v','с гласного'],['son','с сонорного'],['vv','с [в], [в’]'],['noisy','с шумного']]},
+ hard:{l:'Этот следующий согласный —',o:[['hard','твёрдый'],['soft','мягкий']]},
+ place:{l:'Оба согласных зубные, одного места образования (как [с’т’], [з’д’], [н’т’])?',o:[['same','да'],['diff','нет, разного места']]}
+};
+const PS={where:'in',nin:'noisy',nend:'pause',hard:'hard',place:'diff'};
+function pResolve(){
+  if(PS.where==='end') return {v: PS.nend==='noisy'?'vw1':'vw2', h:'hs1'};
+  const n=PS.nin;
+  const v=({v:'vs1',i:'vs1',y:'vs1',son:'vs2',vv:'vs3',noisy:'vw1'})[n];
+  let h;
+  if(n==='v') h='hs2'; else if(n==='i') h='hw1'; else if(n==='y') h='hw2';
+  else h = PS.hard==='hard' ? 'hs3' : (PS.place==='same' ? 'hw3' : 'hs4');
+  return {v,h};
+}
+function pCard(feat,key){
+  const p=POS[key];
+  const verdict = p.st==='s' ? 'Сильная' : 'Слабая';
+  const kind = p.st==='w' ? `<span class="chip kind">${p.kind==='c'?'комбинаторно слабая':'позиционно слабая'}</span>` : `<span class="chip agree">${PS.where==='in'?'комбинаторно сильная':'сильная'}</span>`;
+  const proc = p.st==='w' ? `<div class="row"><b>Что происходит:</b> ${p.proc}</div>` : `<div class="row"><b>Что происходит:</b> ${PS.where==='in'?'ассимиляции нет (табл. 4.3)':'на конце слова твёрдые и мягкие различаются'}</div>`;
+  const note = feat==='v' ? 'Сонорные ([м], [н], [л], [р], [j]) пар по звонкости не имеют — для них этот признак не проверяют.' : 'Непарные по твёрдости ([ж], [ш], [ц] всегда твёрдые; [ч’], [щ’], [j] всегда мягкие) не проверяют.';
+  return `<div class="pcard ${p.st}"><span class="feat">${feat==='v'?'Звонкость — глухость':'Твёрдость — мягкость'}</span>
+    <span class="verdict">${verdict}</span>${kind}
+    <span class="rule">${p.t}</span>
+    <div class="row src-s"><b>Слайд:</b> ${p.ex}</div>
+    <div class="row src-t"><b>Учебник:</b> ${p.tb}</div>
+    ${proc}
+    <div class="note">${note}</div></div>`;
+}
+function pRender(){
+  const showC = PS.where==='in' && ['son','vv','noisy'].includes(PS.nin);
+  const showP = showC && PS.hard==='soft';
+  let h='';
+  const keys=['where', PS.where==='in'?'nin':'nend'];
+  if(showC) keys.push('hard'); if(showP) keys.push('place');
+  for(const k of keys){
+    h+=`<div class="q"><span class="ql" id="mql-${k}">${PQ[k].l}</span><div class="opts" role="group" aria-labelledby="mql-${k}">`;
+    h+=PQ[k].o.map(([v,l])=>`<button type="button" class="opt" id="mo-${k}-${v}" data-k="${k}" data-v="${v}" aria-pressed="${PS[k]===v}">${l}</button>`).join('');
+    h+='</div></div>';
+  }
+  $('m-pq').innerHTML=h;
+  const r=pResolve();
+  $('m-pres').innerHTML=pCard('v',r.v)+pCard('h',r.h);
+  document.querySelectorAll('#m-plists li[data-k]').forEach(li=>li.classList.toggle('on', li.dataset.k===r.v||li.dataset.k===r.h));
+}
+$('m-pq').addEventListener('click',e=>{const o=e.target.closest('.opt'); if(!o) return; PS[o.dataset.k]=o.dataset.v; pRender(); const f=$('mo-'+o.dataset.k+'-'+o.dataset.v); if(f) f.focus();});
+(function lists(){
+  const grp=(g,st)=>Object.entries(POS).filter(([k,p])=>p.g===g&&p.st===st).map(([k,p])=>`<li data-k="${k}">${p.t}<span class="ex">${p.ex}</span><span class="tbx">учебник: ${p.tb}</span></li>`).join('');
+  $('m-plists').innerHTML=`
+   <div class="plist"><h3>По звонкости — глухости</h3><div class="grp s">Сильные</div><ol>${grp('v','s')}</ol><div class="grp w">Слабые</div><ol>${grp('v','w')}</ol></div>
+   <div class="plist"><h3>По твёрдости — мягкости</h3><div class="grp s">Сильные</div><ol>${grp('h','s')}</ol><div class="grp w">Слабые</div><ol>${grp('h','w')}</ol></div>`;
+})();
+
+/* ---------- 2. Алгоритм ---------- */
+const MW={
+ A:{s:1,q:'Звук стоит в сильной позиции?',h:'Гласный — под ударением. Согласный — по спискам выше; звонкость и твёрдость проверяйте отдельно.',b:[['Да','R1'],['Нет','B']]},
+ B:{s:2,q:'В какой морфеме стоит звук?',h:'От этого зависит, где искать сильную позицию.',b:[['В корне','C'],['В приставке, суффиксе или окончании','D']]},
+ C:{s:2,q:'Есть форма или однокоренное слово, где звук в сильной позиции?',h:'Ищем «исключительно в этом корне»: серёжка → серёжек, се́рьги; стог → сто́га. Чередования в корне допустимы (ж/г, ё/ь).',b:[['Да, нашёл','R2'],['Нет','R3']]},
+ D:{s:2,q:'Есть слово с тем же аффиксом, где звук в сильной позиции?',h:'Корень может быть любым: под- → по́дпись, подлови́ть; -ой → копно́й, стено́й; -ет → поёт, зовёт. Для окончаний — тот же тип склонения или спряжения.',b:[['Да, нашёл','R2a'],['Нет','R3']]}
+};
+const MR={
+ R1:{s:1,t:'Пишем фонему',ex:'серёжка: <с’>, <р’>, <к> стоят перед гласными, <о> под ударением.'},
+ R2:{s:2,t:'Пишем фонему, найденную в сильной позиции',ex:'серёжка: [ш] → серёжек → <ж>; [и] → се́рьги → <э>. Стог: [к] → сто́га → <г>.'},
+ R2a:{s:2,t:'Пишем фонему, найденную в сильной позиции',ex:'подставкой: [ʌ] → по́дпись → <о>; [т] → подлови́ть → <д>; [ъ] в -ой → стено́й → <о>.'},
+ R3:{s:3,t:'Пишем гиперфонему — все фонемы, возможные в этой позиции',ex:'стог <с/з>, подставкой <с/з>, корова <о/а>, песок <и/э/о/а>.'}
+};
+let MP=[];
+function mCur(){ let n='A'; for(const c of MP){ n=c; } return n; }
+function mRender(){
+  const n=MP.length?MP[MP.length-1]:'A';
+  let crumbs='', prev='A';
+  MP.forEach(nx=>{ const lab=MW[prev].b.find(x=>x[1]===nx)[0]; crumbs+=`<li><span>${MW[prev].q}</span> <b>${lab}</b></li>`; prev=nx; });
+  let body, step;
+  if(MW[n]){ step=MW[n].s;
+    body=`<p class="wq">${MW[n].q}</p><p class="whint">${MW[n].h}</p><div class="wbtns">${MW[n].b.map(([l,t],i)=>`<button type="button" class="mbtn${i?' alt':''}" data-go="${t}">${l}</button>`).join('')}${MP.length?'<button type="button" class="mbtn ghost" data-act="back">Шаг назад</button>':''}</div>`;
+  } else { step=MR[n].s;
+    body=`<span class="eyebrow" style="color:var(--pres)">Результат · шаг ${step}</span><p class="mres-big">${MR[n].t}</p><p>${MR[n].ex}</p><div class="wbtns"><button type="button" class="mbtn ghost" data-act="back">Шаг назад</button><button type="button" class="mbtn ghost" data-act="reset">Начать сначала</button></div>`;
+  }
+  $('m-walker').innerHTML=(crumbs?`<ol class="crumbs">${crumbs}</ol>`:'<span class="eyebrow" style="color:var(--pres)">Начало</span>')+body;
+  document.querySelectorAll('#m-steps li').forEach(li=>li.classList.toggle('on', +li.dataset.s===step));
+}
+$('m-walker').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.go) MP.push(b.dataset.go); else if(b.dataset.act==='back') MP.pop(); else if(b.dataset.act==='reset') MP=[];
+  mRender(); const f=$('m-walker').querySelector('button'); if(f) f.focus();
+});
+
+/* ---------- 3. Гиперфонема ---------- */
+const HY=[
+ {w:'корова',t:'[кʌро́вʌ]',h:'<о/а>',why:'1-й предударный после твёрдого: <о> и <а> звучат одинаково. Ряд звуков в морфеме — [ʌ] (корова) и [ъ] (коровяк), ударного нет.',src:'s'},
+ {w:'песок',t:'[п’исо́к]',h:'<и/э/о/а>',why:'1-й предударный после мягкого: звуком [и] могут быть реализованы «даже четыре гласных». На слайде записано <и/е/о/а>.',src:'s'},
+ {w:'стог',t:'[сто́к]',h:'<с/з>',why:'[с] перед глухим [т]; в корне стог- после [с] всегда стоит [т].',src:'s'},
+ {w:'собака',t:'[сʌба́кʌ]',h:'<о/а>',why:'Первый гласный ни в одном однокоренном слове не бывает ударным.',src:'t'},
+ {w:'ребята',t:'[р’иб’а́тʌ]',h:'<а/о/э/и>',why:'1-й предударный после мягкого — совпадают все четыре фонемы (с. 158).',src:'t'},
+ {w:'мороз',t:'[мʌро́с]',h:'<ма/ороз>',why:'Первый гласный не проверяется; конечное <з> — по [мʌро́зы] (с. 78).',src:'t'}
+];
+$('m-hy').innerHTML=HY.map(x=>`<div class="hcard ${x.src==='t'?'tb':''}"><span class="who">${x.src==='t'?'учебник':'слайд'}</span><span class="hw">${x.w} ${tr(x.t)}</span><span class="hh">${x.h}</span><span class="why">${x.why}</span></div>`).join('');
+
+/* ---------- 4. Разборы ---------- */
+const W={
+ serezhka:{w:'серёжка',ph:'[с’ир’о́шкʌ]',mf:'<С’ЭР’О́ЖКА>',src:'слайд «II а. В корневых морфемах»',segs:[
+  ['с’','[с’]','s','перед гласным','не нужна'],
+  ['э','[и]','w','безударный гласный корня','се́рьги — под ударением [э]'],
+  ['р’','[р’]','s','перед гласным','не нужна'],
+  ['о́','[о́]','s','под ударением','не нужна'],
+  ['ж','[ш]','w','перед глухим [к] — слабая по звонкости','серёжек — [ж] перед гласным'],
+  ['к','[к]','s','перед гласным','не нужна'],
+  ['а','[ʌ]','w','безударный гласный окончания; абсолютный конец слова — слабая редукция','аффикс: стена́, тоска́, весна́ (то же склонение)']]},
+ stog:{w:'стог',ph:'[сто́к]',mf:'<С/З ТО́Г>',src:'слайд «2. Стог»',segs:[
+  ['с/з','[с]','h','перед глухим [т] — слабая по звонкости (ассимиляция)','в корне стог- [с] всегда перед [т] → гиперфонема'],
+  ['т','[т]','s','перед гласным','не нужна'],
+  ['о́','[о́]','s','под ударением','не нужна'],
+  ['г','[к]','w','конец слова — позиционное оглушение','сто́га — [г] перед гласным']]},
+ podstavkoj:{w:'подставкой',ph:'[пʌтста́фкъи̯]',mf:'<ПОД-С/ЗТА́В-К-ОЙ>',src:'слайд «II в. В аффиксальных морфемах»',segs:[
+  ['п','[п]','s','перед гласным','не нужна'],
+  ['о','[ʌ]','w','безударный гласный приставки','по́дпись — [о] под ударением'],
+  ['д','[т]','w','перед глухим [с] — слабая по звонкости; по твёрдости сильная (перед твёрдым)','подлови́ть — [д] перед сонорным'],
+  ['с/з','[с]','h','перед глухим [т] — слабая по звонкости','в корне став- [с] всегда перед [т] → гиперфонема'],
+  ['т','[т]','s','перед гласным','не нужна'],
+  ['а́','[а́]','s','под ударением','не нужна'],
+  ['в','[ф]','w','перед глухим [к] — слабая по звонкости','подставля́ть — [в] перед сонорным [л’]'],
+  ['к','[к]','s','перед гласным','не нужна'],
+  ['о','[ъ]','w','безударный гласный окончания','копно́й, дуго́й, стено́й (то же склонение)'],
+  ['й','[и̯]','s','<j> — пары по звонкости и твёрдости нет','не нужна']]},
+ igraet:{w:'играет',ph:'[игра́ьт]',mf:'<ИГРА́ЙОТ>',src:'слайд «II в»; конечный <Т> — как в образце',segs:[
+  ['и','[и]','w','безударный гласный корня','и́гры — [и] под ударением'],
+  ['г','[г]','s','перед сонорным [р]','не нужна'],
+  ['р','[р]','s','перед гласным','не нужна'],
+  ['а́','[а́]','s','под ударением','не нужна'],
+  ['й','Ø','s','<j> между гласными перед безударным — звука нет (см. вкладку ‹j›)','не нужна'],
+  ['о','[ь]','w','безударный гласный окончания (качественная редукция в заударном слоге)','поёт, зовёт, несёт (I спряжение)'],
+  ['т','[т]','w','конец слова — на слайде назван слабым','проверки на слайде нет; в образце пишут <т>, строго — <т/д>']]},
+ korova:{w:'корова',ph:'[кʌро́вʌ]',mf:'<КО/АРО́ВА>',src:'слайд «?Доп.»',segs:[
+  ['к','[к]','s','перед гласным','не нужна'],
+  ['о/а','[ʌ]','h','1-й предударный после твёрдого','ряд [ʌ] (корова) — [ъ] (коровяк), ударного нет → гиперфонема'],
+  ['р','[р]','s','перед гласным','не нужна'],
+  ['о́','[о́]','s','под ударением','не нужна'],
+  ['в','[в]','s','перед гласным','не нужна'],
+  ['а','[ʌ]','w','безударный гласный окончания; абсолютный конец слова — слабая редукция','стена́ (то же склонение)']]},
+ pesok:{w:'песок',ph:'[п’исо́к]',mf:'<П’И/Э/О/АСО́К>',src:'слайд «?Доп.»',segs:[
+  ['п’','[п’]','s','перед гласным','не нужна'],
+  ['и/э/о/а','[и]','h','1-й предударный после мягкого','в корне пес- этот гласный не бывает ударным → 4 фонемы (на слайде <и/е/о/а>)'],
+  ['с','[с]','s','перед гласным','не нужна'],
+  ['о́','[о́]','s','под ударением','не нужна'],
+  ['к','[к]','w','конец слова — слабая по звонкости','песка́ — [к] перед гласным']]}
+};
+let WK='serezhka', WI=null;
+function wRender(){
+  $('m-wsel').innerHTML=Object.entries(W).map(([k,x])=>`<button type="button" class="opt" data-w="${k}" aria-pressed="${k===WK}">${x.w}</button>`).join('');
+  const x=W[WK]; if(WI===null) WI=Math.max(0,x.segs.findIndex(s=>s[2]!=='s'));
+  const s=x.segs[WI];
+  const lab={s:'сильная',w:'слабая — проверено',h:'слабая — гиперфонема'};
+  $('m-wbox').innerHTML=`<div class="whead"><span class="mf">${x.mf}</span>${tr(x.ph)}<span class="nm">${x.src}</span></div>
+   <div class="chiprow" role="group" aria-label="Фонемы">${x.segs.map((g,i)=>`<button type="button" class="pch ${g[2]}" data-i="${i}" aria-pressed="${i===WI}">${g[0]}<small>${g[1]}</small></button>`).join('')}</div>
+   <div class="legend2"><span class="s">сильная позиция</span><span class="w">слабая, проверено</span><span class="h">гиперфонема</span></div>
+   <dl class="pdet"><dt>Фонема</dt><dd><b class="tr">&lt;${s[0]}&gt;</b></dd><dt>Звук</dt><dd>${tr(s[1])}</dd><dt>Позиция</dt><dd>${s[3]} · <b>${lab[s[2]]}</b></dd><dt>Проверка</dt><dd>${s[4]}</dd></dl>`;
+}
+$('m-wsel').addEventListener('click',e=>{const b=e.target.closest('[data-w]'); if(!b) return; WK=b.dataset.w; WI=null; wRender();});
+$('m-wbox').addEventListener('click',e=>{const b=e.target.closest('.pch'); if(!b) return; WI=+b.dataset.i; wRender(); const f=$('m-wbox').querySelector(`.pch[data-i="${WI}"]`); if(f) f.focus();});
+
+/* ---------- 5. Лермонтов ---------- */
+const LM=[
+ ['Теперь','[т’ип’э́р’]','<Т’Э/ИП’ ’ЭР’>',['Т’ — перед гласным, сильная.','Э/И — 1-й предударный после мягкого; наречие не изменяется, в «тепе́решний» ударение на другом слоге → гиперфонема.','П’ — перед [э], сильная (ЛЭС — лес).','’Э — под ударением.','Р’ — конец слова: сильная по твёрдости, у сонорного нет пары по звонкости.']],
+ ['один','[ʌд’и́н]','<О/А Д ’ИН>',['О/А — безударный [ʌ] в начале слова; в корне один-/одн- этот гласный не бывает ударным (одна́, одно́) → гиперфонема, как «собака».','Д — [д’] перед [и]: по твёрдости слабая; сильная — в «одна́» ([д] перед твёрдым [н]) → <д>.','’И — под ударением.','Н — конец слова.']],
+ ['старик','[стʌр’и́к]','<С/ЗТАР’ ’ИК>',['С/З — перед глухим [т], как в «стог».','Т — перед гласным.','А — ста́рый.','Р’ — так на слайде (см. спорные места ниже).','’И — под ударением.','К — старика́.']],
+ ['седой','[с’идо́и̯]','<С’ЭДО́Й>',['С’ — перед гласным.','Э — сед [с’эт].','Д — перед гласным.','’О — под ударением.','Й — у <j> пары нет.']],
+ ['развалин','[рʌзва́л’ьн]','<РАЗВ ’АЛИН>',['Р — перед гласным.','А (раз-) — ра́звитый.','З — перед [в]: звонкость различается (свой — звон).','В — перед гласным.','’А — под ударением.','Л — [л’] перед [и] слабая; разва́л → <л>.','И — заударный [ь] (качественная редукция [и] в заударном слоге); проверка тем же суффиксом под ударением (соломи́на), если считать его той же морфемой.','Н — конец слова.']],
+ ['страж','[страш]','<С/З ТРАЖ>',['С/З — перед [т], как «стог».','Т — перед сонорным [р].','Р — перед гласным.','А — под ударением.','Ж — на конце; стра́жа → <ж>.']],
+ ['полуживой','[пълужыво́и̯]','<ПОЛУЖИВО́Й>',['О — по́лдень (пол- «половина»).','У — для <у> все позиции сильные.','Ж — перед гласным.','И — [ы] после [ж]; жи́вы.','’О — под ударением; Й — <j>.']],
+ ['сметает','[с’м’ита́ьт]','<СМ’ОТ ’АЙОТ>',['С — перед сонорным [м’]: сильная по обоим признакам (зубной перед мягким губным).','М’ и О — смёл.','Т — перед гласным; ’А — под ударением.','Й — <j> выражена нулём: [а́ьт].','О в окончании — поёт; Т — на конце, записано <т>.']],
+ ['пыль','[пыл’]','<ПЫЛ’>',['П — перед [ы], мягкий невозможен.','Ы — под ударением.','Л’ — конец слова.']],
+ ['с','[с]','<С—>',['Перед сонорным [м] — сильная по обоим признакам.']],
+ ['могильных','[мʌг’и́л’ных]','<МО/АГ ’ИЛ’НИХ>',['О/А — в корне могил- ударение всегда на и → гиперфонема.','Г — заднеязычный смягчается перед [и] позиционно; исходная фонема твёрдая.','’И — под ударением.','Л’ — перед твёрдым [н], сильная.','Н — умна́ (тот же суффикс перед гласным).','И — [ы] в окончании; Х — пары по звонкости нет.']],
+ ['плит','[пл’ит]','<ПЛ’ИТ>',['П — перед сонорным.','Л’ — во всех формах корня мягкий (плита́, пли́тка).','И — под ударением.','Т — плита́.']]
+];
+$('m-lerm').innerHTML=LM.map(([w,t,f,c])=>`<details class="lw"><summary><span class="w">${w}</span><span class="tr">${t}</span><span class="tr">${f}</span></summary><ul>${c.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('');
+$('m-lflags').innerHTML=[
+ '<b>«Старик» — &lt;Р’&gt;.</b> В «один» и «развалин» мягкость перед [и] проверена (одна́, разва́л) и записаны твёрдые &lt;Д&gt;, &lt;Л&gt;. По «стар, ста́рый» здесь ожидалось бы &lt;Р&gt;. Возможно, это ошибка, которую нужно найти.',
+ '<b>«Страж» — «С/ТРАЖ».</b> Видимо, пропущена З: &lt;С/З ТРАЖ&gt;.',
+ '<b>«Теперь» — &lt;Э/И&gt;.</b> По слайду «песок» и учебнику («ребята») после мягкого в 1-м предударном совпадают четыре фонемы: &lt;И/Э/О/А&gt;.',
+ '<b>«Развалин» — &lt;РАЗ&gt;.</b> На слайде по «ра́звитый»; Панов считает эту приставку &lt;роз&gt; по «ро́зыск».',
+ '<b>«Пыль» — &lt;Ы&gt;, «могильных» — &lt;И&gt;.</b> Ударный [ы] записан как &lt;Ы&gt;, безударный [ы] в окончании — как &lt;И&gt;.'
+].map(x=>`<div class="flag">${x}</div>`).join('');
+
+/* ---------- 6. Образец ---------- */
+$('m-samp').innerHTML=[
+ '<b>со/а</b> (сосед) — сильной позиции нет, гиперфонема. Если считать со- приставкой, можно сослаться на «со́весть», но слово уже деэтимологизировано.',
+ '<b>д</b> (сосед, 1а) — соседа.',
+ '<b>о</b> в по- (2) — по́иск, по́езд.',
+ '<b>э</b> в -спеш- (2а) — поспе́шный (корень спеш-, не пеш-: по Фасмеру, спешить ← спех).',
+ '<b>-йот</b> (3) — в I спряжении сильная позиция: поёт.',
+ '<b>о</b> в от- (4) — о́тпуск.',
+ '<b>з/с</b> (5) — сильной позиции нет, гиперфонема.',
+ '<b>э/и</b> (6) — сильной позиции нет, гиперфонема.',
+ '<b>о</b> в «поля» (7) — по́ле.',
+ '<b>о/а</b> в «охотою» (8) — сильной позиции нет, гиперфонема.',
+ '<b>-ой-</b> (9) — весно́й.',
+ '<b>о</b> в «своей» (10) — сво́й.'
+].map(x=>`<li>${x}</li>`).join('');
+
+/* ---------- 7. Табл. 4.4 ---------- */
+const T44=[
+ {ex:'оборот [ʌбʌр°о́т], апатит [ʌпʌт’и́т], седьмой [с’ид’м°о́j], зеркало [з’э́ркълʌ], вата [ва́тʌ], горе [г°о́р’и]',pr:'слабая редукция',z:'зона редукции'},
+ {ex:'карандаши [къръндʌшы́], косоворотка [късъвʌр°о́ткъ], перебежать [п’ьр’ьб’ижа́т’], город [г°о́рът], осень [о́с’ьн’], горе [г°о́р’ь], вата [ва́тъ]',pr:'сильная редукция',z:'зона редукции'},
+ {ex:'лягушка [л’игу́шкʌ/ъ], мятеж [м’ит’э́ш]',pr:'слабая редукция + переднерядная аккомодация (см. табл. 4.3)',z:'зона редукции и аккомодации по ряду'},
+ {ex:'лягушонок [л’ьгуш°о́нък], мятежа [м’ьт’ижа́]',pr:'сильная редукция + переднерядная аккомодация',z:'зона редукции и аккомодации по ряду'},
+ {ex:'этаж [ыта́ш], жестянка [жыс’т’•а́нкʌ/ъ]',pr:'слабая редукция + заднерядная аккомодация',z:'зона редукции и аккомодации по ряду'},
+ {ex:'жестяной [жъс’т’ин°о́j]',pr:'сильная редукция + заднерядная аккомодация',z:'зона редукции и аккомодации по ряду'}
+];
+$('m-t44').innerHTML=`<thead><tr><th>Слабая позиция гласного</th><th>Позиции в слове</th><th>&lt;о&gt;</th><th>&lt;а&gt;</th><th>&lt;э&gt;</th></tr></thead><tbody>
+ <tr class="click" data-r="0"><td class="grp" rowspan="2">Безударный гласный в <b>комбинаторно сильной</b> позиции</td><td>а) абсолютное начало слова; б) 1-й предударный слог; в) абсолютный конец слова (полный стиль, «икающая» норма)</td><td class="snd" colspan="2">[ʌ]<br><small style="font-size:12px;font-weight:400">вариант [α]</small></td><td class="snd">[и]</td></tr>
+ <tr class="click" data-r="1"><td>а) 2–3-й предударные слоги; б) заударные слоги; в) абсолютный конец слова (неполный, разговорный стиль)</td><td class="snd" colspan="2">[ъ]</td><td class="snd">[ь]</td></tr>
+ <tr class="click" data-r="2"><td class="grp" rowspan="4">Безударный гласный в <b>комбинаторно слабой</b> позиции</td><td rowspan="2"><b>а</b> после мягкого и между мягкими (орфографическое Я)</td><td></td><td class="snd">[’и]</td><td></td></tr>
+ <tr class="click" data-r="3"><td></td><td class="snd">[’ь]</td><td></td></tr>
+ <tr class="click" data-r="4"><td rowspan="2"><b>э</b> в абсолютном начале слова и после твёрдого согласного</td><td></td><td></td><td class="snd">[ы]</td></tr>
+ <tr class="click" data-r="5"><td></td><td></td><td class="snd">[ъ]</td></tr></tbody>`;
+let TR=0;
+function t44(){
+  document.querySelectorAll('#m-t44 tr.click').forEach(r=>r.classList.toggle('on', +r.dataset.r===TR));
+  const r=T44[TR];
+  $('m-t44det').innerHTML=`<b>${r.pr}</b> · ${r.z}<br>${r.ex}`;
+}
+$('m-t44').addEventListener('click',e=>{const r=e.target.closest('tr.click'); if(!r) return; TR=+r.dataset.r; t44();});
+
+/* ---------- 8. Табл. 4.3 ---------- */
+const T43={
+ c:{h:'Согласные',s:[['сонорный перед сонорным','волны [в°о́лны]'],['звонкий шумный перед звонким шумным','подбор [пʌдб°о́р]'],['твёрдый перед твёрдым',''],['мягкий перед мягким','няньки [н’•а́•н’к’и]'],['глухой шумный перед гласным, сонорным и [в]','сад [са́т], срыв [сры́ф], слить [сл’и́т’], смыть [смы́т’], сват [сва́т]']],
+   sp:'ассимиляции нет',
+   w:[['звонкий шумный перед глухим','вход [фх°о́т], из сада [ис-са́дъ]','ассимиляция по глухости — частичная или полная'],['глухой шумный перед звонким','сдал [зда́л], отдал [ʌдда́л]','ассимиляция по звонкости — частичная или полная'],['твёрдый перед мягким одного места образования','снять [с’н’•а́•т’], здесь [з’д’•э́•с’]; но смять [см’•а́•т’]','ассимиляция по мягкости'],['зубной щелевой (с, з) перед [ш], [ж]','сшить [шшы́т’], изжить [ижжы́т’], сжать [жжа́т’], из школы [иш-шко́лы]','полная ассимиляция по месту образования (зона ассимиляции)']]},
+ v:{h:'Гласные и согласные (аккомодация)',s:[['[и], [э] после мягкого (кроме мэр, сэр, тест)','сила [с’и́лʌ], сера [с’э́рʌ]'],['[а], [о], [у], [ы] после твёрдого','сам, сом, сук, сыр']],
+   sp:'аккомодации по ряду нет',
+   w:[['[и], [э] после твёрдого','цирк [цы́рк], жир [жы́р], под ивой [пʌд-ы́въj]','заднерядная прогрессивная аккомодация гласного'],['[а], [у], [о] после мягкого','мял [м’•а́л], сюда [с’•уда́], всё [фс’•о́]','переднерядная прогрессивная'],['[а], [у], [о] между мягкими','сядь [с’•а́•т’], лютик [л’•у́•т’ик]','переднерядная двусторонняя'],['[а], [у], [о] перед мягким','дать [да́•т’], моль [м°о́•л’], путь [п°у́•т’]','переднерядная регрессивная'],['гласный после носового или между носовыми','мак, нам','назализация'],['твёрдый согласный перед [и], [э]','книги [кн’и́г’и] (ср. книга)','аккомодационная палатализация согласного'],['негубной согласный перед лабиализованным','стул [с°т°у́л] (ср. стал)','аккомодационная лабиализация согласного']]}
+};
+$('m-t43').innerHTML=Object.values(T43).map(g=>`<div class="col"><h3>${g.h}</h3><div class="grp s">Комбинаторно сильные — ${g.sp}</div><ul>${g.s.map(([a,b])=>`<li>${a}${b?` — <span class="pr">${b}</span>`:''}</li>`).join('')}</ul><div class="grp w">Комбинаторно слабые</div><ul>${g.w.map(([a,b,c])=>`<li>${a} — <span class="pr">${b}</span><br><i>${c}</i></li>`).join('')}</ul></div>`).join('');
+
+/* ---------- 9. Расхождения ---------- */
+$('m-discr').innerHTML=[
+ ['Позиции согласных','В § 4.5 (с. 129) кратко: сильная — «перед гласным или сонорным», слабая — «перед шумным и в абсолютном конце». Слайд подробнее: сильная и перед [в], [в’]; конец слова слабый даже перед гласным; отдельный список по твёрдости. Берём слайд — он совпадает с хрестоматией (с. 157–158).'],
+ ['Примеры','На слайде примеры заменены (кол — гол, отрез — подрез, отвал — подвал, подлёг — подлог); в учебнике — том — дом, отрыв — подрыв, отвёз — подвёз. Правила те же.'],
+ ['Гиперфонема после мягкого','Слайд («песок») и учебник («ребята», с. 158) дают четыре фонемы. В задании по Лермонтову «теперь» записано &lt;Э/И&gt; — это расходится с обоими.'],
+ ['Запись фонем','Учебник пишет фонемы в /…/ латиницей (с. 157–158) или в &lt;…&gt; строчными (&lt;ма/ороз&gt;, с. 78). Слайды — &lt;…&gt; заглавными, с ударением. Пишем как на слайдах.'],
+ ['[э] после мягкого','Табл. 4.3: [и], [э] после мягкого — позиция комбинаторно сильная, аккомодации нет. В образцах учебника (с. 135, 177) перед [э] всё же стоит точка: [т’•э́снъ̃j], [с’•э́рцы/ъ]. На паре [э] между мягкими пишут [•э•]; так же — на плакатах Губернской и Салминой к курсу (сев [с’•э́ф], сеть [с’•э́•т’]). Делаем как на паре.'],
+ ['Конец слова перед гласным','На паре: перед гласным следующего слова, как и перед паузой, — слабая редукция. В образце задания 11 (с. 177) учебник пишет перед гласным [ь]: печурке огонь [п’ич’°•у́рк’ь ʌг°о́•н’]. Делаем как на паре.'],
+ ['Табл. 4.4: &lt;э&gt; и &lt;а&gt; после мягкого','Учебник различает их по процессу: &lt;э&gt; → [и] (комбинаторно сильная), &lt;а&gt; → [’и] (комбинаторно слабая, с аккомодацией). Звук одинаковый, поэтому в МФШ это одна позиция нейтрализации: без проверки — гиперфонема из четырёх фонем.'],
+ ['Перед [и] и [ы] (с Пановым)','Слайд считает позицию слабой по твёрдости (пить, быть). Панов — сильной (был — бил), а [ы] у него вариант &lt;и&gt;. Берём слайд: мягкость перед [и] проверяем другими формами (один → одна́ → &lt;д&gt;).']
+].map(([b,t])=>`<li><b>${b}</b>${t}</li>`).join('');
+
+pRender(); mRender(); wRender(); t44();
+})();
+
+/* ---------- вкладки ---------- */
+(function(){
+  const TABS={j:'app',mfsh:'tab-mfsh',nd:'tab-nd',snd:'tab-snd'};
+  function open(k,focus){
+    if(!TABS[k]) k='mfsh';
+    for(const [key,id] of Object.entries(TABS)){
+      const on=key===k;
+      document.getElementById(id).hidden=!on;
+      const t=document.getElementById('tb-'+key); t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1;
+      if(on&&focus) t.focus();
+    }
+    try{localStorage.setItem('j-tab',k)}catch(e){}
+    try{history.replaceState(null,'','#'+k)}catch(e){}
+  }
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.addEventListener('click',()=>{open(t.dataset.tab); window.scrollTo(0,0);});
+    t.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ const ks=Object.keys(TABS); const i=ks.indexOf(t.dataset.tab); open(ks[(i+(e.key==='ArrowRight'?1:ks.length-1))%ks.length],true);} });
+  });
+  let k=(location.hash||'').slice(1);
+  if(!TABS[k]){ try{k=localStorage.getItem('j-tab')}catch(e){k=null} }
+  open(TABS[k]?k:'mfsh');
+})();
+</script>
+<script>
+/* ===== вкладка «Характеристика звуков» ===== */
+(function(){
+const $=id=>document.getElementById(id);
+const PL={gg:'губно-губная',gz:'губно-зубная',zub:'переднеязычная зубная',pn:'переднеязычная передненёбная',sr:'среднеязычная',zd:'заднеязычная'};
+const MN={fr:'щелевая',st:'смычная взрывная',af:'аффриката (смычно-щелевая)',ns:'смычная носовая',lat:'боковая',tr:'дрожащая'};
+const VC={gl:'шумная глухая',zv:'шумная звонкая',son:'сонорная (звонкая)'};
+// [символ, место, способ, носовой?, голос, мягкий?, доп. (форма щели, пары), фонема?]
+const C=[
+ ['п','gg','st',0,'gl',0],['п’','gg','st',0,'gl',1],['б','gg','st',0,'zv',0],['б’','gg','st',0,'zv',1],
+ ['м','gg','ns',1,'son',0],['м’','gg','ns',1,'son',1],
+ ['ф','gz','fr',0,'gl',0,''],['ф’','gz','fr',0,'gl',1],['в','gz','fr',0,'zv',0],['в’','gz','fr',0,'zv',1],
+ ['т','zub','st',0,'gl',0],['т’','zub','st',0,'gl',1],['д','zub','st',0,'zv',0],['д’','zub','st',0,'zv',1],
+ ['н','zub','ns',1,'son',0],['н’','zub','ns',1,'son',1],
+ ['с','zub','fr',0,'gl',0,'свистящая'],['с’','zub','fr',0,'gl',1,'свистящая; круглощелевая — по слайду и Касаткину (у Попова — плоскощелевая)'],
+ ['з','zub','fr',0,'zv',0,'свистящая'],['з’','zub','fr',0,'zv',1,'свистящая; круглощелевая — по слайду и Касаткину (у Попова — плоскощелевая)'],
+ ['ц','zub','af',0,'gl',0,'всегда твёрдая (непарная); звонкий вариант [дз] — позиционный'],
+ ['л','zub','lat',0,'son',0,'апикальная'],['л’','zub','lat',0,'son',1],
+ ['ш','pn','fr',0,'gl',0,'двухфокусная (шипящая); всегда твёрдая — непарная (по Панову пара к &lt;ш’&gt;)'],
+ ['ж','pn','fr',0,'zv',0,'двухфокусная (шипящая); всегда твёрдая'],
+ ['ш’:','pn','fr',0,'gl',1,'долгая, двухфокусная (шипящая); у Панова — фонема &lt;ш’&gt;'],
+ ['ж’:','pn','fr',0,'zv',1,'долгая, двухфокусная; у Панова — фонема &lt;ж’&gt;'],
+ ['ч’','pn','af',0,'gl',1,'двухфокусная (шипящая); всегда мягкая; звонкий вариант [дж’] — позиционный'],
+ ['р','pn','tr',0,'son',0],['р’','pn','tr',0,'son',1],
+ ['j','sr','fr',0,'son',1,'всегда мягкая (непарная); [i̯] — её вокализованный вариант'],
+ ['к','zd','st',0,'gl',0],['к’','zd','st',0,'gl',1,'мягкая заднеязычная смещается к средней части нёба'],['г','zd','st',0,'zv',0],['г’','zd','st',0,'zv',1],
+ ['х','zd','fr',0,'gl',0],['х’','zd','fr',0,'gl',1]
+];
+const ALLO=[['дз','zub','af',0,'zv',0,'позиционный вариант &lt;ц&gt; перед звонким шумным: отец бы [ʌт’эдз бы]'],['дж’','pn','af',0,'zv',1,'позиционный вариант &lt;ч’&gt;: дочь бы [дoдж’ бы]'],['ɣ','zd','fr',0,'zv',0,'факультативный (устар.): Бога [бо́ɣъ], бухгалтер'],['ɣ’','zd','fr',0,'zv',1,'факультативный: о Боге']];
+const RY={p:'переднего ряда',s:'среднего ряда',z:'заднего ряда'};
+const PO={v:'верхнего подъёма',sr:'среднего подъёма',n:'нижнего подъёма',sn:'средне-нижнего подъёма'};
+const V=[
+ ['и','p','v',0,'ударный: ми́р'],['ы','s','v',0,'вариант &lt;и&gt; после твёрдых (МФШ): сы́р'],['у','z','v',1,'ду́б'],
+ ['э','p','sr',0,'сэр, э́то'],['о','z','sr',1,'до́м'],['а','s','n',0,'са́д'],
+ ['ʌ','s','sn',0,'безударный: слабая редукция &lt;о&gt;, &lt;а&gt; после твёрдых — вода [вʌда́] (Касаткин: [ᴧ] — средне-нижнего подъёма)',1],
+ ['ъ','s','sr',0,'безударный: сильная редукция после твёрдых — город [г°о́рът] (Касаткин: [ъ] = [ə])',1],
+ ['ь','p','sr',0,'безударный: сильная редукция после мягких — осень [о́с’ьн’]',1]
+];
+const cOf=a=>({s:a[0],pl:a[1],mn:a[2],nas:a[3],vc:a[4],soft:a[5],ex:a[6]||''});
+const CS=C.map(cOf), AS=ALLO.map(cOf);
+const vOf=a=>({s:a[0],ry:a[1],po:a[2],lab:a[3],ex:a[4]||'',red:a[5]||0});
+const VS=V.map(vOf);
+const pairs=new Set(['п','б','м','ф','в','т','д','н','с','з','л','р','к','г','х']);
+function hardTxt(c){ if(c.s==='ц'||c.s==='ш'||c.s==='ж') return 'твёрдая (непарная)'; if(c.s==='ч’'||c.s==='j'||c.s==='ш’:'||c.s==='ж’:') return 'мягкая (непарная)'; return c.soft?'мягкая':'твёрдая'; }
+function shape(c){ if(c.mn!=='fr') return ''; if(['с','з','с’','з’'].includes(c.s)) return 'круглощелевая'; return 'плоскощелевая'; }
+
+/* уточняющие и интегральные признаки (слайды Салминой + Попов, Касаткин) */
+const P=s=>'&lt;'+s+'&gt;';
+const DORS=['т','т’','д','д’','с','с’','з','з’','ц','н','н’','дз'];
+const TWOF=['ш','ж','ш’:','ж’:','ч’','дж’'], ONEF=['с','с’','з','з’','ц','дз'];
+const HOMS={m:[P('п'),P('п’'),P('б'),P('б’')].join(', '),n:[P('т'),P('т’'),P('д'),P('д’')].join(', ')};
+function homTxt(c){
+  if(c.s==='м'||c.s==='м’') return 'гомоорганная с '+HOMS.m+' (носовая — неносовые)';
+  if(c.s==='н'||c.s==='н’') return 'гомоорганная с '+HOMS.n+' (носовая — неносовые)';
+  if(['п','п’','б','б’'].includes(c.s)) return 'гомоорганная с '+P('м')+', '+P('м’');
+  if(['т','т’','д','д’'].includes(c.s)) return 'гомоорганная с '+P('н')+', '+P('н’');
+  return '';
+}
+function tipTxt(c){
+  if(c.pl!=='zub'&&c.pl!=='pn') return '';
+  if(DORS.includes(c.s)) return 'дорсальная (кончик языка опущен вниз)';
+  if(c.s==='л') return 'апикальная — кончик упирается во внутреннюю поверхность верхних зубов, а не в альвеолы';
+  if(c.s==='л’') return 'не апикальная (на слайде апикальна только твёрдая '+P('л')+'; у Попова — апикальная)';
+  if(c.s==='ш'||c.s==='ж'||c.s==='р') return 'какуминальная — кончик загнут к твёрдому нёбу (Попов)';
+  return 'по Попову — апикальная (на слайде апикальной названа только '+P('л')+')';
+}
+function focTxt(c){ if(TWOF.includes(c.s)) return 'двухфокусная (шипящая)'; if(ONEF.includes(c.s)) return 'однофокусная (свистящая)'; return ''; }
+function cExtra(c){ return [['положение кончика языка',tipTxt(c)],['фокусность',focTxt(c)],['гомоорганность',homTxt(c)]].filter(x=>x[1]); }
+function cSteps(c){ const sh=shape(c); return [['',AS.includes(c)?'согласная (позиционный или факультативный вариант фонемы)':'согласная фонема'],['место',PL[c.pl]],['способ',c.mn==='fr'?`щелевая срединная, ${sh}`:MN[c.mn]],['голосовые связки',VC[c.vc]],['твёрдость / мягкость',hardTxt(c)],['нёбная занавеска',c.nas?'носовая (занавеска опущена)':'ротовая (занавеска поднята)']]; }
+function vSteps(v){ return [['',v.red?'гласный звук (безударный вариант фонемы)':'гласная фонема'],['ряд',RY[v.ry]],['подъём',PO[v.po]],['лабиализованность',v.lab?'лабиализованная (огублённая)':'нелабиализованная']]; }
+function card(sym,steps,ex,add){ return `<div class="sn-sym">[${sym}]</div><div class="sn-line">${steps.map(x=>x[1]).join(', ')}.</div><ol class="sn-steps">${steps.map(([k,v],i)=>`<li><span>${i+1}.</span> ${k?`<em>${k}:</em> `:''}${v}</li>`).join('')}</ol>${add&&add.length?`<div class="sn-add"><b>Уточняющие и интегральные признаки</b>${add.map(([k,v])=>`<div><em>${k}:</em> ${v}</div>`).join('')}</div>`:''}${ex?`<div class="sn-ex">${ex}</div>`:''}`; }
+function showC(c,el){ $(el).innerHTML=card(c.s,cSteps(c),c.ex,cExtra(c)); }
+function showV(v,el){ $(el).innerHTML=card(v.s,vSteps(v),v.ex); }
+
+/* таблица */
+const COLS=[['gg',0],['gg',1],['gz',0],['gz',1],['mz'],['zub',0],['zub',1],['al',0],['al',1],['pn',0],['pn',1],['sr'],['zd',0],['zd',1],['uv'],['fa'],['go']];
+const FX={ // примеры других языков по учебнику
+ 'fr-zv':{mz:'англ. ð',uv:'фр. ʁ',fa:'араб. ʕ'}, 'fr-gl':{mz:'англ. θ',fa:'араб. ħ',go:'англ. h'},
+ 'st-zv':{'al0':'англ. d'}, 'st-gl':{'al0':'англ. t',go:'нем. ʔ'},
+ 'af-zv':{'pn0':'англ. dʒ'}, 'af-gl':{'pn0':'англ. tʃ'},
+ 'ns':{'al0':'англ. n','zd0':'англ. ŋ'}, 'lat':{'al0':'англ. l'}, 'tr':{uv:'фр. R'}, 'sf':{'gg0':'англ. w'}
+};
+const ROWS=[['fr','zv','fr-zv'],['fr','gl','fr-gl'],['st','zv','st-zv'],['st','gl','st-gl'],['af','zv','af-zv'],['af','gl','af-gl'],['ns','son','ns'],['lat','son','lat'],['tr','son','tr'],['fr','son','sf']];
+const RLAB={'fr-zv':['Щелевые','зв.'],'fr-gl':['','гл.'],'st-zv':['Смычные взрывные','зв.'],'st-gl':['','гл.'],'af-zv':['Аффрикаты','зв.'],'af-gl':['','гл.'],'ns':['Носовые'],'lat':['Боковые'],'tr':['Дрожащие'],'sf':['Щелевые']};
+function cellItems(mn,vc,col){
+  const [pl,soft]=col; const out=[];
+  [...CS,...AS].forEach((c,i)=>{ if(c.mn===mn&&c.vc===vc&&c.pl===pl&&(soft===undefined||c.soft===soft)) out.push({c,allo:i>=CS.length}); });
+  return out;
+}
+let h=`<thead><tr><th rowspan="4" colspan="2">Акусти-<br>ческая<br>характе-<br>ристика</th><th rowspan="4">Способ<br>образо-<br>вания</th><th colspan="17">Место образования</th></tr>
+<tr><th colspan="4">Губные</th><th colspan="10">Язычные</th><th colspan="3">Заязычные</th></tr>
+<tr><th colspan="2">губно-губные</th><th colspan="2">губно-зубные</th><th colspan="7">переднеязычные</th><th rowspan="2">средне-<br>язычные</th><th colspan="2">задне-<br>язычные</th><th rowspan="2">уву-<br>лярные</th><th rowspan="2">фарин-<br>гальные</th><th rowspan="2">гор-<br>танные</th></tr>
+<tr><th>тв.</th><th>м.</th><th>тв.</th><th>м.</th><th>меж-<br>зубные</th><th>зубные<br>тв.</th><th>зубные<br>м.</th><th>альвео-<br>лярные<br>тв.</th><th>альвео-<br>лярные<br>м.</th><th>перед-<br>не-<br>нёбные<br>тв.</th><th>перед-<br>не-<br>нёбные<br>м.</th><th>тв.</th><th>м.</th></tr></thead><tbody>`;
+ROWS.forEach(([mn,vc,key],ri)=>{
+  const lab=RLAB[key]; h+='<tr>';
+  if(ri<6){
+    if(ri===0) h+=`<th rowspan="6" class="sn-vert"><span>Шумные</span></th>`;
+    h+=`<th class="sn-vc">${lab[1]}</th>`;
+    if(lab[0]) h+=`<th rowspan="2" class="sn-mn">${lab[0]}</th>`;
+  } else {
+    if(ri===6) h+=`<th rowspan="4" colspan="2" class="sn-vert"><span>Сонорные</span></th>`;
+    h+=`<th class="sn-mn">${lab[0]}</th>`;
+  }
+  COLS.forEach(col=>{
+    const it=['mz','al','uv','fa','go'].includes(col[0])?[]:cellItems(mn,vc,col);
+    const fk=col[0]+(col[1]!==undefined?col[1]:''); const fx=(FX[key]||{})[fk];
+    const inner=it.map(({c,allo})=>`<button type="button" class="sn-cell${allo?' allo':''}" data-s="${c.s}">${allo?'['+c.s+']':c.s}</button>`).join('')+(fx&&!it.length?`<span class="sn-fx">${fx}</span>`:'');
+    h+=`<td>${inner}</td>`;
+  });
+  h+='</tr>';
+});
+$('sn-table').innerHTML=h+'</tbody>';
+const findC=s=>[...CS,...AS].find(c=>c.s===s);
+$('sn-table').addEventListener('click',e=>{const b=e.target.closest('.sn-cell'); if(!b) return;
+  document.querySelectorAll('#sn-table .sn-cell').forEach(x=>x.classList.toggle('on',x===b)); showC(findC(b.dataset.s),'sn-tcard');});
+
+/* ответ по звуку */
+$('sn-cbtns').innerHTML=CS.map(c=>`<button type="button" class="pch" data-c="${c.s}" aria-pressed="false">${c.s}</button>`).join('')+AS.map(c=>`<button type="button" class="pch allo" data-c="${c.s}" aria-pressed="false">[${c.s}]</button>`).join('');
+$('sn-vbtns').innerHTML=VS.map(v=>`<button type="button" class="pch${v.red?' allo':''}" data-v="${v.s}" aria-pressed="false">${v.s}</button>`).join('');
+document.querySelector('#tab-snd .sn-pick').addEventListener('click',e=>{const b=e.target.closest('.pch'); if(!b) return;
+  document.querySelectorAll('#tab-snd .sn-pick .pch').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(b.dataset.c) showC(findC(b.dataset.c),'sn-card'); else showV(VS.find(v=>v.s===b.dataset.v),'sn-card');});
+
+/* тренажёр */
+let mode='c', cur=null, ok=0, tot=0;
+const Q={
+ c:[['место',PL,'pl'],['способ',MN,'mn'],['голосовые связки',VC,'vc'],['твёрдость / мягкость',{0:'твёрдая',1:'мягкая'},'soft'],['нёбная занавеска',{0:'ротовая',1:'носовая'},'nas']],
+ v:[['ряд',RY,'ry'],['подъём',{v:'верхний',sr:'средний',n:'нижний'},'po'],['лабиализованность',{0:'нелабиализованная',1:'лабиализованная'},'lab']]
+};
+const TV=VS.filter(v=>!v.red);
+function next(){
+  const isC = mode==='c' || (mode==='a' && Math.random()<0.75);
+  cur = isC ? {t:'c',x:CS[Math.floor(Math.random()*CS.length)]} : {t:'v',x:TV[Math.floor(Math.random()*TV.length)]};
+  const qs=Q[cur.t];
+  $('sn-quiz').innerHTML=`<div class="sn-qsym">[${cur.x.s}]</div><div class="sn-qfirst">1. ${cur.t==='c'?'согласная фонема':'гласная фонема'}</div>
+   <div class="sn-qgrid">${qs.map(([lab,opts,key],i)=>`<label class="sn-q" data-k="${key}"><span>${i+2}. ${lab}</span><select><option value="">—</option>${Object.entries(opts).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><small class="sn-right"></small></label>`).join('')}</div>
+   <div class="sn-qbtns"><button type="button" class="mbtn" id="sn-check">Проверить</button><button type="button" class="mbtn ghost" id="sn-next">Следующий звук</button></div><div class="sn-qres" id="sn-qres" aria-live="polite"></div>`;
+  $('sn-check').onclick=check; $('sn-next').onclick=next;
+}
+function check(){
+  const qs=Q[cur.t]; let good=0;
+  document.querySelectorAll('#sn-quiz .sn-q').forEach((lab,i)=>{
+    const key=qs[i][2], sel=lab.querySelector('select'); let want=String(cur.x[key]);
+    const right = sel.value===want;
+    lab.classList.toggle('good',right); lab.classList.toggle('bad',!right);
+    lab.querySelector('.sn-right').innerHTML = right?'':'верно: '+qs[i][1][want];
+    if(right) good++;
+  });
+  tot++; if(good===qs.length) ok++;
+  $('sn-score').textContent=`${ok} из ${tot}`;
+  const steps=cur.t==='c'?cSteps(cur.x):vSteps(cur.x);
+  $('sn-qres').innerHTML=(good===qs.length?'<b class="sn-ok">Всё верно.</b> ':`<b class="sn-no">Верно ${good} из ${qs.length}.</b> `)+`[${cur.x.s}] — ${steps.map(x=>x[1]).join(', ')}.`+(cur.x.ex?`<div class="sn-ex">${cur.x.ex}</div>`:'');
+  $('sn-check').disabled=true;
+}
+document.querySelector('#tab-snd .sn-modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]'); if(!b) return; mode=b.dataset.m;
+  document.querySelectorAll('#tab-snd .sn-modes [data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b)); next();});
+/* список фонем «фонема — признаки» */
+const PHN={'j':'й','ш’:':'ш’','ж’:':'ж’'};
+const PHNOTE={'ш’:':'звук [ш’:]: щука, счастье; фонема — по Панову (МФШ)','ж’:':'звук [ж’:]: дрожжи, вожжи; у части носителей, вытесняется [ж:]','j':'звук [j], вокализованный вариант [i̯]','ц':'позиционный вариант [дз]','ч’':'позиционный вариант [дж’]','к':'вариант [к’]','г':'вариант [г’]','х':'вариант [х’]','и':'после твёрдых — вариант [ы] среднего ряда'};
+const SKIP=['к’','г’','х’'];
+const plainTxt=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/<[^<>]*\/?>/g,m=>/^<[а-яёй’]+>$/i.test(m)?m:'');
+let listPlain=[];
+function liC(c){
+  const sym=P(PHN[c.s]||c.s), main=cSteps(c).slice(1).map(x=>x[1]).join(', '), add=cExtra(c).map(x=>x[1]).join('; '), note=PHNOTE[c.s]||'';
+  listPlain.push(`${plainTxt(sym)} — согласная, ${main}${add?'; '+add:''}.`);
+  return `<li><span class="sn-ph">${sym}</span><div><span class="sn-main">согласная, ${main}</span>${add?`<span class="sn-addl">; ${add}</span>`:''}.${note?`<small>${note}</small>`:''}</div></li>`;
+}
+function liV(v){
+  const main=vSteps(v).slice(1).map(x=>x[1]).join(', '), note=PHNOTE[v.s]||'';
+  listPlain.push(`${plainTxt(P(v.s))} — гласная, ${main}.`);
+  return `<li><span class="sn-ph">${P(v.s)}</span><div><span class="sn-main">гласная, ${main}</span>.${note?`<small>${note}</small>`:''}</div></li>`;
+}
+function liVar(sym,line,note){ return `<li><span class="sn-ph v">[${sym}]</span><div><span class="sn-main">${line}</span>.${note?`<small>${note}</small>`:''}</div></li>`; }
+const VORD=['и','э','а','о','у'];
+$('sn-list-c').innerHTML=CS.filter(c=>!SKIP.includes(c.s)).map(liC).join('');
+$('sn-list-v').innerHTML=VORD.map(s=>liV(VS.find(v=>v.s===s))).join('');
+$('sn-list-x').innerHTML=
+  CS.filter(c=>SKIP.includes(c.s)).map(c=>liVar(c.s,'согласный звук, '+cSteps(c).slice(1).map(x=>x[1]).join(', '),'позиционный вариант '+P(c.s[0])+' перед гласными переднего ряда (МФШ)')).join('')+
+  AS.map(c=>liVar(c.s,'согласный звук, '+cSteps(c).slice(1).map(x=>x[1]).join(', '),c.ex)).join('')+
+  VS.filter(v=>v.s==='ы'||v.red).map(v=>liVar(v.s,'гласный звук, '+vSteps(v).slice(1).map(x=>x[1]).join(', '),v.ex)).join('');
+$('sn-copy').addEventListener('click',()=>{
+  const t='Согласные фонемы\n'+listPlain.filter(x=>x.includes('согласная')).join('\n')+'\n\nГласные фонемы\n'+listPlain.filter(x=>x.includes('— гласная')).join('\n');
+  const done=()=>{$('sn-copy').textContent='Скопировано'; setTimeout(()=>{$('sn-copy').textContent='Скопировать список'},1600);};
+  try{ navigator.clipboard.writeText(t).then(done,()=>{}); }catch(e){}
+});
+
+next();
+})();
+</script>
+<script>
+/* ===== App Shell: Theme switcher, offline indicator, PWA install & staged updates ===== */
+(function(){
+  const details = document.getElementById('app-tools');
+  const install = document.getElementById('app-install');
+  const check = document.getElementById('app-check');
+  const download = document.getElementById('app-download');
+  const website = document.getElementById('app-website');
+  const status = document.getElementById('app-status');
+  const notice = document.getElementById('app-notice');
+  const apply = document.getElementById('app-apply');
+  const later = document.getElementById('app-later');
+  const offlineBar = document.getElementById('offline-bar');
+  const themeMeta = document.getElementById('meta-theme-color');
+  const themeBtns = document.querySelectorAll('.theme-seg [data-theme-opt]');
+  const offlineReady = 'Все разделы доступны без интернета.';
+
+  /* --- Close menu on Escape or outside click --- */
+  document.addEventListener('click', e => {
+    if (details && details.open && !details.contains(e.target)) details.open = false;
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && details && details.open) {
+      details.open = false;
+      details.querySelector('summary')?.focus();
+    }
+  });
+
+  /* --- Theme management (auto / light / dark) --- */
+  function syncThemeColor() {
+    if (!themeMeta) return;
+    const isDark = document.documentElement.dataset.theme === 'dark' ||
+      (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+    themeMeta.setAttribute('content', isDark ? '#121419' : '#F3F5F2');
+  }
+  function applyTheme(mode) {
+    const clean = (mode === 'light' || mode === 'dark') ? mode : 'auto';
+    if (clean === 'auto') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = clean;
+    themeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeOpt === clean)));
+    try { localStorage.setItem('phonetics-theme', clean); } catch {}
+    syncThemeColor();
+  }
+  themeBtns.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeOpt)));
+  try { applyTheme(localStorage.getItem('phonetics-theme') || 'auto'); } catch { applyTheme('auto'); }
+  try {
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeColor);
+  } catch {}
+
+  /* --- Offline indicator --- */
+  function syncOnlineBar() {
+    if (offlineBar) offlineBar.hidden = navigator.onLine !== false;
+  }
+  syncOnlineBar();
+  window.addEventListener('online', syncOnlineBar);
+  window.addEventListener('offline', syncOnlineBar);
+
+  /* --- PWA installation & Service Worker staged updates (MixalooD/SSL pattern) --- */
+  let installPrompt = null;
+  let registration = null;
+  let readyRevision = null;
+  let dismissedRevision = null;
+  let checking = false;
+
+  const isStandalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (install) install.hidden = isStandalone;
+
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+    if (install) install.hidden = false;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    if (install) install.hidden = true;
+    installPrompt = null;
+    if (status) status.textContent = 'Приложение установлено. ' + offlineReady;
+  });
+
+  if (install) {
+    install.addEventListener('click', async () => {
+      if (installPrompt) {
+        const prompt = installPrompt;
+        installPrompt = null;
+        try {
+          await prompt.prompt();
+          return;
+        } catch { /* Browser menu also offers installation. */ }
+      }
+      const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (status) {
+        status.textContent = ios
+          ? 'В Safari нажмите «Поделиться» → «На экран Домой».'
+          : 'В меню браузера выберите «Установить приложение» или «Добавить на главный экран».';
+      }
+    });
+  }
+
+  if (location.protocol === 'file:') {
+    if (install) install.hidden = true;
+    if (check) check.hidden = true;
+    if (download) download.hidden = true;
+    if (website) website.hidden = false;
+    if (status) status.textContent = 'Скачанная автономная копия. Чтобы установить приложение с обновлениями, откройте опубликованный сайт.';
+    return;
+  }
+
+  if (!window.isSecureContext || !('serviceWorker' in navigator)) {
+    if (install) install.hidden = true;
+    if (check) check.hidden = true;
+    if (status) status.textContent = 'Установка и обновления доступны в защищённом контексте (HTTPS) с поддержкой Service Worker.';
+    return;
+  }
+
+  async function send(type, revision) {
+    const worker = navigator.serviceWorker.controller || registration?.active;
+    if (!worker) throw new Error('Service worker is not ready');
+    const { port1, port2 } = new MessageChannel();
+    let timeout;
+    try {
+      return await new Promise((resolve, reject) => {
+        timeout = setTimeout(() => reject(new Error('Update check timed out')), 18000);
+        port1.onmessage = ({ data }) => resolve(data);
+        worker.postMessage({ type, revision }, [port2]);
+      });
+    } finally {
+      clearTimeout(timeout);
+      port1.close();
+    }
+  }
+
+  function showUpdate(result, force = false) {
+    readyRevision = result.revision;
+    if (force || readyRevision !== dismissedRevision) notice.hidden = false;
+    status.textContent = 'Новая версия уже скачана.';
+  }
+
+  async function checkForUpdates(manual = false) {
+    if (!registration?.active || checking) return;
+    checking = true;
+    check.disabled = true;
+    if (manual) status.textContent = 'Проверяем обновления…';
+    try {
+      const result = await send(navigator.onLine ? 'CHECK_UPDATE' : 'GET_UPDATE');
+      if (result.state === 'ready') showUpdate(result, manual);
+      else if (result.state === 'current') {
+        notice.hidden = true;
+        status.textContent = !navigator.onLine
+          ? 'Нет сети. ' + offlineReady
+          : manual ? 'Установлена актуальная версия.' : offlineReady;
+      } else if (manual) {
+        status.textContent = 'Не удалось проверить обновления. ' + offlineReady;
+      }
+    } catch {
+      if (manual) status.textContent = 'Не удалось проверить обновления. ' + offlineReady;
+    } finally {
+      checking = false;
+      check.disabled = false;
+    }
+  }
+
+  check.addEventListener('click', () => checkForUpdates(true));
+  later.addEventListener('click', () => {
+    dismissedRevision = readyRevision;
+    notice.hidden = true;
+  });
+  apply.addEventListener('click', async () => {
+    apply.disabled = true;
+    try {
+      const result = await send('APPLY_UPDATE', readyRevision);
+      if (result.state === 'applied') location.reload();
+      else if (result.state === 'ready') showUpdate(result, true);
+      else if (result.state === 'current') {
+        notice.hidden = true;
+        status.textContent = offlineReady;
+      } else {
+        status.textContent = 'Не удалось применить обновление. Попробуйте ещё раз.';
+      }
+    } catch {
+      status.textContent = 'Не удалось применить обновление. Попробуйте ещё раз.';
+    } finally {
+      apply.disabled = false;
+    }
+  });
+
+  navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+    .then(async registered => {
+      registration = registered;
+      const worker = registered.installing;
+      worker?.addEventListener('statechange', () => {
+        if (worker.state === 'redundant' && !registered.active) {
+          status.textContent = 'Не удалось подготовить офлайн-доступ. Обновите страницу при наличии сети.';
+        }
+      });
+      await navigator.serviceWorker.ready;
+      status.textContent = navigator.onLine ? offlineReady : 'Нет сети. ' + offlineReady;
+      check.disabled = false;
+      try {
+        const staged = await send('GET_UPDATE');
+        if (staged.state === 'ready') showUpdate(staged);
+      } finally {
+        await checkForUpdates();
+      }
+    })
+    .catch(() => {
+      if (!registration?.active) status.textContent = 'Не удалось подготовить офлайн-доступ.';
+    });
+
+  window.addEventListener('online', () => checkForUpdates());
+  window.addEventListener('offline', () => {
+    if (registration?.active) status.textContent = 'Нет сети. ' + offlineReady;
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') checkForUpdates();
+  });
+  window.setInterval(() => {
+    if (document.visibilityState === 'visible') checkForUpdates();
+  }, 30 * 60 * 1000);
+})();
+
+</script>
+</body></html>

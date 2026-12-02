@@ -1,0 +1,6 @@
+{
+  "name": "Фонема ‹j› и МФШ",
+  "description": "Учебные материалы по русской фонетике: варианты фонемы ‹j›, позиции и транскрипция по МФШ, плакаты курса и характеристика звуков",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

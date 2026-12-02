@@ -1,0 +1,171 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  availJ,
+  fixJ,
+  resolveJPosition,
+  algAnswers,
+  algRun,
+  ALG_RESULTS,
+  algVsPres,
+  resolveMfshPosition,
+  cSteps,
+  vSteps,
+  cExtra,
+  evaluateSoundQuiz,
+  resolveTab,
+  resolveTheme,
+  validateStudyHtml,
+  I_NS,
+  E_NS,
+  U_NS,
+  LI_NS,
+} from './logic.js';
+
+test('phoneme <j>: intervocalic stressed [и́] yields Ø in course algorithm and Panov, differs from presentation', () => {
+  const state = { prev: 'vow', next: 'i', str: 's', pstr: 's', vq: 'w' };
+  const pres = resolveJPosition(state);
+  const run = algRun(algAnswers(state));
+  const alg = ALG_RESULTS[run.res];
+  const cmp = algVsPres(pres, alg);
+
+  assert.equal(pres.nsym, 'Ø');
+  assert.equal(pres.status, 'differ');
+  assert.equal(alg.sym, 'Ø');
+  assert.equal(cmp[0], 'gap');
+});
+
+test('phoneme <j>: stressed post-vowel wide [а/о] before consonant (майка) differs between presentation and Panov', () => {
+  const state = { prev: 'vow', next: 'c', str: 's', pstr: 's', vq: 'w' };
+  const pres = resolveJPosition(state);
+  const run = algRun(algAnswers(state));
+
+  assert.equal(pres.psym, `[${I_NS}]`);
+  assert.equal(pres.nsym, `[${E_NS}]`);
+  assert.equal(pres.status, 'differ');
+  assert.equal(ALG_RESULTS[run.res].sym, `[${LI_NS}]`);
+});
+
+test('phoneme <j>: intervocalic unstressed [у] (мо́ю) refines two presentation variants to [i̯°]', () => {
+  const state = { prev: 'vow', next: 'u', str: 'n', pstr: 's', vq: 'w' };
+  const pres = resolveJPosition(state);
+  const run = algRun(algAnswers(state));
+  const alg = ALG_RESULTS[run.res];
+  const cmp = algVsPres(pres, alg);
+
+  assert.equal(pres.psym, `[j°] / [${I_NS}°]`);
+  assert.equal(alg.sym, `[${LI_NS}°]`);
+  assert.equal(cmp[0], 'refine');
+});
+
+test('phoneme <j>: initial unstressed [у] (юбилей) maps to [у̯] in Panov and [i̯°] in algorithm', () => {
+  const state = { prev: 'pause', next: 'u', str: 'n', pstr: 's', vq: 'w' };
+  const pres = resolveJPosition(state);
+  const run = algRun(algAnswers(state));
+
+  assert.equal(pres.nsym, `[${U_NS}]`);
+  assert.equal(ALG_RESULTS[run.res].sym, `[${LI_NS}°]`);
+});
+
+test('phoneme <j>: stressed [о́] yields [j°] in both presentation and course algorithm', () => {
+  const state = { prev: 'pause', next: 'o', str: 's', pstr: 's', vq: 'w' };
+  const pres = resolveJPosition(state);
+  const run = algRun(algAnswers(state));
+
+  assert.equal(pres.psym, '[j°]');
+  assert.equal(ALG_RESULTS[run.res].sym, '[j°]');
+});
+
+test('phoneme <j>: fixJ resets impossible next options when prev is not vowel', () => {
+  const fixed = fixJ({ prev: 'pause', next: 'end', str: 's', pstr: 'n', vq: 'e' });
+  assert.equal(fixed.next, 'v');
+  assert.equal(fixed.vq, 'w');
+  assert.deepEqual(availJ({ prev: 'cons', next: 'v', str: 's', pstr: 's', vq: 'w' }).dis.next, ['c', 'son', 'end']);
+});
+
+test('MFSh positions: word-final before noisy consonant is weak for voicing (vw1) and strong for softness (hs1)', () => {
+  assert.deepEqual(
+    resolveMfshPosition({ where: 'end', nin: 'v', nend: 'noisy', hard: 'hard', place: 'diff' }),
+    { v: 'vw1', h: 'hs1' }
+  );
+});
+
+test('MFSh positions: word-final before pause is positional devoicing (vw2) and strong for softness (hs1)', () => {
+  assert.deepEqual(
+    resolveMfshPosition({ where: 'end', nin: 'v', nend: 'pause', hard: 'hard', place: 'diff' }),
+    { v: 'vw2', h: 'hs1' }
+  );
+});
+
+test('MFSh positions: before [в]/[в’] is strong for voicing (vs3); before soft homorganic is weak for softness (hw3)', () => {
+  assert.deepEqual(
+    resolveMfshPosition({ where: 'in', nin: 'vv', nend: 'pause', hard: 'soft', place: 'diff' }),
+    { v: 'vs3', h: 'hs4' }
+  );
+  assert.deepEqual(
+    resolveMfshPosition({ where: 'in', nin: 'noisy', nend: 'pause', hard: 'soft', place: 'same' }),
+    { v: 'vw1', h: 'hw3' }
+  );
+});
+
+test('MFSh positions: before [и] is strong for voicing (vs1) and weak for softness (hw1)', () => {
+  assert.deepEqual(
+    resolveMfshPosition({ where: 'in', nin: 'i', nend: 'pause', hard: 'hard', place: 'diff' }),
+    { v: 'vs1', h: 'hw1' }
+  );
+});
+
+test('Sound classification: consonant [л] is apical dental lateral sonorant', () => {
+  const c = { s: 'л', pl: 'zub', mn: 'lat', nas: 0, vc: 'son', soft: 0 };
+  const steps = cSteps(c);
+  const extra = cExtra(c);
+
+  assert.equal(steps[1][1], 'переднеязычная зубная');
+  assert.equal(steps[2][1], 'боковая');
+  assert.equal(steps[3][1], 'сонорная (звонкая)');
+  assert.ok(extra.some(([k, v]) => k === 'положение кончика языка' && v.includes('апикальная')));
+});
+
+test('Sound classification: consonant [с’] is round-fricative, dorsal, single-focus', () => {
+  const c = { s: 'с’', pl: 'zub', mn: 'fr', nas: 0, vc: 'gl', soft: 1 };
+  const steps = cSteps(c);
+  const extra = cExtra(c);
+
+  assert.ok(steps[2][1].includes('круглощелевая'));
+  assert.ok(extra.some(([k, v]) => k === 'фокусность' && v.includes('однофокусная')));
+  assert.ok(extra.some(([k, v]) => k === 'положение кончика языка' && v.includes('дорсальная')));
+});
+
+test('Sound classification: vowel [ʌ] is marked as unstressed reduced vowel sound', () => {
+  const v = { s: 'ʌ', ry: 's', po: 'sn', lab: 0, red: 1 };
+  const steps = vSteps(v);
+
+  assert.equal(steps[0][1], 'гласный звук (безударный вариант фонемы)');
+  assert.equal(steps[2][1], 'средне-нижнего подъёма');
+});
+
+test('Sound quiz evaluator scores full and partial answers accurately', () => {
+  const consonant = { s: 'м', pl: 'gg', mn: 'ns', nas: 1, vc: 'son', soft: 0 };
+  const full = evaluateSoundQuiz('c', consonant, { pl: 'gg', mn: 'ns', vc: 'son', soft: '0', nas: '1' });
+  assert.equal(full.allCorrect, true);
+  assert.equal(full.good, 5);
+
+  const partial = evaluateSoundQuiz('c', consonant, { pl: 'gg', mn: 'st', vc: 'son', soft: '0', nas: '0' });
+  assert.equal(partial.allCorrect, false);
+  assert.equal(partial.good, 3);
+  assert.equal(partial.results.find(r => r.key === 'mn').expectedText, 'смычная носовая');
+});
+
+test('Tab, theme, and HTML integrity helpers follow contract', () => {
+  assert.equal(resolveTab('#j', 'mfsh'), 'j');
+  assert.equal(resolveTab('#unknown', 'snd'), 'snd');
+  assert.equal(resolveTab('', null), 'mfsh');
+
+  assert.equal(resolveTheme('dark'), 'dark');
+  assert.equal(resolveTheme('light'), 'light');
+  assert.equal(resolveTheme('anything-else'), 'auto');
+
+  assert.equal(validateStudyHtml('<!doctype html><html><head><meta name="phonetics-app" content="1"></head><body>ok</body></html>'), true);
+  assert.equal(validateStudyHtml('<!doctype html><html><head></head><body>ok</body></html>'), false);
+  assert.equal(validateStudyHtml('<!doctype html><html><head><meta name="phonetics-app" content="1"></head><body>truncated'), false);
+});

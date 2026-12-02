@@ -1,0 +1,174 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { validateStudyHtml } from '../src/phonetics/logic.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, '..');
+const checkOnly = process.argv.includes('--check');
+
+const SOURCE_HTML = path.join(ROOT, 'public/assets/aistudio/________j_________1__9e240210.html');
+const SHELL_CSS = path.join(ROOT, 'src/phonetics/app-shell.css');
+const SHELL_JS = path.join(ROOT, 'src/phonetics/app-shell.js');
+const OUT_HTML = path.join(ROOT, 'index.html');
+const MANIFEST_PATH = path.join(ROOT, 'manifest.webmanifest');
+
+function buildHtml() {
+  const raw = fs.readFileSync(SOURCE_HTML, 'utf8');
+  const shellCss = fs.readFileSync(SHELL_CSS, 'utf8');
+  const shellJs = fs.readFileSync(SHELL_JS, 'utf8');
+
+  // Extract main <style> block (second <style> in original file)
+  const styleMatches = [...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)];
+  if (styleMatches.length < 2) {
+    throw new Error('Could not find main stylesheet in source HTML');
+  }
+  const baseStyle = styleMatches[0][1];
+  const mainStyle = styleMatches[1][1];
+
+  // Extract everything from <div class="wrap tabpanel" id="app" ...> to </body>
+  const appStart = raw.indexOf('<div class="wrap tabpanel" id="app"');
+  const bodyEnd = raw.lastIndexOf('</body>');
+  if (appStart === -1 || bodyEnd === -1) {
+    throw new Error('Could not locate tabpanel content in source HTML');
+  }
+  const bodyInner = raw.slice(appStart, bodyEnd).trim();
+
+  // Split panels from trailing <script> blocks so we can wrap panels cleanly in <main>
+  const firstScript = bodyInner.indexOf('<script>');
+  if (firstScript === -1) {
+    throw new Error('Could not locate inline scripts in source HTML');
+  }
+  const panelsHtml = bodyInner.slice(0, firstScript).trim();
+  const scriptsHtml = bodyInner.slice(firstScript).trim();
+
+  const html = `<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Фонема ‹j› и МФШ</title>
+<meta name="description" content="Учебные материалы по русской фонетике: варианты фонемы ‹j›, позиции и транскрипция по МФШ, плакаты курса и характеристика звуков">
+<meta property="og:title" content="Фонема ‹j› и МФШ">
+<meta property="og:description" content="Учебные материалы по русской фонетике: варианты фонемы ‹j›, позиции и транскрипция по МФШ, плакаты курса и характеристика звуков">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="phonetics-app" content="1">
+<meta name="theme-color" id="meta-theme-color" content="#F3F5F2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Фонетика МФШ">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap">
+<style>${baseStyle}</style>
+<style>
+${mainStyle}
+${shellCss}
+</style>
+</head>
+<body>
+<header class="tabbar">
+  <div class="tabbar-in">
+    <span class="brand"><span class="brand-ini" aria-hidden="true">‹j›</span><span class="brand-nm">Фонетика · МФШ</span></span>
+    <nav class="tablist" role="tablist" aria-label="Разделы">
+      <button type="button" class="tab" role="tab" id="tb-j" data-tab="j" aria-controls="app" aria-selected="false">Фонема <span class="ph">‹j›</span></button>
+      <button type="button" class="tab" role="tab" id="tb-mfsh" data-tab="mfsh" aria-controls="tab-mfsh" aria-selected="true">Позиции и МФШ</button>
+      <button type="button" class="tab" role="tab" id="tb-nd" data-tab="nd" aria-controls="tab-nd" aria-selected="false">Не для чайников</button>
+      <button type="button" class="tab" role="tab" id="tb-snd" data-tab="snd" aria-controls="tab-snd" aria-selected="false">Характеристика звуков</button>
+    </nav>
+    <details class="app-tools" id="app-tools">
+      <summary>Приложение</summary>
+      <div class="app-panel">
+        <button type="button" id="app-install">Установить</button>
+        <button type="button" id="app-check" disabled>Проверить обновления</button>
+        <a id="app-download" href="./index.html" download="fonetika-mfsh.html">Скачать HTML</a>
+        <a id="app-website" href="./" hidden>Открыть сайт</a>
+        <div class="theme-row">
+          <span class="theme-lbl">Тема оформления</span>
+          <div class="theme-seg" role="group" aria-label="Тема оформления">
+            <button type="button" data-theme-opt="auto" aria-pressed="true">Авто</button>
+            <button type="button" data-theme-opt="light" aria-pressed="false">Светлая</button>
+            <button type="button" data-theme-opt="dark" aria-pressed="false">Тёмная</button>
+          </div>
+        </div>
+        <p id="app-status" role="status">Подготавливаем доступ без интернета…</p>
+      </div>
+    </details>
+  </div>
+</header>
+<div class="offline-bar" id="offline-bar" role="status" hidden>Нет сети — используется сохранённая офлайн-копия.</div>
+<main>
+${panelsHtml}
+</main>
+<aside class="app-notice" id="app-notice" aria-label="Обновление приложения" hidden>
+  <p role="status">Новая версия уже скачана.</p>
+  <div class="notice-btns">
+    <button type="button" id="app-apply">Обновить</button>
+    <button type="button" id="app-later">Позже</button>
+  </div>
+</aside>
+${scriptsHtml}
+<script>
+${shellJs}
+</script>
+</body></html>`;
+
+  if (!validateStudyHtml(html)) {
+    throw new Error('Generated index.html failed integrity validation for Service Worker');
+  }
+  return html;
+}
+
+function verifyProject() {
+  const jsFiles = [
+    'server.js',
+    'sw.js',
+    'src/phonetics/logic.js',
+    'src/phonetics/logic.test.js',
+    'src/phonetics/app-shell.js',
+    'scripts/build.mjs',
+  ];
+  for (const rel of jsFiles) {
+    execFileSync(process.execPath, ['--check', path.join(ROOT, rel)], { stdio: 'inherit' });
+  }
+
+  const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+  if (!manifest.id || manifest.id === './') {
+    throw new Error('manifest.webmanifest must define a distinct repository-scoped id (not "./")');
+  }
+  if (manifest.start_url !== './' || manifest.scope !== './') {
+    throw new Error('manifest.webmanifest start_url and scope must be "./" for GitHub Pages compatibility');
+  }
+
+  const built = fs.readFileSync(OUT_HTML, 'utf8');
+  if (!validateStudyHtml(built)) {
+    throw new Error('index.html failed Service Worker integrity check');
+  }
+
+  // Ensure all inline scripts inside index.html parse cleanly
+  const inlineScripts = [...built.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  inlineScripts.forEach((m, idx) => {
+    try {
+      new Function(m[1]);
+    } catch (err) {
+      throw new Error(`Syntax error in inline script #${idx + 1}: ${err.message}`);
+    }
+  });
+}
+
+if (!checkOnly) {
+  const html = buildHtml();
+  fs.writeFileSync(OUT_HTML, html, 'utf8');
+  console.log(`Built index.html (${Buffer.byteLength(html, 'utf8')} bytes)`);
+}
+
+verifyProject();
+console.log('Verification passed.');
