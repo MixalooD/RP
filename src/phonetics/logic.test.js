@@ -176,9 +176,10 @@ test('Tab, theme, and HTML integrity helpers follow contract', () => {
   assert.equal(validateStudyHtml('<!doctype html><html><head><meta name="phonetics-app" content="1"></head><body>truncated'), false);
 });
 
-test('Lecture quiz bank covers all 4 parts with valid indices and explanations', () => {
-  assert.equal(LECTURE_QUIZ.length, 26);
-  assert.equal(filterLectureQuiz('all').length, 26);
+test('Lecture quiz bank covers Baudouin intro and all 4 parts with valid indices and explanations', () => {
+  assert.equal(LECTURE_QUIZ.length, 33);
+  assert.equal(filterLectureQuiz('all').length, 33);
+  assert.equal(filterLectureQuiz('p0').length, 7);
   assert.equal(filterLectureQuiz('p1').length, 8);
   assert.equal(filterLectureQuiz('p2').length, 8);
   assert.equal(filterLectureQuiz('p3').length, 5);
