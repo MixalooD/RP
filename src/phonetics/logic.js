@@ -394,7 +394,7 @@ export function evaluateSoundQuiz(type, item, answers) {
 
 /* ---------- Navigation, theme, and GitHub Pages PWA validation ---------- */
 
-export function resolveTab(hash, stored, validTabs = ['home', 'j', 'mfsh', 'nd', 'snd', 'lec'], fallback = 'home') {
+export function resolveTab(hash, stored, validTabs = ['home', 'j', 'mfsh', 'nd', 'snd', 'lec', 'trn'], fallback = 'home') {
   const fromHash = String(hash || '').replace(/^#/, '');
   if (validTabs.includes(fromHash)) return fromHash;
   if (validTabs.includes(stored)) return stored;

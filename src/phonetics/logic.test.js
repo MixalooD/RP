@@ -43,6 +43,28 @@ import {
   filterTopicsByQuery,
   computeProgressStats,
 } from './sky-logic.js';
+import {
+  TRAINING_STATIONS,
+  T1_PHONEMES,
+  T2_PAIRS,
+  T3_ALLOPHONES,
+  T5_TRAIN_ITEMS,
+  T6_WORDS,
+  ESENIN_DATA,
+  T7_ALTERNATIONS,
+  T8_SYLLABLES,
+  TRAINING_EXAM,
+} from './training-data.js';
+import {
+  parseSyllableWord,
+  evaluateSyllableBreaks,
+  evaluatePhonemeItem,
+  evaluatePairItem,
+  evaluateHyperItem,
+  evaluateAllophoneStrip,
+  evaluateAlternationItem,
+  computeTrainingReadiness,
+} from './training-logic.js';
 
 test('phoneme <j>: intervocalic stressed [и́] yields Ø in course algorithm and Panov, differs from presentation', () => {
   const state = { prev: 'vow', next: 'i', str: 's', pstr: 's', vq: 'w' };
@@ -252,7 +274,7 @@ test('Constellation dataset has valid cross-references and deterministic backgro
     assert.ok(constIds.has(s.constellation), `unknown constellation ${s.constellation}`);
     assert.ok(s.x > 0 && s.x < SKY_BOUNDS.width);
     assert.ok(s.y > 0 && s.y < SKY_BOUNDS.height);
-    assert.ok(['j', 'mfsh', 'nd', 'snd', 'lec'].includes(s.target.tab));
+    assert.ok(['j', 'mfsh', 'nd', 'snd', 'lec', 'trn'].includes(s.target.tab));
   }
 
   for (const [a, b] of EDGES) {
@@ -292,4 +314,74 @@ test('Sky camera math, search filter, progress stats, and settings respect const
   assert.deepEqual(resolveSkySettings(null, null, false), { skyEnabled: true, skyAnim: true });
   assert.deepEqual(resolveSkySettings(null, null, true), { skyEnabled: true, skyAnim: false });
   assert.deepEqual(resolveSkySettings('false', 'true', true), { skyEnabled: false, skyAnim: true });
+});
+
+test('Training dataset covers all 8 tasks, Esenin stanza, and valid blitz exam items', () => {
+  assert.equal(TRAINING_STATIONS.length, 10);
+  assert.equal(T1_PHONEMES.length, 6);
+  assert.equal(T2_PAIRS.length, 12);
+  assert.equal(T2_PAIRS.filter(p => p.mfshDiverges).length, 5);
+  assert.equal(T3_ALLOPHONES.length, 8);
+  assert.equal(T5_TRAIN_ITEMS.length, 5);
+  assert.equal(T6_WORDS.nevterpyozh.sounds.length, 9);
+  assert.equal(T6_WORDS.slovno.sounds.length, 6);
+  assert.equal(ESENIN_DATA.markedSounds.length, 10);
+  assert.equal(ESENIN_DATA.listvaPhonemes.length, 6);
+  assert.equal(T7_ALTERNATIONS.length, 8);
+  assert.equal(T8_SYLLABLES.lines.flat().length, 13);
+  assert.equal(TRAINING_EXAM.length, 16);
+
+  for (const w of T1_PHONEMES) {
+    assert.ok(w.mfshOptions.includes(w.mfsh), `missing mfsh answer in options for ${w.id}`);
+    assert.ok(w.pfshOptions.includes(w.pfsh), `missing pfsh answer in options for ${w.id}`);
+  }
+  for (const q of TRAINING_EXAM) {
+    assert.equal(q.options.length, 4);
+    assert.ok(q.correct >= 0 && q.correct < 4);
+  }
+});
+
+test('Training evaluators grade phonemes, pairs, hyperphonemes, allophones, alternations, and syllables accurately', () => {
+  const moem = T1_PHONEMES[0];
+  assert.equal(
+    evaluatePhonemeItem(moem, { mfshCount: 5, pfshCount: 4, mfsh: '<мо́йом>', pfsh: '/мо́им/' }).allRight,
+    true
+  );
+  assert.equal(
+    evaluatePhonemeItem(moem, { mfshCount: 4, pfshCount: 4, mfsh: '<мо́йом>', pfsh: '/мо́им/' }).allRight,
+    false
+  );
+
+  assert.equal(evaluatePairItem(T2_PAIRS[0], false).right, true);
+  assert.equal(evaluatePairItem(T2_PAIRS[1], true).right, true);
+  assert.equal(evaluatePairItem(T2_PAIRS[1], null).valid, false);
+
+  assert.equal(evaluateHyperItem(T5_TRAIN_ITEMS[1], '<о/а>').right, true);
+  assert.equal(evaluateHyperItem(T5_TRAIN_ITEMS[0], 'Нет гиперфонемы').right, true);
+
+  const nevCorrect = T6_WORDS.nevterpyozh.sounds.map(s => s.type);
+  const nevRes = evaluateAllophoneStrip(T6_WORDS.nevterpyozh.sounds, nevCorrect);
+  assert.equal(nevRes.allRight, true);
+  assert.equal(nevRes.counts['основной'], 4);
+  assert.equal(nevRes.counts['комбинаторный'], 2);
+  assert.equal(nevRes.counts['позиционный'], 1);
+  assert.equal(nevRes.counts['позиционно-комбинаторный'], 2);
+
+  assert.equal(evaluateAlternationItem(T7_ALTERNATIONS[0], 'живое', 'качественная редукция (аканье)').allRight, true);
+  assert.equal(evaluateAlternationItem(T7_ALTERNATIONS[0], 'историческое', 'качественная редукция (аканье)').allRight, false);
+
+  const parsed = parseSyllableWord('сло-вно');
+  assert.equal(parsed.chars.join(''), 'словно');
+  assert.deepEqual(parsed.breaks, [2]);
+  assert.equal(evaluateSyllableBreaks('сло-вно', [2]).allRight, true);
+  const badSyl = evaluateSyllableBreaks('сло-вно', [3]);
+  assert.equal(badSyl.allRight, false);
+  assert.deepEqual(badSyl.missingBreaks, [2]);
+  assert.deepEqual(badSyl.extraBreaks, [3]);
+
+  assert.deepEqual(computeTrainingReadiness(['t1', 't8', 'bad-id'], ['t1', 't2', 't8', 'exam']), {
+    done: 2,
+    total: 4,
+    percent: 50,
+  });
 });

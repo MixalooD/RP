@@ -2,7 +2,7 @@
 const scope = self.registration.scope;
 const index = new URL('index.html', scope).href;
 const stagedIndex = new URL('index.html?phonetics-staged', scope).href;
-const cacheName = 'phonetics-study-v3:' + scope;
+const cacheName = 'phonetics-study-v4:' + scope;
 const fontCacheName = 'phonetics-fonts:' + scope;
 const appAssets = [
   'manifest.webmanifest',
@@ -21,6 +21,10 @@ const appAssets = [
   'src/phonetics/lectures.html',
   'src/phonetics/lectures.js',
   'src/phonetics/lectures-data.js',
+  'src/phonetics/training.html',
+  'src/phonetics/training.js',
+  'src/phonetics/training-data.js',
+  'src/phonetics/training-logic.js',
   'public/assets/aistudio/________j_________1__9e240210.html',
 ].map(path => new URL(path, scope).href);
 

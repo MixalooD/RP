@@ -457,13 +457,16 @@ export function initHome(DATA) {
     updateProgressVisuals();
     renderClassicList();
 
-    const { tab, lecPart, anchor } = star.target;
+    const { tab, lecPart, trnStation, anchor } = star.target;
     const tabBtn = document.getElementById(`tb-${tab}`);
     if (tabBtn) tabBtn.click();
 
     if (tab === 'lec' && lecPart) {
       const partBtn = document.querySelector(`#lec-filter [data-part="${lecPart}"]`);
       if (partBtn) partBtn.click();
+    }
+    if (tab === 'trn' && trnStation) {
+      window.dispatchEvent(new CustomEvent('phonetics:open-training', { detail: { station: trnStation } }));
     }
 
     if (anchor) {

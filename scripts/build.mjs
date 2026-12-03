@@ -26,6 +26,10 @@ const REQUIRED_FILES = [
   'src/phonetics/lectures.html',
   'src/phonetics/lectures.js',
   'src/phonetics/lectures-data.js',
+  'src/phonetics/training.html',
+  'src/phonetics/training.js',
+  'src/phonetics/training-data.js',
+  'src/phonetics/training-logic.js',
   'src/phonetics/logic.js',
   'src/phonetics/logic.test.js',
   'public/assets/aistudio/________j_________1__9e240210.html',
@@ -42,6 +46,9 @@ const JS_FILES = [
   'src/phonetics/sky-logic.js',
   'src/phonetics/lectures.js',
   'src/phonetics/lectures-data.js',
+  'src/phonetics/training.js',
+  'src/phonetics/training-data.js',
+  'src/phonetics/training-logic.js',
   'src/phonetics/logic.js',
   'src/phonetics/logic.test.js',
 ];
@@ -73,8 +80,8 @@ function verifyProject() {
   if (!indexHtml.includes('data-theme="dark"')) {
     throw new Error('index.html must default to dark theme');
   }
-  if (!indexHtml.includes('id="tb-home"')) {
-    throw new Error('index.html must include the Главная tab button');
+  if (!indexHtml.includes('id="tb-home"') || !indexHtml.includes('id="tb-trn"')) {
+    throw new Error('index.html must include Главная and Тренировка tab buttons');
   }
   if (!indexHtml.includes('./src/phonetics/boot.js')) {
     throw new Error('index.html must load ./src/phonetics/boot.js');

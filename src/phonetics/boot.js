@@ -9,12 +9,14 @@ import {
   generateBackgroundStars,
 } from './sky-data.js';
 import { initLectures } from './lectures.js';
+import { initTraining } from './training.js';
 import { initAppShell } from './app-shell.js';
 import { initHome } from './home.js';
 
 const SOURCE_HTML_URL = new URL('../../public/assets/aistudio/________j_________1__9e240210.html', import.meta.url).href;
 const HOME_HTML_URL = new URL('./home.html', import.meta.url).href;
 const LECTURES_HTML_URL = new URL('./lectures.html', import.meta.url).href;
+const TRAINING_HTML_URL = new URL('./training.html', import.meta.url).href;
 
 async function fetchText(url) {
   const res = await fetch(url, { cache: 'no-cache' });
@@ -29,7 +31,7 @@ function patchRouterScripts(rawScriptsHtml) {
   const origFallback2 = "open(TABS[k]?k:'mfsh');";
 
   return rawScriptsHtml
-    .replace(origTabsDecl, "const TABS={home:'tab-home',j:'app',mfsh:'tab-mfsh',nd:'tab-nd',snd:'tab-snd',lec:'tab-lec'};")
+    .replace(origTabsDecl, "const TABS={home:'tab-home',j:'app',mfsh:'tab-mfsh',nd:'tab-nd',snd:'tab-snd',lec:'tab-lec',trn:'tab-trn'};")
     .replace(origFallback1, "if(!TABS[k]) k='home';")
     .replace(origStoredRead, "if(!TABS[k]){ k='home'; }")
     .replace(origFallback2, "open(TABS[k]?k:'home');");
@@ -49,10 +51,11 @@ async function boot() {
   if (!mainEl) return;
 
   try {
-    const [sourceRaw, homeHtml, lecturesHtml] = await Promise.all([
+    const [sourceRaw, homeHtml, lecturesHtml, trainingHtml] = await Promise.all([
       fetchText(SOURCE_HTML_URL),
       fetchText(HOME_HTML_URL),
       fetchText(LECTURES_HTML_URL),
+      fetchText(TRAINING_HTML_URL),
     ]);
 
     // Insert base and course panel stylesheets BEFORE app-shell.css so shell/theme overrides win
@@ -83,11 +86,12 @@ async function boot() {
     const panelsHtml = bodyInner.slice(0, firstScript).trim();
     const scriptsHtml = patchRouterScripts(bodyInner.slice(firstScript).trim());
 
-    mainEl.innerHTML = `${homeHtml.trim()}\n${panelsHtml}\n${lecturesHtml.trim()}`;
+    mainEl.innerHTML = `${homeHtml.trim()}\n${panelsHtml}\n${lecturesHtml.trim()}\n${trainingHtml.trim()}`;
 
-    // Initialize in exact dependency order: tab router & labs -> lectures -> shell/settings -> star map home
+    // Initialize in exact dependency order: tab router & labs -> lectures -> training -> shell/settings -> star map home
     executeInlineScripts(scriptsHtml);
     initLectures(LECTURE_QUIZ);
+    initTraining();
     initAppShell();
     initHome({
       bounds: SKY_BOUNDS,

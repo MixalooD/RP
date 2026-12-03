@@ -50,12 +50,12 @@ export const CONSTELLATIONS = [
   },
   {
     id: 'practice',
-    name: 'Плакаты и звуки',
-    short: 'Плакаты и звуки',
+    name: 'Плакаты, звуки и тренировка',
+    short: 'Практика и тренировка',
     color: '#F08596',
     glow: 'rgba(240, 133, 150, 0.12)',
-    labelPos: { x: 615, y: 690 },
-    description: 'Наглядные плакаты «Фонетика не для чайников», полный справочник характеристик звуков и тренажёр.',
+    labelPos: { x: 615, y: 684 },
+    description: 'Наглядные плакаты «Фонетика не для чайников», справочник звуков и тренировочная работа с разбором Есенина.',
   },
 ];
 
@@ -392,9 +392,33 @@ export const STARS = [
     desc: 'Интерактивная проверка умения разбирать согласные и гласные по всем признакам.',
     tier: 2,
     x: 785,
-    y: 790,
+    y: 788,
     labelDy: 20,
     target: { tab: 'snd', anchor: 'tab-snd' },
+  },
+  {
+    id: 's-trn-work',
+    constellation: 'practice',
+    title: 'Тренировка: задания 1–6 (МФШ, ПФШ, аллофоны)',
+    short: 'Тренировка (1–6)',
+    desc: 'Интерактивная подготовка по работе: состав фонем, минимальные пары, аллофоны, тройка А–У–И, гиперфонемы и «невтерпёж».',
+    tier: 1,
+    x: 345,
+    y: 790,
+    labelDy: 22,
+    target: { tab: 'trn', trnStation: 't1', anchor: 'tab-trn' },
+  },
+  {
+    id: 's-trn-esenin',
+    constellation: 'practice',
+    title: 'Тренировка: Есенин, чередования и слоги',
+    short: 'Есенин и слоги',
+    desc: 'Транскрипции четверостишия С. Есенина, «Словно», «листва», живые/исторические чередования и слогоделение по Аванесову.',
+    tier: 2,
+    x: 645,
+    y: 816,
+    labelDy: 20,
+    target: { tab: 'trn', trnStation: 'esenin', anchor: 'tab-trn' },
   },
 ];
 
@@ -417,8 +441,11 @@ export const EDGES = [
   ['s-j-tree', 's-j-det'],
   ['s-j-tree', 's-j-diff'],
   ['s-j-det', 's-j-diff'],
+  ['s-trn-work', 's-posters'],
   ['s-posters', 's-sounds'],
   ['s-sounds', 's-snd-quiz'],
+  ['s-sounds', 's-trn-esenin'],
+  ['s-trn-work', 's-trn-esenin'],
 ];
 
 /* Аккуратные пунктирные смысловые связи (истоки, синтезы, переходы между разделами) */
@@ -437,6 +464,8 @@ export const CROSS_LINKS = [
   { from: 's-lfsh', to: 's-syntagma', label: 'Л. В. Щерба: учение о синтагме' },
   { from: 's-j-diff', to: 's-sounds', label: 'Артикуляция и звуки' },
   { from: 's-mfsh-alg', to: 's-appendix', label: 'Практическое задание по МФШ' },
+  { from: 's-mfsh-t44', to: 's-trn-work', label: 'Тренировка МФШ и ПФШ' },
+  { from: 's-appendix', to: 's-trn-esenin', label: 'Практика транскрипции и слогов' },
 ];
 
 export function generateBackgroundStars(count = 96, bounds = SKY_BOUNDS) {
