@@ -27,6 +27,7 @@ const REQUIRED_FILES = [
   'src/phonetics/lectures.js',
   'src/phonetics/lectures-data.js',
   'src/phonetics/training.html',
+  'src/phonetics/terms-trainer.html',
   'src/phonetics/training.js',
   'src/phonetics/training-data.js',
   'src/phonetics/training-logic.js',

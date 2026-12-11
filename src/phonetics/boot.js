@@ -31,7 +31,7 @@ function patchRouterScripts(rawScriptsHtml) {
   const origFallback2 = "open(TABS[k]?k:'mfsh');";
 
   return rawScriptsHtml
-    .replace(origTabsDecl, "const TABS={home:'tab-home',j:'app',mfsh:'tab-mfsh',nd:'tab-nd',snd:'tab-snd',lec:'tab-lec',trn:'tab-trn'};")
+    .replace(origTabsDecl, "const TABS={home:'tab-home',j:'app',mfsh:'tab-mfsh',nd:'tab-nd',snd:'tab-snd',lec:'tab-lec',trn:'tab-trn',terms:'tab-terms'};")
     .replace(origFallback1, "if(!TABS[k]) k='home';")
     .replace(origStoredRead, "if(!TABS[k]){ k='home'; }")
     .replace(origFallback2, "open(TABS[k]?k:'home');");
@@ -86,7 +86,7 @@ async function boot() {
     const panelsHtml = bodyInner.slice(0, firstScript).trim();
     const scriptsHtml = patchRouterScripts(bodyInner.slice(firstScript).trim());
 
-    mainEl.innerHTML = `${homeHtml.trim()}\n${panelsHtml}\n${lecturesHtml.trim()}\n${trainingHtml.trim()}`;
+    mainEl.innerHTML = `${homeHtml.trim()}\n${panelsHtml}\n${lecturesHtml.trim()}\n${trainingHtml.trim()}\n<section id="tab-terms" class="tabpanel" role="tabpanel" aria-labelledby="tb-terms" hidden><iframe title="Тренажёр по фонетике: 58 карточек" src="./src/phonetics/terms-trainer.html" loading="lazy" style="display:block;width:100%;height:calc(100dvh - 66px);min-height:420px;border:0" ></iframe></section>`;
 
     // Initialize in exact dependency order: tab router & labs -> lectures -> training -> shell/settings -> star map home
     executeInlineScripts(scriptsHtml);

@@ -4,6 +4,8 @@ const index = new URL('index.html', scope).href;
 const stagedIndex = new URL('index.html?phonetics-staged', scope).href;
 const cacheName = 'phonetics-study-v4:' + scope;
 const fontCacheName = 'phonetics-fonts:' + scope;
+const trainerCdn = 'https://cdn.tailwindcss.com/';
+const trainerCacheName = 'phonetics-trainer-style:' + scope;
 const appAssets = [
   'manifest.webmanifest',
   'icons/icon.svg',
@@ -25,6 +27,7 @@ const appAssets = [
   'src/phonetics/training.js',
   'src/phonetics/training-data.js',
   'src/phonetics/training-logic.js',
+  'src/phonetics/terms-trainer.html',
   'public/assets/aistudio/________j_________1__9e240210.html',
 ].map(path => new URL(path, scope).href);
 
@@ -56,6 +59,14 @@ async function downloadIndex() {
 }
 
 async function precacheAssets(cache) {
+  // The supplied trainer uses the Tailwind browser compiler; preserve it for offline sessions.
+  try {
+    const trainerCache = await caches.open(trainerCacheName);
+    if (!(await trainerCache.match(trainerCdn))) {
+      const response = await fetch(trainerCdn, { mode: 'no-cors' });
+      if (response.ok || response.type === 'opaque') await trainerCache.put(trainerCdn, response);
+    }
+  } catch { /* Trainer assets still precache if the CDN is unavailable. */ }
   await Promise.allSettled(
     appAssets.map(async url => {
       const res = await fetch(new Request(url, { cache: 'no-cache' }));
@@ -92,6 +103,18 @@ self.addEventListener('fetch', event => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+
+  if (url.href === trainerCdn && request.mode === 'no-cors') {
+    event.respondWith((async () => {
+      const cache = await caches.open(trainerCacheName);
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      const response = await fetch(request);
+      if (response.ok || response.type === 'opaque') await cache.put(request, response.clone());
+      return response;
+    })());
+    return;
+  }
 
   // Cache Google Fonts stylesheets and font files for clean offline typography.
   if (url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com') {

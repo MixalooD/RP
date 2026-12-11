@@ -420,6 +420,18 @@ export const STARS = [
     labelDy: 20,
     target: { tab: 'trn', trnStation: 'esenin', anchor: 'tab-trn' },
   },
+  {
+    id: 's-terms-trainer',
+    constellation: 'practice',
+    title: 'Тренажёр терминов: 58 карточек',
+    short: '58 терминов',
+    desc: 'Карточки, тест, письменные ответы, сопоставление пар и словарь с примерами и источниками.',
+    tier: 2,
+    x: 970,
+    y: 780,
+    labelDy: 20,
+    target: { tab: 'terms', anchor: 'tab-terms' },
+  },
 ];
 
 /* Сплошные линии внутри одного созвездия */
@@ -446,6 +458,7 @@ export const EDGES = [
   ['s-sounds', 's-snd-quiz'],
   ['s-sounds', 's-trn-esenin'],
   ['s-trn-work', 's-trn-esenin'],
+  ['s-snd-quiz', 's-terms-trainer'],
 ];
 
 /* Аккуратные пунктирные смысловые связи (истоки, синтезы, переходы между разделами) */
